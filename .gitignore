@@ -11,8 +11,7 @@ node_modules/
 *.db
 logs/
 **/last.pt
-# Assignment_1: third-party / local-only media and raw model bundles
-Assignment_1/media/*.mp4
+# Assignment_1: model bundles and runtime artifacts
 Assignment_1/models/incoming/
 Assignment_1/models/base/
 # Assignment_2: runtime traces/state
