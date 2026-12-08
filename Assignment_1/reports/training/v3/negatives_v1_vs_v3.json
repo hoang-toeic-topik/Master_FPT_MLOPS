@@ -1,0 +1,25 @@
+{
+ "n_frames": 160,
+ "source": "hard_negatives_v2.zip heldout (640x360 originals)",
+ "v1": {
+  "fp_boxes": 25,
+  "frames_with_fp": 25,
+  "fp_per_frame": 0.1562,
+  "by_class": {
+   "rice-leaf roller": 25
+  },
+  "imgsz": 640,
+  "conf": 0.4
+ },
+ "v3": {
+  "fp_boxes": 4,
+  "frames_with_fp": 4,
+  "fp_per_frame": 0.025,
+  "by_class": {
+   "rice blast": 2,
+   "blight": 2
+  },
+  "imgsz": 800,
+  "conf": 0.4
+ }
+}

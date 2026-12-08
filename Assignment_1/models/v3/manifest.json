@@ -1,0 +1,574 @@
+{
+ "model_id": "agrivision-yolo26s",
+ "model_version": "v3",
+ "name": "v3",
+ "run_label": "agrivision-yolo26s-2026-12-08-v4-run3",
+ "local_import_dir": "models/v3",
+ "architecture": "yolo26s",
+ "base_weights": "yolo26s.pt (Ultralytics official, COCO pretrained)",
+ "class_names": [
+  "blight",
+  "rice blast",
+  "rice bug",
+  "rice-leaf roller"
+ ],
+ "input_size": 640,
+ "stride": 32,
+ "preprocessing": {
+  "letterbox": true,
+  "pad_value": 114,
+  "color": "RGB",
+  "normalize": "/255",
+  "layout": "NCHW",
+  "dtype": "float32"
+ },
+ "output_format": {
+  "onnx_io": {
+   "inputs": [
+    [
+     "images",
+     [
+      "batch",
+      3,
+      "height",
+      "width"
+     ],
+     "tensor(float)"
+    ]
+   ],
+   "outputs": [
+    [
+     "output0",
+     [
+      "batch",
+      8,
+      "anchors"
+     ],
+     "tensor(float)"
+    ]
+   ],
+   "metadata": {
+    "description": "Ultralytics YOLO26s model trained on /content/work/rice_yolo/data.yaml",
+    "author": "Ultralytics",
+    "date": "2026-12-08T10:20:42.652631+00:00",
+    "version": "8.4.230",
+    "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "docs": "https://docs.ultralytics.com",
+    "stride": "32",
+    "task": "detect",
+    "head": "Detect",
+    "batch": "5",
+    "imgsz": "[640, 640]",
+    "names": "{0: 'blight', 1: 'rice blast', 2: 'rice bug', 3: 'rice-leaf roller'}",
+    "args": "{'data': None, 'batch': 5, 'fraction': 1.0, 'quantize': None, 'nms': None, 'dynamic': True, 'simplify': True, 'opset': None}",
+    "channels": "3",
+    "end2end": "False"
+   }
+  },
+  "raw_output_shape_batch5": [
+   5,
+   8,
+   8400
+  ],
+  "note": "one2many raw head (exported without nms/end2end): [N, 4+nc, anchors] = cx,cy,w,h + class scores in letterboxed pixels; class-aware NMS on the server"
+ },
+ "files": {
+  "best_pt": {
+   "path": "best.pt",
+   "sha256": "0404752b74fd52df468d77c1184168bae042212984cd13b00fc801d34a010f7e",
+   "bytes": 20355397
+  },
+  "last_pt": {
+   "path": "last.pt",
+   "sha256": "d2754dab62e151ecfec90c2c0c2ca09dd74aa14b19d8b95d43e9f590cd67dc37",
+   "bytes": 20355397
+  },
+  "best_onnx": {
+   "path": "best.onnx",
+   "sha256": "a1c92abefa950f9ab367c8b496d7b97497dd6a9f980f02432f055bfe81f4d958",
+   "bytes": 39032859
+  },
+  "data_yaml": {
+   "path": "data.yaml",
+   "sha256": "69365299f0e565243503c044a62ef1c1e2171437691d0d74a321505eca6f411d",
+   "bytes": 163
+  }
+ },
+ "training": {
+  "epochs_requested": 120,
+  "epochs_completed": 118,
+  "early_stopped": true,
+  "best_epoch_by_fitness": 88,
+  "freeze": 10,
+  "imgsz_train": 800,
+  "batch": 16,
+  "patience": 30,
+  "seed": 42,
+  "cos_lr": true,
+  "augmentation": {
+   "mosaic": 1.0,
+   "close_mosaic": 15,
+   "mixup": 0.0,
+   "copy_paste": 0.0,
+   "hsv_h": 0.015,
+   "hsv_s": 0.5,
+   "hsv_v": 0.3,
+   "degrees": 0.0,
+   "translate": 0.1,
+   "scale": 0.4,
+   "fliplr": 0.5,
+   "flipud": 0.0
+  },
+  "train_seconds": 4015.0,
+  "hard_negatives": {
+   "train_background_images": 126,
+   "heldout_negative_frames": 160,
+   "zip_sha256": "9a795fb366c0bfa3c6af80d4315dc7932330cd939f66b74d66107be87d17a4d2"
+  },
+  "extra_data": {
+   "datasets": [
+    {
+     "workspace": "plant-detection-he7em",
+     "project": "rice-plant-object-detection",
+     "url": "https://universe.roboflow.com/plant-detection-he7em/rice-plant-object-detection",
+     "status": "failed: IndexError: list index out of range"
+    },
+    {
+     "workspace": "rayya",
+     "project": "rice-leaf-disease-01lpc",
+     "url": "https://universe.roboflow.com/rayya/rice-leaf-disease-01lpc",
+     "version": 1,
+     "type": "object-detection",
+     "api_classes": {
+      "Bacterial Blight": 47,
+      "objects": 1,
+      "Blast": 84,
+      "Brownspot": 121,
+      "Tungro": 83
+     },
+     "api_license": null,
+     "augmentation": {
+      "image": {
+       "versions": 3
+      },
+      "rgrayscale": {
+       "percent": 20
+      },
+      "blur": {
+       "pixels": 3.1
+      },
+      "noise": {
+       "percent": 1.84
+      },
+      "brightness": {
+       "percent": 25,
+       "brighten": true,
+       "darken": true
+      }
+     },
+     "status": "ok",
+     "class_mapping": {
+      "Bacterial Blight": "blight",
+      "Blast": "rice blast",
+      "Brownspot": null,
+      "Tungro": null,
+      "objects": null
+     },
+     "images_only_unrelated_dropped": 166
+    },
+    {
+     "workspace": "rikofebrian",
+     "project": "v3_rice_leaf_diseases",
+     "url": "https://universe.roboflow.com/rikofebrian/v3_rice_leaf_diseases",
+     "version": 1,
+     "type": "object-detection",
+     "api_classes": {
+      "Tungro": 1458,
+      "Healthy": 3540,
+      "Blast": 4442,
+      "Bacterial Blight": 1507
+     },
+     "api_license": null,
+     "augmentation": {},
+     "status": "ok",
+     "class_mapping": {
+      "Bacterial Blight": "blight",
+      "Blast": "rice blast",
+      "Healthy": null,
+      "Tungro": null
+     },
+     "images_only_unrelated_dropped": 2000
+    },
+    {
+     "workspace": "yolo-rqava",
+     "project": "rice-diseases-and-insect-damage",
+     "url": "https://universe.roboflow.com/yolo-rqava/rice-diseases-and-insect-damage",
+     "version": 2,
+     "type": "object-detection",
+     "api_classes": {
+      "Brown spot": 227,
+      "Leaf folder": 324,
+      "Caterpillar": 69,
+      "Drainage Impact": 3,
+      "Tungro": 169,
+      "Bacteria-blight-Leaf-folder-Tung": 1,
+      "Stem rot": 82,
+      "Grassy": 68,
+      "Bacterial blight": 413
+     },
+     "api_license": null,
+     "augmentation": {},
+     "status": "ok",
+     "class_mapping": {
+      "Bacteria-blight-Leaf-folder-Tung": "blight",
+      "Bacterial blight": "blight",
+      "Brown spot": null,
+      "Caterpillar": null,
+      "Drainage Impact": null,
+      "Grassy": null,
+      "Leaf folder": "rice-leaf roller",
+      "Stem rot": null,
+      "Tungro": null
+     },
+     "images_only_unrelated_dropped": 211
+    },
+    {
+     "workspace": "laktharu",
+     "project": "rice-pests-ztbeq",
+     "url": "https://universe.roboflow.com/laktharu/rice-pests-ztbeq",
+     "status": "disabled"
+    },
+    {
+     "workspace": "tip-j9zco",
+     "project": "rice-insects",
+     "url": "https://universe.roboflow.com/tip-j9zco/rice-insects",
+     "status": "disabled"
+    }
+   ],
+   "cap_per_class": 450,
+   "phash_max_dist": 6,
+   "dedupe": {
+    "near_dup_of_val_test": 0,
+    "near_dup_of_train": 1,
+    "near_dup_within_extra": 166,
+    "over_cap": 1328,
+    "unreadable": 0
+   },
+   "kept_images": 1096,
+   "kept_images_per_class": {
+    "blight": 463,
+    "rice blast": 450,
+    "rice bug": 0,
+    "rice-leaf roller": 215
+   },
+   "kept_per_source": {
+    "rikofebrian__v3_rice_leaf_diseases": 752,
+    "yolo-rqava__rice-diseases-and-insect-damage": 305,
+    "rayya__rice-leaf-disease-01lpc": 39
+   },
+   "boxes_per_class": {
+    "rice blast": 1877,
+    "blight": 706,
+    "rice-leaf roller": 312
+   },
+   "test_images_with_near_dup_in_train": 0
+  }
+ },
+ "params": {
+  "total": 9950960
+ },
+ "metrics_test": {
+  "imgsz": 640,
+  "precision": 0.8168061458345204,
+  "recall": 0.7007805987705547,
+  "f1": 0.7543580643611414,
+  "mAP50": 0.7469289942481419,
+  "mAP50_95": 0.49699881027591053,
+  "per_class_AP50_95": {
+   "blight": 0.20510813601792427,
+   "rice blast": 0.3001441264534896,
+   "rice bug": 0.8164210832847992,
+   "rice-leaf roller": 0.6663218953474295
+  },
+  "per_class_AP50": {
+   "blight": 0.4595945014181302,
+   "rice blast": 0.7269529376680152,
+   "rice bug": 1.0,
+   "rice-leaf roller": 0.8011685379064221
+  },
+  "per_class_P": {
+   "blight": 0.6250530652372316,
+   "rice blast": 0.8239009507372287,
+   "rice bug": 0.9692852923835419,
+   "rice-leaf roller": 0.8489852749800794
+  },
+  "per_class_R": {
+   "blight": 0.396917488877312,
+   "rice blast": 0.6919191919191919,
+   "rice bug": 1.0,
+   "rice-leaf roller": 0.7142857142857143
+  },
+  "metrics_at_train_imgsz": {
+   "imgsz": 800,
+   "precision": 0.7738444830862952,
+   "recall": 0.7021678496214974,
+   "f1": 0.7362658213908044,
+   "mAP50": 0.7366327600756056,
+   "mAP50_95": 0.4969412181077284,
+   "per_class_AP50_95": {
+    "blight": 0.21535287799307187,
+    "rice blast": 0.3222936968938018,
+    "rice bug": 0.8154648321975054,
+    "rice-leaf roller": 0.6346534653465346
+   },
+   "per_class_AP50": {
+    "blight": 0.4664039707409023,
+    "rice blast": 0.7677324967709079,
+    "rice bug": 0.9910891089108907,
+    "rice-leaf roller": 0.7213054638797213
+   },
+   "per_class_P": {
+    "blight": 0.6075991695898937,
+    "rice blast": 0.775709011223905,
+    "rice bug": 0.9154729585569263,
+    "rice-leaf roller": 0.796596792974456
+   },
+   "per_class_R": {
+    "blight": 0.4670620274648538,
+    "rice blast": 0.7575757575757576,
+    "rice bug": 0.9411764705882353,
+    "rice-leaf roller": 0.6428571428571429
+   }
+  },
+  "definition": "P/R mean over classes at conf maximising mean F1 (Ultralytics), IoU=0.5; primary numbers at imgsz 640 (server size)",
+  "test_images": 51,
+  "test_boxes": 292,
+  "same_test_split_as_run1": true,
+  "operating_conf_threshold_from_val": 0.4,
+  "test_at_operating_threshold": {
+   "conf": 0.4,
+   "TP": 195,
+   "FP": 57,
+   "FN": 97,
+   "P_micro": 0.7738095238064532,
+   "R_micro": 0.6678082191757952,
+   "F1_micro": 0.7169117642059499
+  },
+  "heldout_negatives_at_operating_threshold": {
+   "conf": 0.4,
+   "fp_boxes": 13,
+   "frames_with_fp": 13,
+   "fp_per_frame": 0.08125,
+   "by_class": {
+    "rice blast": 12,
+    "blight": 1
+   }
+  },
+  "heldout_negatives_at_0.25": {
+   "conf": 0.25,
+   "fp_boxes": 18,
+   "frames_with_fp": 18,
+   "fp_per_frame": 0.1125,
+   "by_class": {
+    "rice blast": 16,
+    "blight": 2
+   }
+  }
+ },
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "ultralytics": "8.4.230",
+  "onnx": "1.23.2",
+  "onnxruntime": "1.32.0",
+  "ort_providers": [
+   "TensorrtExecutionProvider",
+   "CUDAExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "opencv": "5.1.0",
+  "numpy": "2.4.6"
+ },
+ "dataset": {
+  "workspace": "label-knoos",
+  "project": "rice-disease-and-pest",
+  "url": "https://universe.roboflow.com/label-knoos/rice-disease-and-pest",
+  "type": "object-detection",
+  "classes": {
+   "rice-leaf roller": 78,
+   "rice bug": 97,
+   "rice blast": 1599,
+   "blight": 469
+  },
+  "license": null,
+  "accessed_at": "2026-12-08T09:11:58.020929Z",
+  "version": "4",
+  "split_policy": {
+   "preserved_source_split": false,
+   "source_stems_in_multiple_splits": 0,
+   "phash_cross_split_groups": 0
+  },
+  "split_counts_original": {
+   "test": 51,
+   "train": 217,
+   "val": 45
+  },
+  "train_images_total": 1439,
+  "extra_data": {
+   "datasets": [
+    {
+     "workspace": "plant-detection-he7em",
+     "project": "rice-plant-object-detection",
+     "url": "https://universe.roboflow.com/plant-detection-he7em/rice-plant-object-detection",
+     "status": "failed: IndexError: list index out of range"
+    },
+    {
+     "workspace": "rayya",
+     "project": "rice-leaf-disease-01lpc",
+     "url": "https://universe.roboflow.com/rayya/rice-leaf-disease-01lpc",
+     "version": 1,
+     "type": "object-detection",
+     "api_classes": {
+      "Bacterial Blight": 47,
+      "objects": 1,
+      "Blast": 84,
+      "Brownspot": 121,
+      "Tungro": 83
+     },
+     "api_license": null,
+     "augmentation": {
+      "image": {
+       "versions": 3
+      },
+      "rgrayscale": {
+       "percent": 20
+      },
+      "blur": {
+       "pixels": 3.1
+      },
+      "noise": {
+       "percent": 1.84
+      },
+      "brightness": {
+       "percent": 25,
+       "brighten": true,
+       "darken": true
+      }
+     },
+     "status": "ok",
+     "class_mapping": {
+      "Bacterial Blight": "blight",
+      "Blast": "rice blast",
+      "Brownspot": null,
+      "Tungro": null,
+      "objects": null
+     },
+     "images_only_unrelated_dropped": 166
+    },
+    {
+     "workspace": "rikofebrian",
+     "project": "v3_rice_leaf_diseases",
+     "url": "https://universe.roboflow.com/rikofebrian/v3_rice_leaf_diseases",
+     "version": 1,
+     "type": "object-detection",
+     "api_classes": {
+      "Tungro": 1458,
+      "Healthy": 3540,
+      "Blast": 4442,
+      "Bacterial Blight": 1507
+     },
+     "api_license": null,
+     "augmentation": {},
+     "status": "ok",
+     "class_mapping": {
+      "Bacterial Blight": "blight",
+      "Blast": "rice blast",
+      "Healthy": null,
+      "Tungro": null
+     },
+     "images_only_unrelated_dropped": 2000
+    },
+    {
+     "workspace": "yolo-rqava",
+     "project": "rice-diseases-and-insect-damage",
+     "url": "https://universe.roboflow.com/yolo-rqava/rice-diseases-and-insect-damage",
+     "version": 2,
+     "type": "object-detection",
+     "api_classes": {
+      "Brown spot": 227,
+      "Leaf folder": 324,
+      "Caterpillar": 69,
+      "Drainage Impact": 3,
+      "Tungro": 169,
+      "Bacteria-blight-Leaf-folder-Tung": 1,
+      "Stem rot": 82,
+      "Grassy": 68,
+      "Bacterial blight": 413
+     },
+     "api_license": null,
+     "augmentation": {},
+     "status": "ok",
+     "class_mapping": {
+      "Bacteria-blight-Leaf-folder-Tung": "blight",
+      "Bacterial blight": "blight",
+      "Brown spot": null,
+      "Caterpillar": null,
+      "Drainage Impact": null,
+      "Grassy": null,
+      "Leaf folder": "rice-leaf roller",
+      "Stem rot": null,
+      "Tungro": null
+     },
+     "images_only_unrelated_dropped": 211
+    },
+    {
+     "workspace": "laktharu",
+     "project": "rice-pests-ztbeq",
+     "url": "https://universe.roboflow.com/laktharu/rice-pests-ztbeq",
+     "status": "disabled"
+    },
+    {
+     "workspace": "tip-j9zco",
+     "project": "rice-insects",
+     "url": "https://universe.roboflow.com/tip-j9zco/rice-insects",
+     "status": "disabled"
+    }
+   ],
+   "cap_per_class": 450,
+   "phash_max_dist": 6,
+   "dedupe": {
+    "near_dup_of_val_test": 0,
+    "near_dup_of_train": 1,
+    "near_dup_within_extra": 166,
+    "over_cap": 1328,
+    "unreadable": 0
+   },
+   "kept_images": 1096,
+   "kept_images_per_class": {
+    "blight": 463,
+    "rice blast": 450,
+    "rice bug": 0,
+    "rice-leaf roller": 215
+   },
+   "kept_per_source": {
+    "rikofebrian__v3_rice_leaf_diseases": 752,
+    "yolo-rqava__rice-diseases-and-insect-damage": 305,
+    "rayya__rice-leaf-disease-01lpc": 39
+   },
+   "boxes_per_class": {
+    "rice blast": 1877,
+    "blight": 706,
+    "rice-leaf roller": 312
+   },
+   "test_images_with_near_dup_in_train": 0
+  },
+  "hard_negatives": {
+   "train_background_images": 126,
+   "heldout_negative_frames": 160,
+   "zip_sha256": "9a795fb366c0bfa3c6af80d4315dc7932330cd939f66b74d66107be87d17a4d2"
+  }
+ }
+}

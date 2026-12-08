@@ -1,0 +1,1223 @@
+{
+ "compare": [
+  {
+   "model": "run1 yolo26n freeze10 @640",
+   "precision": 0.8441,
+   "recall": 0.6888,
+   "f1": 0.7586,
+   "mAP50": 0.7721,
+   "mAP50_95": 0.5256,
+   "AP50_95_blight": 0.267,
+   "AP50_95_rice blast": 0.236,
+   "AP50_95_rice bug": 0.826,
+   "AP50_95_rice-leaf roller": 0.773
+  },
+  {
+   "model": "run3 yolo26s @800",
+   "precision": 0.7738444830862952,
+   "recall": 0.7021678496214974,
+   "f1": 0.7362658213908044,
+   "mAP50": 0.7366327600756056,
+   "mAP50_95": 0.4969412181077284,
+   "AP50_95_blight": 0.21535287799307187,
+   "AP50_95_rice blast": 0.3222936968938018,
+   "AP50_95_rice bug": 0.8154648321975054,
+   "AP50_95_rice-leaf roller": 0.6346534653465346
+  },
+  {
+   "model": "run3 yolo26s @640",
+   "precision": 0.8168061458345204,
+   "recall": 0.7007805987705547,
+   "f1": 0.7543580643611414,
+   "mAP50": 0.7469289942481419,
+   "mAP50_95": 0.49699881027591053,
+   "AP50_95_blight": 0.20510813601792427,
+   "AP50_95_rice blast": 0.3001441264534896,
+   "AP50_95_rice bug": 0.8164210832847992,
+   "AP50_95_rice-leaf roller": 0.6663218953474295
+  }
+ ],
+ "extra_data": {
+  "datasets": [
+   {
+    "workspace": "plant-detection-he7em",
+    "project": "rice-plant-object-detection",
+    "url": "https://universe.roboflow.com/plant-detection-he7em/rice-plant-object-detection",
+    "status": "failed: IndexError: list index out of range"
+   },
+   {
+    "workspace": "rayya",
+    "project": "rice-leaf-disease-01lpc",
+    "url": "https://universe.roboflow.com/rayya/rice-leaf-disease-01lpc",
+    "version": 1,
+    "type": "object-detection",
+    "api_classes": {
+     "Bacterial Blight": 47,
+     "objects": 1,
+     "Blast": 84,
+     "Brownspot": 121,
+     "Tungro": 83
+    },
+    "api_license": null,
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rgrayscale": {
+      "percent": 20
+     },
+     "blur": {
+      "pixels": 3.1
+     },
+     "noise": {
+      "percent": 1.84
+     },
+     "brightness": {
+      "percent": 25,
+      "brighten": true,
+      "darken": true
+     }
+    },
+    "status": "ok",
+    "class_mapping": {
+     "Bacterial Blight": "blight",
+     "Blast": "rice blast",
+     "Brownspot": null,
+     "Tungro": null,
+     "objects": null
+    },
+    "images_only_unrelated_dropped": 166
+   },
+   {
+    "workspace": "rikofebrian",
+    "project": "v3_rice_leaf_diseases",
+    "url": "https://universe.roboflow.com/rikofebrian/v3_rice_leaf_diseases",
+    "version": 1,
+    "type": "object-detection",
+    "api_classes": {
+     "Tungro": 1458,
+     "Healthy": 3540,
+     "Blast": 4442,
+     "Bacterial Blight": 1507
+    },
+    "api_license": null,
+    "augmentation": {},
+    "status": "ok",
+    "class_mapping": {
+     "Bacterial Blight": "blight",
+     "Blast": "rice blast",
+     "Healthy": null,
+     "Tungro": null
+    },
+    "images_only_unrelated_dropped": 2000
+   },
+   {
+    "workspace": "yolo-rqava",
+    "project": "rice-diseases-and-insect-damage",
+    "url": "https://universe.roboflow.com/yolo-rqava/rice-diseases-and-insect-damage",
+    "version": 2,
+    "type": "object-detection",
+    "api_classes": {
+     "Brown spot": 227,
+     "Leaf folder": 324,
+     "Caterpillar": 69,
+     "Drainage Impact": 3,
+     "Tungro": 169,
+     "Bacteria-blight-Leaf-folder-Tung": 1,
+     "Stem rot": 82,
+     "Grassy": 68,
+     "Bacterial blight": 413
+    },
+    "api_license": null,
+    "augmentation": {},
+    "status": "ok",
+    "class_mapping": {
+     "Bacteria-blight-Leaf-folder-Tung": "blight",
+     "Bacterial blight": "blight",
+     "Brown spot": null,
+     "Caterpillar": null,
+     "Drainage Impact": null,
+     "Grassy": null,
+     "Leaf folder": "rice-leaf roller",
+     "Stem rot": null,
+     "Tungro": null
+    },
+    "images_only_unrelated_dropped": 211
+   },
+   {
+    "workspace": "laktharu",
+    "project": "rice-pests-ztbeq",
+    "url": "https://universe.roboflow.com/laktharu/rice-pests-ztbeq",
+    "status": "disabled"
+   },
+   {
+    "workspace": "tip-j9zco",
+    "project": "rice-insects",
+    "url": "https://universe.roboflow.com/tip-j9zco/rice-insects",
+    "status": "disabled"
+   }
+  ],
+  "cap_per_class": 450,
+  "phash_max_dist": 6,
+  "dedupe": {
+   "near_dup_of_val_test": 0,
+   "near_dup_of_train": 1,
+   "near_dup_within_extra": 166,
+   "over_cap": 1328,
+   "unreadable": 0
+  },
+  "kept_images": 1096,
+  "kept_images_per_class": {
+   "blight": 463,
+   "rice blast": 450,
+   "rice bug": 0,
+   "rice-leaf roller": 215
+  },
+  "kept_per_source": {
+   "rikofebrian__v3_rice_leaf_diseases": 752,
+   "yolo-rqava__rice-diseases-and-insect-damage": 305,
+   "rayya__rice-leaf-disease-01lpc": 39
+  },
+  "boxes_per_class": {
+   "rice blast": 1877,
+   "blight": 706,
+   "rice-leaf roller": 312
+  },
+  "test_images_with_near_dup_in_train": 0
+ },
+ "eval": {
+  "800": {
+   "metrics_test": {
+    "imgsz": 800,
+    "precision": 0.7738444830862952,
+    "recall": 0.7021678496214974,
+    "f1": 0.7362658213908044,
+    "mAP50": 0.7366327600756056,
+    "mAP50_95": 0.4969412181077284,
+    "per_class_AP50_95": {
+     "blight": 0.21535287799307187,
+     "rice blast": 0.3222936968938018,
+     "rice bug": 0.8154648321975054,
+     "rice-leaf roller": 0.6346534653465346
+    },
+    "per_class_AP50": {
+     "blight": 0.4664039707409023,
+     "rice blast": 0.7677324967709079,
+     "rice bug": 0.9910891089108907,
+     "rice-leaf roller": 0.7213054638797213
+    },
+    "per_class_P": {
+     "blight": 0.6075991695898937,
+     "rice blast": 0.775709011223905,
+     "rice bug": 0.9154729585569263,
+     "rice-leaf roller": 0.796596792974456
+    },
+    "per_class_R": {
+     "blight": 0.4670620274648538,
+     "rice blast": 0.7575757575757576,
+     "rice bug": 0.9411764705882353,
+     "rice-leaf roller": 0.6428571428571429
+    }
+   },
+   "conf_thr_val_f1": 0.3,
+   "sweep_val": [
+    {
+     "conf": 0.05,
+     "TP": 253,
+     "FP": 302,
+     "FN": 69,
+     "P_micro": 0.4558558558550345,
+     "R_micro": 0.7857142857118457,
+     "F1_micro": 0.5769669322591763
+    },
+    {
+     "conf": 0.1,
+     "TP": 245,
+     "FP": 223,
+     "FN": 77,
+     "P_micro": 0.5235042735031549,
+     "R_micro": 0.7608695652150284,
+     "F1_micro": 0.620253164072469
+    },
+    {
+     "conf": 0.15,
+     "TP": 239,
+     "FP": 180,
+     "FN": 83,
+     "P_micro": 0.5704057279222664,
+     "R_micro": 0.7422360248424155,
+     "F1_micro": 0.6450742235284194
+    },
+    {
+     "conf": 0.2,
+     "TP": 229,
+     "FP": 146,
+     "FN": 93,
+     "P_micro": 0.6106666666650382,
+     "R_micro": 0.7111801242213939,
+     "F1_micro": 0.6571018646373039
+    },
+    {
+     "conf": 0.25,
+     "TP": 224,
+     "FP": 129,
+     "FN": 98,
+     "P_micro": 0.6345609065137832,
+     "R_micro": 0.6956521739108831,
+     "F1_micro": 0.6637037032027918
+    },
+    {
+     "conf": 0.3,
+     "TP": 222,
+     "FP": 106,
+     "FN": 100,
+     "P_micro": 0.6768292682906194,
+     "R_micro": 0.6894409937866788,
+     "F1_micro": 0.6830769225748639
+    },
+    {
+     "conf": 0.35,
+     "TP": 211,
+     "FP": 91,
+     "FN": 111,
+     "P_micro": 0.6986754966864283,
+     "R_micro": 0.6552795031035551,
+     "F1_micro": 0.6762820507803974
+    },
+    {
+     "conf": 0.4,
+     "TP": 203,
+     "FP": 74,
+     "FN": 119,
+     "P_micro": 0.7328519855569211,
+     "R_micro": 0.6304347826067378,
+     "F1_micro": 0.6777963267125788
+    },
+    {
+     "conf": 0.45,
+     "TP": 195,
+     "FP": 63,
+     "FN": 127,
+     "P_micro": 0.7558139534854426,
+     "R_micro": 0.6055900621099205,
+     "F1_micro": 0.6724137926072176
+    },
+    {
+     "conf": 0.5,
+     "TP": 184,
+     "FP": 50,
+     "FN": 138,
+     "P_micro": 0.786324786321426,
+     "R_micro": 0.5714285714267968,
+     "F1_micro": 0.6618705031072667
+    },
+    {
+     "conf": 0.55,
+     "TP": 177,
+     "FP": 36,
+     "FN": 145,
+     "P_micro": 0.8309859154890564,
+     "R_micro": 0.5496894409920817,
+     "F1_micro": 0.6616822425089353
+    },
+    {
+     "conf": 0.6,
+     "TP": 157,
+     "FP": 30,
+     "FN": 165,
+     "P_micro": 0.8395721925088794,
+     "R_micro": 0.4875776397500386,
+     "F1_micro": 0.6168958737960099
+    },
+    {
+     "conf": 0.65,
+     "TP": 129,
+     "FP": 19,
+     "FN": 193,
+     "P_micro": 0.8716216216157323,
+     "R_micro": 0.4006211180111782,
+     "F1_micro": 0.5489361697789589
+    },
+    {
+     "conf": 0.7,
+     "TP": 102,
+     "FP": 10,
+     "FN": 220,
+     "P_micro": 0.9107142857061543,
+     "R_micro": 0.31677018633442,
+     "F1_micro": 0.4700460825642082
+    },
+    {
+     "conf": 0.75,
+     "TP": 69,
+     "FP": 6,
+     "FN": 253,
+     "P_micro": 0.9199999999877333,
+     "R_micro": 0.2142857142850488,
+     "F1_micro": 0.3476070525885197
+    },
+    {
+     "conf": 0.8,
+     "TP": 42,
+     "FP": 1,
+     "FN": 280,
+     "P_micro": 0.9767441860237968,
+     "R_micro": 0.13043478260829058,
+     "F1_micro": 0.23013698609224995
+    },
+    {
+     "conf": 0.85,
+     "TP": 26,
+     "FP": 0,
+     "FN": 296,
+     "P_micro": 0.9999999999615384,
+     "R_micro": 0.08074534161465607,
+     "F1_micro": 0.14942528721720172
+    },
+    {
+     "conf": 0.9,
+     "TP": 8,
+     "FP": 0,
+     "FN": 314,
+     "P_micro": 0.999999999875,
+     "R_micro": 0.024844720496817255,
+     "F1_micro": 0.04848484843724519
+    }
+   ],
+   "sweep_test": [
+    {
+     "conf": 0.05,
+     "TP": 232,
+     "FP": 224,
+     "FN": 60,
+     "P_micro": 0.5087719298234457,
+     "R_micro": 0.7945205479424845,
+     "F1_micro": 0.6203208551373501
+    },
+    {
+     "conf": 0.1,
+     "TP": 226,
+     "FP": 170,
+     "FN": 66,
+     "P_micro": 0.5707070707056295,
+     "R_micro": 0.7739726027370755,
+     "F1_micro": 0.6569767436955618
+    },
+    {
+     "conf": 0.15,
+     "TP": 219,
+     "FP": 134,
+     "FN": 73,
+     "P_micro": 0.6203966005648147,
+     "R_micro": 0.7499999999974315,
+     "F1_micro": 0.6790697669442269
+    },
+    {
+     "conf": 0.2,
+     "TP": 218,
+     "FP": 112,
+     "FN": 74,
+     "P_micro": 0.6606060606040588,
+     "R_micro": 0.7465753424631967,
+     "F1_micro": 0.7009646297246926
+    },
+    {
+     "conf": 0.25,
+     "TP": 212,
+     "FP": 99,
+     "FN": 80,
+     "P_micro": 0.6816720257212808,
+     "R_micro": 0.7260273972577876,
+     "F1_micro": 0.7031509116043002
+    },
+    {
+     "conf": 0.3,
+     "TP": 209,
+     "FP": 81,
+     "FN": 83,
+     "P_micro": 0.7206896551699287,
+     "R_micro": 0.7157534246550831,
+     "F1_micro": 0.7182130579167818
+    },
+    {
+     "conf": 0.35,
+     "TP": 200,
+     "FP": 69,
+     "FN": 92,
+     "P_micro": 0.7434944237890577,
+     "R_micro": 0.6849315068469695,
+     "F1_micro": 0.7130124772166586
+    },
+    {
+     "conf": 0.4,
+     "TP": 197,
+     "FP": 57,
+     "FN": 95,
+     "P_micro": 0.7755905511780489,
+     "R_micro": 0.6746575342442649,
+     "F1_micro": 0.7216117211115001
+    },
+    {
+     "conf": 0.45,
+     "TP": 187,
+     "FP": 49,
+     "FN": 105,
+     "P_micro": 0.7923728813525748,
+     "R_micro": 0.6404109589019165,
+     "F1_micro": 0.7083333328362748
+    },
+    {
+     "conf": 0.5,
+     "TP": 182,
+     "FP": 36,
+     "FN": 110,
+     "P_micro": 0.8348623853172713,
+     "R_micro": 0.6232876712307421,
+     "F1_micro": 0.7137254897038061
+    },
+    {
+     "conf": 0.55,
+     "TP": 166,
+     "FP": 28,
+     "FN": 126,
+     "P_micro": 0.8556701030883729,
+     "R_micro": 0.5684931506829847,
+     "F1_micro": 0.6831275715339803
+    },
+    {
+     "conf": 0.6,
+     "TP": 143,
+     "FP": 19,
+     "FN": 149,
+     "P_micro": 0.8827160493772672,
+     "R_micro": 0.48972602739558313,
+     "F1_micro": 0.6299559466747852
+    },
+    {
+     "conf": 0.65,
+     "TP": 122,
+     "FP": 14,
+     "FN": 170,
+     "P_micro": 0.8970588235228159,
+     "R_micro": 0.41780821917665134,
+     "F1_micro": 0.5700934575076863
+    },
+    {
+     "conf": 0.7,
+     "TP": 97,
+     "FP": 9,
+     "FN": 195,
+     "P_micro": 0.9150943396140085,
+     "R_micro": 0.33219178082078016,
+     "F1_micro": 0.4874371855364006
+    },
+    {
+     "conf": 0.75,
+     "TP": 73,
+     "FP": 7,
+     "FN": 219,
+     "P_micro": 0.9124999999885937,
+     "R_micro": 0.24999999999914385,
+     "F1_micro": 0.3924731179398485
+    },
+    {
+     "conf": 0.8,
+     "TP": 43,
+     "FP": 2,
+     "FN": 249,
+     "P_micro": 0.955555555534321,
+     "R_micro": 0.14726027397209843,
+     "F1_micro": 0.25519287810536323
+    },
+    {
+     "conf": 0.85,
+     "TP": 25,
+     "FP": 1,
+     "FN": 267,
+     "P_micro": 0.9615384615014793,
+     "R_micro": 0.08561643835587118,
+     "F1_micro": 0.15723270425137456
+    },
+    {
+     "conf": 0.9,
+     "TP": 13,
+     "FP": 0,
+     "FN": 279,
+     "P_micro": 0.9999999999230769,
+     "R_micro": 0.044520547945053016,
+     "F1_micro": 0.08524590155717279
+    }
+   ],
+   "neg_fp": [
+    {
+     "conf": 0.05,
+     "fp_boxes": 36,
+     "frames_with_fp": 36,
+     "fp_per_frame": 0.225,
+     "by_class": {
+      "rice blast": 33,
+      "blight": 3
+     }
+    },
+    {
+     "conf": 0.1,
+     "fp_boxes": 22,
+     "frames_with_fp": 22,
+     "fp_per_frame": 0.1375,
+     "by_class": {
+      "rice blast": 20,
+      "blight": 2
+     }
+    },
+    {
+     "conf": 0.15,
+     "fp_boxes": 14,
+     "frames_with_fp": 14,
+     "fp_per_frame": 0.0875,
+     "by_class": {
+      "rice blast": 13,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.2,
+     "fp_boxes": 8,
+     "frames_with_fp": 8,
+     "fp_per_frame": 0.05,
+     "by_class": {
+      "rice blast": 7,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.25,
+     "fp_boxes": 5,
+     "frames_with_fp": 5,
+     "fp_per_frame": 0.03125,
+     "by_class": {
+      "rice blast": 4,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.3,
+     "fp_boxes": 1,
+     "frames_with_fp": 1,
+     "fp_per_frame": 0.00625,
+     "by_class": {
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.35,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.4,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.45,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.5,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.55,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.6,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.65,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.7,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.75,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.8,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.85,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.9,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    }
+   ]
+  },
+  "640": {
+   "metrics_test": {
+    "imgsz": 640,
+    "precision": 0.8168061458345204,
+    "recall": 0.7007805987705547,
+    "f1": 0.7543580643611414,
+    "mAP50": 0.7469289942481419,
+    "mAP50_95": 0.49699881027591053,
+    "per_class_AP50_95": {
+     "blight": 0.20510813601792427,
+     "rice blast": 0.3001441264534896,
+     "rice bug": 0.8164210832847992,
+     "rice-leaf roller": 0.6663218953474295
+    },
+    "per_class_AP50": {
+     "blight": 0.4595945014181302,
+     "rice blast": 0.7269529376680152,
+     "rice bug": 1.0,
+     "rice-leaf roller": 0.8011685379064221
+    },
+    "per_class_P": {
+     "blight": 0.6250530652372316,
+     "rice blast": 0.8239009507372287,
+     "rice bug": 0.9692852923835419,
+     "rice-leaf roller": 0.8489852749800794
+    },
+    "per_class_R": {
+     "blight": 0.396917488877312,
+     "rice blast": 0.6919191919191919,
+     "rice bug": 1.0,
+     "rice-leaf roller": 0.7142857142857143
+    }
+   },
+   "conf_thr_val_f1": 0.4,
+   "sweep_val": [
+    {
+     "conf": 0.05,
+     "TP": 233,
+     "FP": 320,
+     "FN": 89,
+     "P_micro": 0.4213381555146088,
+     "R_micro": 0.7236024844698025,
+     "F1_micro": 0.5325714281050592
+    },
+    {
+     "conf": 0.1,
+     "TP": 228,
+     "FP": 235,
+     "FN": 94,
+     "P_micro": 0.4924406047505563,
+     "R_micro": 0.7080745341592917,
+     "F1_micro": 0.5808917192598743
+    },
+    {
+     "conf": 0.15,
+     "TP": 220,
+     "FP": 195,
+     "FN": 102,
+     "P_micro": 0.5301204819264335,
+     "R_micro": 0.6832298136624745,
+     "F1_micro": 0.5970149248794758
+    },
+    {
+     "conf": 0.2,
+     "TP": 216,
+     "FP": 153,
+     "FN": 106,
+     "P_micro": 0.5853658536569503,
+     "R_micro": 0.6708074534140659,
+     "F1_micro": 0.6251808967508655
+    },
+    {
+     "conf": 0.25,
+     "TP": 208,
+     "FP": 126,
+     "FN": 114,
+     "P_micro": 0.6227544910160996,
+     "R_micro": 0.6459627329172486,
+     "F1_micro": 0.6341463409616486
+    },
+    {
+     "conf": 0.3,
+     "TP": 202,
+     "FP": 109,
+     "FN": 120,
+     "P_micro": 0.6495176848853713,
+     "R_micro": 0.6273291925446356,
+     "F1_micro": 0.6382306472074551
+    },
+    {
+     "conf": 0.35,
+     "TP": 197,
+     "FP": 94,
+     "FN": 125,
+     "P_micro": 0.6769759450148558,
+     "R_micro": 0.6118012422341249,
+     "F1_micro": 0.6427406194013024
+    },
+    {
+     "conf": 0.4,
+     "TP": 189,
+     "FP": 76,
+     "FN": 133,
+     "P_micro": 0.71320754716712,
+     "R_micro": 0.5869565217373076,
+     "F1_micro": 0.6439522993321628
+    },
+    {
+     "conf": 0.45,
+     "TP": 183,
+     "FP": 64,
+     "FN": 139,
+     "P_micro": 0.7408906882561098,
+     "R_micro": 0.5683229813646946,
+     "F1_micro": 0.6432337429159164
+    },
+    {
+     "conf": 0.5,
+     "TP": 168,
+     "FP": 52,
+     "FN": 154,
+     "P_micro": 0.7636363636328926,
+     "R_micro": 0.5217391304331623,
+     "F1_micro": 0.6199261987774132
+    },
+    {
+     "conf": 0.55,
+     "TP": 157,
+     "FP": 39,
+     "FN": 165,
+     "P_micro": 0.8010204081591785,
+     "R_micro": 0.4875776397500386,
+     "F1_micro": 0.6061776057048494
+    },
+    {
+     "conf": 0.6,
+     "TP": 138,
+     "FP": 19,
+     "FN": 184,
+     "P_micro": 0.8789808917141467,
+     "R_micro": 0.4285714285700976,
+     "F1_micro": 0.5762004170934576
+    },
+    {
+     "conf": 0.65,
+     "TP": 109,
+     "FP": 11,
+     "FN": 213,
+     "P_micro": 0.9083333333257638,
+     "R_micro": 0.3385093167691351,
+     "F1_micro": 0.493212669285457
+    },
+    {
+     "conf": 0.7,
+     "TP": 85,
+     "FP": 9,
+     "FN": 237,
+     "P_micro": 0.9042553191393164,
+     "R_micro": 0.2639751552786833,
+     "F1_micro": 0.4086538458020756
+    },
+    {
+     "conf": 0.75,
+     "TP": 56,
+     "FP": 7,
+     "FN": 266,
+     "P_micro": 0.8888888888747796,
+     "R_micro": 0.17391304347772077,
+     "F1_micro": 0.29090909063386067
+    },
+    {
+     "conf": 0.8,
+     "TP": 35,
+     "FP": 0,
+     "FN": 287,
+     "P_micro": 0.9999999999714286,
+     "R_micro": 0.10869565217357548,
+     "F1_micro": 0.19607843119459545
+    },
+    {
+     "conf": 0.85,
+     "TP": 22,
+     "FP": 0,
+     "FN": 300,
+     "P_micro": 0.9999999999545455,
+     "R_micro": 0.06832298136624744,
+     "F1_micro": 0.12790697662371553
+    },
+    {
+     "conf": 0.9,
+     "TP": 9,
+     "FP": 0,
+     "FN": 313,
+     "P_micro": 0.9999999998888889,
+     "R_micro": 0.02795031055891941,
+     "F1_micro": 0.05438066459933736
+    }
+   ],
+   "sweep_test": [
+    {
+     "conf": 0.05,
+     "TP": 225,
+     "FP": 240,
+     "FN": 67,
+     "P_micro": 0.4838709677408949,
+     "R_micro": 0.7705479452028406,
+     "F1_micro": 0.5944517828798933
+    },
+    {
+     "conf": 0.1,
+     "TP": 221,
+     "FP": 167,
+     "FN": 71,
+     "P_micro": 0.5695876288645114,
+     "R_micro": 0.7568493150659013,
+     "F1_micro": 0.6499999995080536
+    },
+    {
+     "conf": 0.15,
+     "TP": 214,
+     "FP": 136,
+     "FN": 78,
+     "P_micro": 0.6114285714268245,
+     "R_micro": 0.7328767123262573,
+     "F1_micro": 0.6666666661686707
+    },
+    {
+     "conf": 0.2,
+     "TP": 211,
+     "FP": 108,
+     "FN": 81,
+     "P_micro": 0.661442006267519,
+     "R_micro": 0.7226027397235527,
+     "F1_micro": 0.6906710305952786
+    },
+    {
+     "conf": 0.25,
+     "TP": 206,
+     "FP": 94,
+     "FN": 86,
+     "P_micro": 0.6866666666643778,
+     "R_micro": 0.7054794520523785,
+     "F1_micro": 0.695945945443686
+    },
+    {
+     "conf": 0.3,
+     "TP": 198,
+     "FP": 72,
+     "FN": 94,
+     "P_micro": 0.7333333333306173,
+     "R_micro": 0.6780821917784997,
+     "F1_micro": 0.7046263340178317
+    },
+    {
+     "conf": 0.35,
+     "TP": 197,
+     "FP": 65,
+     "FN": 95,
+     "P_micro": 0.751908396943695,
+     "R_micro": 0.6746575342442649,
+     "F1_micro": 0.7111913352389709
+    },
+    {
+     "conf": 0.4,
+     "TP": 195,
+     "FP": 57,
+     "FN": 97,
+     "P_micro": 0.7738095238064532,
+     "R_micro": 0.6678082191757952,
+     "F1_micro": 0.7169117642059499
+    },
+    {
+     "conf": 0.45,
+     "TP": 193,
+     "FP": 44,
+     "FN": 99,
+     "P_micro": 0.8143459915577455,
+     "R_micro": 0.6609589041073255,
+     "F1_micro": 0.729678638444045
+    },
+    {
+     "conf": 0.5,
+     "TP": 182,
+     "FP": 35,
+     "FN": 110,
+     "P_micro": 0.8387096774154899,
+     "R_micro": 0.6232876712307421,
+     "F1_micro": 0.7151277008832913
+    },
+    {
+     "conf": 0.55,
+     "TP": 167,
+     "FP": 26,
+     "FN": 125,
+     "P_micro": 0.8652849740887809,
+     "R_micro": 0.5719178082172195,
+     "F1_micro": 0.6886597933324263
+    },
+    {
+     "conf": 0.6,
+     "TP": 142,
+     "FP": 15,
+     "FN": 150,
+     "P_micro": 0.9044585987203538,
+     "R_micro": 0.4863013698613483,
+     "F1_micro": 0.6325167033285748
+    },
+    {
+     "conf": 0.65,
+     "TP": 117,
+     "FP": 8,
+     "FN": 175,
+     "P_micro": 0.9359999999925119,
+     "R_micro": 0.4006849315054771,
+     "F1_micro": 0.5611510787141912
+    },
+    {
+     "conf": 0.7,
+     "TP": 87,
+     "FP": 4,
+     "FN": 205,
+     "P_micro": 0.95604395603345,
+     "R_micro": 0.29794520547843173,
+     "F1_micro": 0.4543080936301154
+    },
+    {
+     "conf": 0.75,
+     "TP": 64,
+     "FP": 3,
+     "FN": 228,
+     "P_micro": 0.9552238805827578,
+     "R_micro": 0.21917808219103022,
+     "F1_micro": 0.35654596069720124
+    },
+    {
+     "conf": 0.8,
+     "TP": 39,
+     "FP": 1,
+     "FN": 253,
+     "P_micro": 0.974999999975625,
+     "R_micro": 0.13356164383515903,
+     "F1_micro": 0.23493975882279716
+    },
+    {
+     "conf": 0.85,
+     "TP": 25,
+     "FP": 0,
+     "FN": 267,
+     "P_micro": 0.99999999996,
+     "R_micro": 0.08561643835587118,
+     "F1_micro": 0.15772870647832102
+    },
+    {
+     "conf": 0.9,
+     "TP": 15,
+     "FP": 0,
+     "FN": 277,
+     "P_micro": 0.9999999999333333,
+     "R_micro": 0.051369863013522706,
+     "F1_micro": 0.0977198696132585
+    }
+   ],
+   "neg_fp": [
+    {
+     "conf": 0.05,
+     "fp_boxes": 44,
+     "frames_with_fp": 44,
+     "fp_per_frame": 0.275,
+     "by_class": {
+      "rice blast": 40,
+      "blight": 4
+     }
+    },
+    {
+     "conf": 0.1,
+     "fp_boxes": 28,
+     "frames_with_fp": 28,
+     "fp_per_frame": 0.175,
+     "by_class": {
+      "rice blast": 25,
+      "blight": 3
+     }
+    },
+    {
+     "conf": 0.15,
+     "fp_boxes": 22,
+     "frames_with_fp": 22,
+     "fp_per_frame": 0.1375,
+     "by_class": {
+      "rice blast": 20,
+      "blight": 2
+     }
+    },
+    {
+     "conf": 0.2,
+     "fp_boxes": 19,
+     "frames_with_fp": 19,
+     "fp_per_frame": 0.11875,
+     "by_class": {
+      "rice blast": 17,
+      "blight": 2
+     }
+    },
+    {
+     "conf": 0.25,
+     "fp_boxes": 18,
+     "frames_with_fp": 18,
+     "fp_per_frame": 0.1125,
+     "by_class": {
+      "rice blast": 16,
+      "blight": 2
+     }
+    },
+    {
+     "conf": 0.3,
+     "fp_boxes": 18,
+     "frames_with_fp": 18,
+     "fp_per_frame": 0.1125,
+     "by_class": {
+      "rice blast": 16,
+      "blight": 2
+     }
+    },
+    {
+     "conf": 0.35,
+     "fp_boxes": 13,
+     "frames_with_fp": 13,
+     "fp_per_frame": 0.08125,
+     "by_class": {
+      "rice blast": 12,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.4,
+     "fp_boxes": 13,
+     "frames_with_fp": 13,
+     "fp_per_frame": 0.08125,
+     "by_class": {
+      "rice blast": 12,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.45,
+     "fp_boxes": 10,
+     "frames_with_fp": 10,
+     "fp_per_frame": 0.0625,
+     "by_class": {
+      "rice blast": 9,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.5,
+     "fp_boxes": 9,
+     "frames_with_fp": 9,
+     "fp_per_frame": 0.05625,
+     "by_class": {
+      "rice blast": 8,
+      "blight": 1
+     }
+    },
+    {
+     "conf": 0.55,
+     "fp_boxes": 3,
+     "frames_with_fp": 3,
+     "fp_per_frame": 0.01875,
+     "by_class": {
+      "rice blast": 3
+     }
+    },
+    {
+     "conf": 0.6,
+     "fp_boxes": 3,
+     "frames_with_fp": 3,
+     "fp_per_frame": 0.01875,
+     "by_class": {
+      "rice blast": 3
+     }
+    },
+    {
+     "conf": 0.65,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.7,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.75,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.8,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.85,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    },
+    {
+     "conf": 0.9,
+     "fp_boxes": 0,
+     "frames_with_fp": 0,
+     "fp_per_frame": 0.0,
+     "by_class": {}
+    }
+   ]
+  }
+ }
+}

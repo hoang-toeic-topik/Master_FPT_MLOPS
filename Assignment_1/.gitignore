@@ -34,3 +34,9 @@ node_modules/
 web/dist/
 .pytest_cache/
 infra/certs/
+!models/v3/
+models/v3/*
+!models/v3/best.pt
+!models/v3/best.onnx
+!models/v3/manifest.json
+!models/v3/data.yaml

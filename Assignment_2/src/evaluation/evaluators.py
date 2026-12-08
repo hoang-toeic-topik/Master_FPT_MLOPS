@@ -127,6 +127,8 @@ def source_grounding(result: Any, case: Optional[dict]) -> EvalScore:
             parts.append(len(in_dom) / len(urls))
             notes.append(f"allowed_domain={len(in_dom)}/{len(urls)}")
     cited = set(re.findall(r"https?://[^\s)\]>\"']+", _get(result, "answer", "") or ""))
+    # loopback service endpoints (e.g. an "A1 unreachable at http://127.0.0.1:9" error) are not citations
+    cited = {u for u in cited if not re.match(r"^https?://(127\.0\.0\.1|localhost)([:/]|$)", u)}
     if cited:
         returned = set(u.rstrip("/.") for u in urls)
         grounded = [u for u in cited if u.rstrip("/.") in returned]

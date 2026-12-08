@@ -937,6 +937,57 @@ def build(args):
                                                        "ONNX / TRT now match PyTorch",
                                                        "lesson: validate the exported file on the serving path"], size=16)
 
+    # A1.7c accuracy gaps & improvement plan
+    m1 = load_json(A1 / "reports/training/metrics_test.json")
+    if m1:
+        pc = m1.get("per_class_AP50_95", {})
+        s = d.content("Accuracy Gaps — Field Video vs Test Set", "A1.7", A1S,
+                      notes="On held-out test images the model gives plausible classes, but on real YouTube field video it boxes people and wide-field scenes as rice-leaf roller "
+                            "at roughly 0.3 to 0.6 confidence. On the CAM03 blast video it produced 163 leaf-roller boxes versus one blast box. The causes are domain shift, "
+                            "because the dataset is mostly close-ups while the videos are wide field shots, and the tiny dataset of 217 training images; blight and blast are the weakest classes.")
+        d.card(s, 0.6, 1.5, 6.0, 2.6, "Observed on real field video", ["people / wide-field scenes boxed as “rice-leaf roller”, conf ≈ 0.3–0.6",
+                                                                       "CAM03 blast video: 163 leaf-roller boxes vs 1 blast box",
+                                                                       f"held-out test images ({m1.get('test_images')} imgs): plausible classes"], size=16)
+        d.card(s, 0.6, 4.3, 6.0, 2.4, "Root cause", ["domain shift: dataset close-ups vs field video",
+                                                      "tiny dataset: 217 train images",
+                                                      "weak classes: blight & blast localisation"], size=16)
+        rows = [["Test set (run1)", "AP50", "AP50-95"]] + [[c, f"{m1['per_class_AP50'][c]:.3f}", f"{pc[c]:.3f}"] for c in pc]
+        rows.append(["all (mAP)", f"{m1['mAP50']:.3f}", f"{m1['mAP50_95']:.3f}"])
+        d.table(s, 7.0, 1.5, 5.75, rows, [2.95, 1.4, 1.4], size=16, row_h=0.5)
+        d.tag(s, 7.0, 1.65 + 0.5 * len(rows), "Evidence: reports/training/metrics_test.json", "real", w=5.75)
+
+        s = d.content("Accuracy Improvement Plan", "A1.7", A1S,
+                      notes="Ranked by impact over effort. First, filter detections over time in video and use per-class confidence thresholds. Second, hard-negative mining with background frames "
+                            "from the field videos. Third, a gentler training recipe for small data. Fourth, merge more public rice datasets. SAHI tiling helps small lesions but is about four "
+                            "times slower and conflicts with five real-time streams. Realistically, about 90 percent precision is reachable with thresholds and temporal filtering at the cost of recall; "
+                            "90 percent mAP50 is unlikely with about 200 training images.")
+        plan = ["1 · temporal filter in video (k-of-n frames, same class / IoU) + per-class conf thresholds",
+                "2 · hard-negative mining: 126 background frames from field videos (+160 held-out frames → FP-rate metric) — run2",
+                "3 · small-data recipe: freeze backbone, no mixup / copy_paste, imgsz 800 for small lesions — run3",
+                "4 · merge public Roboflow Universe rice datasets (license-checked, test dedupe, train-only) — run3",
+                "5 · SAHI / tiling: better small lesions, but ≈ 4× slower → conflicts with 5-stream real time",
+                "6 · realistic target: ≈ 90 % precision via threshold + temporal filter (costs recall); 90 % mAP50 unlikely with ~200 train imgs"]
+        d.card(s, 0.6, 1.5, 7.6, 5.3, "Ranked by impact / effort", plan, size=15)
+        runs = [("run1", m1)]
+        for tag_, cands in (("run2", ["reports/training/v2/metrics_v2.json", "reports/training/v2/metrics_test.json"]),
+                            ("run3", ["reports/training/v3/metrics_v3.json", "reports/training/v3/metrics_test.json"])):
+            mm = next((load_json(A1 / c) for c in cands if (A1 / c).exists()), None)
+            if mm and "compare" in mm:
+                mm = next((r for r in mm["compare"] if "@640" in r.get("model", "") and r.get("model", "").startswith(tag_)), None)
+            if mm and "mAP50" in mm:
+                runs.append((tag_ + "@640", mm))
+        negf = A1 / "reports/training/v3/negatives_v1_vs_v3.json"
+        if negf.exists():
+            ng = load_json(negf)
+            d.text(s, 8.5, 4.6, 4.3, 1.6, f"FP on {ng['n_frames']} held-out field frames (conf 0.4): v1 {ng['v1']['fp_boxes']} boxes (all leaf-roller) → v3 {ng['v3']['fp_boxes']}. "
+                   "v3 fixes field false positives but test mAP is lower → current model stays v1; v3 kept as field-video candidate. v2 abandoned (runtime lost).", size=12)
+        rows = [["Run", "P", "R", "mAP50", "mAP50-95"]] + [[n, f"{m['precision']:.2f}", f"{m['recall']:.2f}", f"{m['mAP50']:.3f}", f"{m['mAP50_95']:.3f}"] for n, m in runs]
+        d.table(s, 8.5, 1.5, 4.25, rows, [0.85, 0.7, 0.7, 0.95, 1.05], size=14, row_h=0.5)
+        y = 1.65 + 0.5 * len(rows)
+        d.tag(s, 8.5, y, "Test set · reports/training/", "real", w=4.25)
+        if len(runs) < 2:
+            d.tag(s, 8.5, y + 0.5, "run3: in progress — no metrics yet", "pending", w=4.25)
+
     # A1.8 performance testing
     s = d.content("Performance Testing", "A1.8", A1S,
                   notes="The benchmark script runs 1, 3 and 5 streams and a sustained five-stream run in which one stream is restarted through the API. "

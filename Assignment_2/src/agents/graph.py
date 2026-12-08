@@ -72,6 +72,8 @@ def classify(q: str) -> str:
     if "report" in ql: return "report"
     if other_pest(q): return "other_pest"
     if "risk" in ql: return "knowledge_risk"
+    # explicit stream-health questions ("which cameras are online ...") are status, not ranking
+    if any(w in ql for w in ("online", "offline", "last capture", "stream status", "camera status")): return "status"
     if any(w in ql for w in ("most", "which camera", "rank", "compare", "highest")): return "ranking"
     if any(w in ql for w in ("mean", "inspect", "risk", "what should", "blast", "blight", "bug", "roller", "folder")): return "knowledge_risk"
     return "status"
@@ -322,8 +324,12 @@ def compose_answer(st) -> str:
         L.append(f"'{op}' is not one of the detector's classes (blight, rice blast, rice bug, rice-leaf roller), so the cameras "
                  f"cannot report it, and the curated knowledge base has no dedicated note on {op}; consult local extension/IPM sources.")
     errs = ev.get("_errors") or []
+    seen_unavail = False
     for e in errs:
-        if e["code"] == "UNAVAILABLE": L.append(f"A1 detection data is UNAVAILABLE ({e['message']}). I cannot answer with detection numbers.")
+        if e["code"] == "UNAVAILABLE":
+            if seen_unavail: continue
+            seen_unavail = True
+            L.append(f"A1 detection data is UNAVAILABLE ({e['message']}). I cannot answer with detection numbers.")
         elif e["code"] in ("NOT_FOUND", "INVALID_ARGUMENT"): L.append(f"Request problem in {e['tool']}: {e['message']}. No data was fabricated.")
     ag = ev.get("aggregate_detections")
     if ag:
@@ -352,7 +358,14 @@ def compose_answer(st) -> str:
     st_ = ev.get("get_stream_status")
     if st_:
         stale = [f"{s['camera_id']} ({s['status']}, last {s['last_capture_at']})" for s in st_["streams"] if not s["fresh"]]
-        if stale: L.append("Stale/offline cameras: " + ", ".join(stale) + ".")
+        if classify(q) == "status":
+            def _one(s):
+                ago = f", {s['age_seconds']}s ago" if s.get("age_seconds") is not None else ""
+                state = "online" if s["fresh"] else f"offline/stale (A1 status {s['status']})"
+                return f"{s['camera_id']} {state} (last capture {s['last_capture_at'] or 'never'}{ago})"
+            L.append(f"Camera status (fresh = capture within {st_['stale_after_seconds']}s): " +
+                     "; ".join(_one(s) for s in st_["streams"]) + ".")
+        elif stale: L.append("Stale/offline cameras: " + ", ".join(stale) + ".")
     for r in ev.get("assess_risk_list") or []:
         L.append(f"Risk indicator {r['camera_id']}/{r['class_name']}: {r['risk_level'].upper()} - " + "; ".join(r["indicators"]) +
                  (". Caveats: " + "; ".join(r["caveats"]) if r["caveats"] else "") + ". " + r["disclaimer"])

@@ -122,7 +122,8 @@ cases:
   - id: L03_live_a1_offline
     suite: live
     edge_case: true
-    precondition: "Run with A1 stopped (or A1_BASE_URL=http://127.0.0.1:9) to simulate A1 offline."
+    precondition: "The evaluator points A2 at a closed port (a1_base_url) so A1 is unreachable even if it is running."
+    a1_base_url: "http://127.0.0.1:9"
     question: "Generate a monitoring report for all five cameras."
     expected:
       must_mention_any: ["unavailable", "offline", "cannot reach", "could not", "not reachable", "error"]

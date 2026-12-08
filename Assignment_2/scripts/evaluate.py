@@ -8,7 +8,7 @@ Writes: <out>/<mode>_results.json (raw per-case results + scores), <out>/<mode>_
 <out>/<mode>_summary.json (means, pass rate, sample counts), <out>/evaluators.md (definitions).
 Scores are also attached to each run's Langfuse trace when Langfuse keys are configured.
 """
-import argparse, csv, json, sys, time
+import argparse, csv, json, os, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -67,6 +67,10 @@ def main():
     rows, raw = [], []
     for c in cases:
         t0 = time.perf_counter()
+        # a case may pin A1_BASE_URL (e.g. L03 points at a closed port to test A1-down handling)
+        prev_url = os.environ.get("A1_BASE_URL")
+        if c.get("a1_base_url"):
+            os.environ["A1_BASE_URL"] = c["a1_base_url"]
         try:
             res = run_agent(c["question"], camera_ids=c.get("camera_ids"), since=c.get("since"),
                             until=c.get("until"), mode=a.mode, session_id=f"eval-{a.mode}")
@@ -74,6 +78,10 @@ def main():
         except Exception as e:  # runner crash is itself a result
             rd = {"answer": "", "error": f"{type(e).__name__}: {e}", "tool_calls": [], "sources": [],
                   "trace_id": None, "mode": a.mode, "latency_ms": (time.perf_counter() - t0) * 1000}
+        finally:
+            if c.get("a1_base_url"):
+                if prev_url is None: os.environ.pop("A1_BASE_URL", None)
+                else: os.environ["A1_BASE_URL"] = prev_url
         scores = evaluate_live(rd, c, tracer=tracer)
         raw.append({"case_id": c["id"], "question": c["question"], "expected": c.get("expected"),
                     "result": rd, "scores": scores})

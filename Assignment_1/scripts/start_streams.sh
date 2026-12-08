@@ -30,7 +30,9 @@ else
            MTX_HLSADDRESS=0.0.0.0:8888 MTX_WEBRTCADDRESS=0.0.0.0:8889 MTX_WEBRTCLOCALUDPADDRESS=0.0.0.0:8189
     echo "[start_streams] LAN MODE: MediaMTX exposed on all interfaces (restrict with ufw to your LAN subnet)"
   fi
-  (cd "$ROOT/infra" && nohup "$MTX" mediamtx.yml >"$LOG/mediamtx.log" 2>&1 & echo $! >"$LOG/mediamtx.pid")
+  # exec => $! is mediamtx's real pid; setsid => own process group (no fork: not a group leader here)
+  (cd "$ROOT/infra" && exec setsid nohup "$MTX" mediamtx.yml) >"$LOG/mediamtx.log" 2>&1 &
+  echo $! >"$LOG/mediamtx.pid"
   sleep 1
   kill -0 "$(cat "$LOG/mediamtx.pid")" || { echo "mediamtx failed; see $LOG/mediamtx.log" >&2; exit 1; }
   echo "[start_streams] mediamtx pid $(cat "$LOG/mediamtx.pid")"

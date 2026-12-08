@@ -39,8 +39,8 @@ test-integration: ## only tests marked 'integration'
 demo-mock: ## MOCK model server + run_a1 (mock, file, synthetic) - not real detections; Ctrl-C stops both (DEMO_DURATION=s optional)
 	MODEL_GRPC_PORT=$(MODEL_GRPC_PORT) A1_API_PORT=$(A1_API_PORT) bash scripts/demo_mock.sh
 
-model-server: ## start model server in foreground (MODEL_BACKEND=onnx|torch|onnx-trt|mock MODEL_DEVICE=cuda|cpu MODEL_HALF=1)
-	bash scripts/start_model_server.sh
+model-server: ## start model server in foreground (MODEL_BACKEND=onnx|torch|onnx-trt|mock MODEL_DEVICE=cuda|cpu MODEL_HALF=1 MODEL_ONNX_PATH=...)
+	MODEL_ONNX_PATH="$${MODEL_ONNX_PATH:-$$( [ -f models/current/optimized/model_640.onnx ] && echo models/current/optimized/model_640.onnx )}" bash scripts/start_model_server.sh
 
 export-optimize: ## export ONNX/FP16/INT8 variants of models/current (FORMATS=onnx,onnx_fp16,...)
 	$(PY) scripts/export_optimize.py --model-dir models/current --formats $(FORMATS)

@@ -30,6 +30,9 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# ONNX backends: explicit optimized model (fallback: default ONNX in MODEL_DIR, handled by start_model_server.sh)
+OPT_ONNX="$MODEL_DIR/optimized/model_640.onnx"
+if [ -z "${MODEL_ONNX_PATH:-}" ] && [ -f "$OPT_ONNX" ]; then export MODEL_ONNX_PATH="$OPT_ONNX"; fi
 MODEL_BACKEND="${MODEL_BACKEND:-torch}" MODEL_DIR="$MODEL_DIR" bash scripts/start_model_server.sh >"$MS_LOG" 2>&1 &
 MS_PID=$!
 echo "$MS_PID" > "$RUN/model_server.pid"
