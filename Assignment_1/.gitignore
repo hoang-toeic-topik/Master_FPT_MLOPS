@@ -16,7 +16,10 @@ models/agrivision-yolo26n-*/*
 !models/agrivision-yolo26n-*/best.onnx
 !models/agrivision-yolo26n-*/manifest.json
 !models/agrivision-yolo26n-*/data.yaml
-# Held-out test images are never committed
+!models/agrivision-yolo26n-*/optimized/
+models/agrivision-yolo26n-*/optimized/*
+!models/agrivision-yolo26n-*/optimized/model_640.onnx
+# Models and held-out test images are never committed
 models/**/test_subset/
 data/
 datasets/

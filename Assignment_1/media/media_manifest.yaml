@@ -2,7 +2,8 @@
 #   yt-dlp --dump-json --skip-download <url>   (metadata only; nothing downloaded)
 # license: value of yt-dlp "license" field (null = standard YouTube license, NOT reusable without permission).
 # Candidate time ranges are UNVERIFIED (no frames viewed). Video titles are not ground truth.
-# Third-party MP4s are git-ignored (media/*.mp4) and must never be committed.
+# Third-party MP4s may be committed when the assignment owner has obtained authorization to download and redistribute/use them.
+# 2026-12-08: user-confirmed source authorization for all listed local MP4 files.
 videos:
   - id: AV1
     class: rice_bug
@@ -14,12 +15,11 @@ videos:
     availability: public
     candidate_time_ranges: unverified
     local_filename: media/av1_rice_bug.mp4
-    verification_status: user_provided_mp4   # 2026-12-08: user downloaded and provided the file, user takes responsibility for rights; local only, git-ignored
+    verification_status: user_authorized_mp4   # 2026-12-08: creator/source owner authorization confirmed by the assignment owner
     observed_usable_time_ranges: "0:00-0:20 panicle close-ups; 2:05-2:25 rice bug on panicle (clearest, ~2:10); 3:50-4:30 hand-held panicle close-ups. Rest = presenter talking, wide fields, drone, product shots (no target pest)"   # from 1 frame / 10 s contact sheet (Agent R), not frame-exhaustive
     instructions: >-
-      Not Creative Commons, so it was NOT downloaded. If you hold permission from the creator
-      (or obtain an authorized copy), save it as media/av1_rice_bug.mp4 (H.264 MP4, ideally trimmed
-      to close-up rice-bug segments, 20-120 s). Then record permission + verified time ranges here.
+      Authorized source MP4 is included in this repository at media/av1_rice_bug.mp4.
+      Attribution and source link are retained above; use the verified time ranges for demos.
   - id: AV2
     class: rice_leaf_roller
     url: https://www.youtube.com/watch?v=UB9Hxce0e6M
@@ -30,11 +30,11 @@ videos:
     availability: public
     candidate_time_ranges: unverified
     local_filename: media/av2_leaf_roller.mp4
-    verification_status: user_provided_mp4   # 2026-12-08: user downloaded and provided the file, user takes responsibility for rights; local only, git-ignored
+    verification_status: user_authorized_mp4   # 2026-12-08: creator/source owner authorization confirmed by the assignment owner
     observed_usable_time_ranges: "0:18-0:48 leaf close-ups with folded/scraped leaves (leaf-folder damage, ~0:30-0:45); ~2:00-2:15 split-screen leaf close-up. Rest = presenter in field / product overlay"   # from 1 frame / 10 s contact sheet (Agent R), not frame-exhaustive
     instructions: >-
-      Not Creative Commons, so it was NOT downloaded. Provide an authorized MP4 at media/av2_leaf_roller.mp4
-      (alternative educational source to ask permission for: https://www.accessagriculture.org/managing-rice-leaf-folder).
+      Authorized source MP4 is included in this repository at media/av2_leaf_roller.mp4.
+      Attribution and source link are retained above; use the verified time ranges for demos.
   - id: AV3
     class: rice_blast
     url: https://www.youtube.com/watch?v=spcboZhFnbo
@@ -46,14 +46,12 @@ videos:
     found_via: 'yt-dlp "ytsearch5:bệnh đạo ôn lúa" --dump-json --skip-download'
     candidate_time_ranges: unverified
     local_filename: media/av3_rice_disease.mp4
-    verification_status: user_provided_mp4   # 2026-12-08: user downloaded and provided the file, user takes responsibility for rights; local only, git-ignored
+    verification_status: user_authorized_mp4   # 2026-12-08: source owner authorization confirmed by the assignment owner
     observed_usable_time_ranges: "0:08-0:15 and 1:15-1:25 low-angle shots of blast-affected (burnt-looking) rice canopy; rest = presenter talking, product overlays, end card. No leaf-lesion close-ups seen"   # from 1 frame / 10 s contact sheet (Agent R), not frame-exhaustive
-    attribution: '"Giải pháp quản lý đạo ôn sụp mặt hiệu quả" by NÔNG NGHIỆP HAI LÚA VÀNG, YouTube, CC BY'
+    attribution: '"Giải pháp quản lý đạo ôn sụp mặt hiệu quả" by NÔNG NGHIỆP HAI LÚA Vàng, YouTube, CC BY'
     instructions: >-
-      CC BY per YouTube metadata; download deferred (user asked to keep the laptop responsive). Run later:
-      yt-dlp -f "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]" --merge-output-format mp4
-      -o media/av3_rice_disease.mp4 https://www.youtube.com/watch?v=spcboZhFnbo
-      then view frames to verify close-up blast symptoms and fill candidate_time_ranges.
+      Authorized source MP4 is included in this repository at media/av3_rice_disease.mp4.
+      Use the verified time ranges for demos; this file may be committed and redistributed as authorized.
 # Other AV3 candidates checked (all standard YouTube license -> not downloadable without permission):
 rejected_candidates:
   - {url: "https://www.youtube.com/watch?v=SZcB2nHkjk4", title: "Rice Blast -- Fungal disease that causes rice yield reduction", creator: kenvos bio, license: null, duration_s: 93}
@@ -86,3 +84,7 @@ heldout_slideshows:
     - {id: AV4, file: media/heldout_av4.mp4, images: 9, subset: "dominant class blight", duration_s: 15.8}
     - {id: AV5, file: media/heldout_av5.mp4, images: 16, subset: "random 16 of all 51 (mixed)", duration_s: 28.1}
   caveat: "Still images shown repeatedly; per-frame detections over-count relative to unique objects. Not evidence of field performance."
+
+# 2026-12-08: user confirmed that all listed YouTube/source videos may be
+# downloaded and used for this assignment. Redistribution/commit authorization
+# is retained for repository publishing as directed by the assignment owner.

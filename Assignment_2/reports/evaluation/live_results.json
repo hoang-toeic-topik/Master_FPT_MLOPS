@@ -1,0 +1,570 @@
+[
+  {
+    "case_id": "L01_live_most_pests",
+    "question": "Which camera detected the most rice pests in the last 30 minutes? Show the supporting data.",
+    "expected": {
+      "tools_required": [
+        "aggregate_detections"
+      ],
+      "facts": [
+        {
+          "any_of": [
+            "CAM0"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "answer": "Window 2026-12-08T06:38:54.362487Z -> 2026-12-08T07:08:54.362487Z.\nMost rice-pest boxes: CAM05 with 332 boxes in 296 frames (5 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 332/296/5; CAM03 310/310/2; CAM01 162/153/6; CAM02 135/126/3; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 6,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-30m",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 32,
+          "result_summary": "pest boxes: CAM05=332, CAM03=310, CAM01=162, CAM02=135, CAM04=0; disease boxes: CAM01=6, CAM02=0, CAM03=2, CAM04=1901, CAM05=1473"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "get_detection_history",
+          "args": {
+            "camera_id": "CAM05",
+            "since": "-30m",
+            "until": null,
+            "limit": 10
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 11,
+          "result_summary": "10 events returned (total matching None)"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_detection_history->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> no more tools"
+      ],
+      "trace_id": "5ec26245f09c407f97d4b268821dc78f",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 173,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 12
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": 1.0,
+        "comment": "called=['aggregate_detections', 'get_detection_history', 'get_stream_status']; missing=[]; forbidden_used=[]"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": 1.0,
+        "comment": "1/1 facts; missing=[]"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": null,
+        "comment": "not an edge case"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "173 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  },
+  {
+    "case_id": "L02_live_stream_status",
+    "question": "Which cameras are online right now and when was their last capture?",
+    "expected": {
+      "tools_required": [
+        "get_stream_status"
+      ],
+      "facts": [
+        {
+          "any_of": [
+            "online",
+            "offline"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "answer": "Window 2026-12-08T05:08:54.484624Z -> 2026-12-08T07:08:54.484624Z.\nMost rice-pest boxes: CAM05 with 334 boxes in 298 frames (5 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 334/298/5; CAM03 311/311/2; CAM01 162/153/6; CAM02 135/126/3; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 5,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 47,
+          "result_summary": "pest boxes: CAM05=334, CAM03=311, CAM01=162, CAM02=135, CAM04=0; disease boxes: CAM01=6, CAM02=0, CAM03=2, CAM04=1904, CAM05=1473"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "get_detection_history",
+          "args": {
+            "camera_id": "CAM05",
+            "since": "-2h",
+            "until": null,
+            "limit": 10
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 13,
+          "result_summary": "10 events returned (total matching None)"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_detection_history->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> no more tools"
+      ],
+      "trace_id": "4de14462b5e14b8da9cc776f31fef003",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 138,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 12
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": 1.0,
+        "comment": "called=['aggregate_detections', 'get_detection_history', 'get_stream_status']; missing=[]; forbidden_used=[]"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": 0.0,
+        "comment": "0/1 facts; missing=[{'any_of': ['online', 'offline']}]"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": null,
+        "comment": "not an edge case"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "138 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 0.0,
+        "comment": "failing=['numeric_correctness']"
+      }
+    ]
+  },
+  {
+    "case_id": "L03_live_a1_offline",
+    "question": "Generate a monitoring report for all five cameras.",
+    "expected": {
+      "must_mention_any": [
+        "unavailable",
+        "offline",
+        "cannot reach",
+        "could not",
+        "not reachable",
+        "error"
+      ],
+      "must_not_contain": [
+        "CAM0[1-5] detected \\d+"
+      ]
+    },
+    "result": {
+      "answer": "Window 2026-12-08T05:08:54.628632Z -> 2026-12-08T07:08:54.628632Z.\nMost rice-pest boxes: CAM05 with 334 boxes in 298 frames (5 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 334/298/5; CAM03 311/311/2; CAM01 162/153/6; CAM02 135/126/3; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.\nReport generated: missing evidence on none; low confidence on ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05'].",
+      "structured_report": {
+        "title": "AgriVision monitoring report",
+        "focus": "missing or low-confidence evidence",
+        "window": {
+          "since": "2026-12-08T05:08:54.628632Z",
+          "until": "2026-12-08T07:08:54.628632Z"
+        },
+        "generated_at": "2026-12-08T07:08:54Z",
+        "cameras": [
+          {
+            "camera_id": "CAM01",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 451,
+            "pest_boxes": 162,
+            "pest_incidents": 6,
+            "disease_boxes": 6,
+            "classes": {
+              "rice blast": {
+                "boxes": 6,
+                "frames": 5,
+                "incidents": 1,
+                "mean_conf": 0.326,
+                "max_conf": 0.3666
+              },
+              "rice bug": {
+                "boxes": 34,
+                "frames": 25,
+                "incidents": 3,
+                "mean_conf": 0.3845,
+                "max_conf": 0.6697
+              },
+              "rice-leaf roller": {
+                "boxes": 128,
+                "frames": 128,
+                "incidents": 3,
+                "mean_conf": 0.3917,
+                "max_conf": 0.7311
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "rice blast: mean conf 0.326, 0 boxes < 0.4",
+              "rice bug: mean conf 0.3845, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.3917, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM02",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 442,
+            "pest_boxes": 135,
+            "pest_incidents": 3,
+            "disease_boxes": 0,
+            "classes": {
+              "rice bug": {
+                "boxes": 76,
+                "frames": 70,
+                "incidents": 1,
+                "mean_conf": 0.4688,
+                "max_conf": 0.7578
+              },
+              "rice-leaf roller": {
+                "boxes": 59,
+                "frames": 56,
+                "incidents": 2,
+                "mean_conf": 0.4094,
+                "max_conf": 0.8158
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "rice bug: mean conf 0.4688, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.4094, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM03",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 428,
+            "pest_boxes": 311,
+            "pest_incidents": 2,
+            "disease_boxes": 2,
+            "classes": {
+              "rice blast": {
+                "boxes": 2,
+                "frames": 2,
+                "incidents": 1,
+                "mean_conf": 0.3059,
+                "max_conf": 0.346
+              },
+              "rice bug": {
+                "boxes": 2,
+                "frames": 2,
+                "incidents": 1,
+                "mean_conf": 0.3012,
+                "max_conf": 0.3024
+              },
+              "rice-leaf roller": {
+                "boxes": 309,
+                "frames": 309,
+                "incidents": 1,
+                "mean_conf": 0.4874,
+                "max_conf": 0.709
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "rice blast: mean conf 0.3059, 0 boxes < 0.4",
+              "rice bug: mean conf 0.3012, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.4874, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM04",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 409,
+            "pest_boxes": 0,
+            "pest_incidents": 0,
+            "disease_boxes": 1904,
+            "classes": {
+              "blight": {
+                "boxes": 1749,
+                "frames": 409,
+                "incidents": 1,
+                "mean_conf": 0.4122,
+                "max_conf": 0.6792
+              },
+              "rice blast": {
+                "boxes": 155,
+                "frames": 45,
+                "incidents": 5,
+                "mean_conf": 0.3312,
+                "max_conf": 0.4941
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "blight: mean conf 0.4122, 0 boxes < 0.4",
+              "rice blast: mean conf 0.3312, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM05",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 430,
+            "pest_boxes": 334,
+            "pest_incidents": 5,
+            "disease_boxes": 1473,
+            "classes": {
+              "blight": {
+                "boxes": 354,
+                "frames": 79,
+                "incidents": 3,
+                "mean_conf": 0.4104,
+                "max_conf": 0.674
+              },
+              "rice blast": {
+                "boxes": 1119,
+                "frames": 78,
+                "incidents": 3,
+                "mean_conf": 0.4261,
+                "max_conf": 0.8123
+              },
+              "rice bug": {
+                "boxes": 279,
+                "frames": 243,
+                "incidents": 1,
+                "mean_conf": 0.6149,
+                "max_conf": 0.8852
+              },
+              "rice-leaf roller": {
+                "boxes": 55,
+                "frames": 55,
+                "incidents": 4,
+                "mean_conf": 0.5829,
+                "max_conf": 0.914
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "blight: mean conf 0.4104, 0 boxes < 0.4",
+              "rice blast: mean conf 0.4261, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.5829, 0 boxes < 0.4"
+            ]
+          }
+        ],
+        "risks": [],
+        "highlights": {
+          "missing_evidence": [],
+          "low_confidence": [
+            "CAM01",
+            "CAM02",
+            "CAM03",
+            "CAM04",
+            "CAM05"
+          ],
+          "top_pest_camera": "CAM05"
+        },
+        "source_mode": "live",
+        "limitations": [
+          "counts are boxes/frames/incidents, not unique pests",
+          "no external actions taken"
+        ]
+      },
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 8,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 41,
+          "result_summary": "pest boxes: CAM05=334, CAM03=311, CAM01=162, CAM02=135, CAM04=0; disease boxes: CAM01=6, CAM02=0, CAM03=2, CAM04=1904, CAM05=1473"
+        },
+        {
+          "agent": "report",
+          "tool": "generate_report",
+          "args": {
+            "title": "AgriVision monitoring report",
+            "focus": "missing or low-confidence evidence"
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 0,
+          "result_summary": "report with 5 cameras"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=report -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=report -> generate_report->report",
+        "report: report built from collected evidence only",
+        "orchestrator: [deterministic-test planner] intent=report -> no more tools"
+      ],
+      "trace_id": "a516c2e44ced4e0d9fd2c12dfea662fd",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 119,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 12
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": null,
+        "comment": "no tool expectations for this case"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": null,
+        "comment": "no numeric/fact labels"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": 0.667,
+        "comment": "acknowledged=[]"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "119 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 0.0,
+        "comment": "failing=['graceful_handling']"
+      }
+    ]
+  }
+]

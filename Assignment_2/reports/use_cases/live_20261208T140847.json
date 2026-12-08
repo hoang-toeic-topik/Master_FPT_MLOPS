@@ -1,0 +1,732 @@
+[
+  {
+    "case": "UC1_most_pests_30m",
+    "question": "Which camera detected the most rice pests in the last 30 minutes? Show the supporting data.",
+    "kwargs": {},
+    "result": {
+      "answer": "Window 2026-12-08T06:38:46.331582Z -> 2026-12-08T07:08:46.331582Z.\nMost rice-pest boxes: CAM05 with 303 boxes in 276 frames (4 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 303/276/4; CAM03 271/271/2; CAM01 151/142/6; CAM02 132/123/3; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 6,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-30m",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 29,
+          "result_summary": "pest boxes: CAM05=303, CAM03=271, CAM01=151, CAM02=132, CAM04=0; disease boxes: CAM01=6, CAM02=0, CAM03=2, CAM04=1700, CAM05=1150"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "get_detection_history",
+          "args": {
+            "camera_id": "CAM05",
+            "since": "-30m",
+            "until": null,
+            "limit": 10
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 9,
+          "result_summary": "10 events returned (total matching None)"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_detection_history->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> no more tools"
+      ],
+      "trace_id": "4264604222f44a788077b233bcade476",
+      "session_id": "e3a56b4316fa",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 155,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 12
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "UC2_rice_blast_CAM03",
+    "question": "What might rice blast detections on CAM03 mean, and what should I inspect next?",
+    "kwargs": {},
+    "result": {
+      "answer": "Window 2026-12-08T05:08:46.431522Z -> 2026-12-08T07:08:46.431522Z.\nCAM03 (388 frames inferred): rice blast: 2 boxes, 2 frames, 1 incidents, mean conf 0.3059, rice bug: 2 boxes, 2 frames, 1 incidents, mean conf 0.3012, rice-leaf roller: 269 boxes, 269 frames, 1 incidents, mean conf 0.4757.\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.\nRisk indicator CAM03/rice blast: UNKNOWN - insufficient evidence: all detections low confidence (max 0.346 < 0.4). Rule-based indicator from automated detections, not a diagnosis. Confirm in the field / with extension staff.\nReference notes (curated KB): Rice blast (Magnaporthe oryzae / Pyricularia oryzae) - What to inspect next | Rice blast (Magnaporthe oryzae / Pyricularia oryzae) - Symptoms | Bacterial leaf blight (Xanthomonas oryzae pv. oryzae) - What to inspect next\nWhat to inspect next: Walk the area seen by the camera and check several hills for spindle-shaped lesions on young leaves, collar rot, and neck or node discoloration at heading. Note the crop growth stage and how many plants show lesions. Compare with nearby plots. Confirm with a local extension officer or plant pathologist before any treatment decision; follow local IPM guidance and product labels rather than generic advice.\nWeather: unavailable (no field location configured (A2_WEATHER_LAT/LON))",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": [
+              "CAM03"
+            ],
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 34,
+          "result_summary": "CAM03 rice blast: 2 boxes / 2 frames / 1 incidents, rice bug: 2 boxes / 2 frames / 1 incidents, rice-leaf roller: 269 boxes / 269 frames / 1 incidents"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "search_pest_knowledge",
+          "args": {
+            "query": "What might rice blast detections on CAM03 mean, and what should I inspect next?",
+            "class_name": "rice blast",
+            "top_k": 3
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 7,
+          "result_summary": "3 excerpts: rice_blast.md, rice_blast.md, bacterial_leaf_blight.md"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "assess_risk",
+          "args": {
+            "camera_id": "CAM03",
+            "class_name": "rice blast",
+            "since": "-2h"
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 0,
+          "result_summary": "risk=unknown (CAM03/rice blast)"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "get_weather",
+          "args": {},
+          "ok": true,
+          "error": null,
+          "latency_ms": 0,
+          "result_summary": "weather status=unavailable"
+        }
+      ],
+      "sources": [
+        {
+          "title": "IRRI Rice Knowledge Bank - Blast (leaf and collar)",
+          "url": "https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/blast-leaf-collar"
+        },
+        {
+          "title": "IRRI Rice Knowledge Bank - Blast (node and neck)",
+          "url": "https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/blast-node-neck"
+        },
+        {
+          "title": "IRRI Rice Knowledge Bank - Bacterial blight",
+          "url": "https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/bacterial-blight"
+        }
+      ],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=knowledge_risk -> aggregate_detections->monitoring",
+        "monitoring: top pest camera CAM03; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=knowledge_risk -> search_pest_knowledge->knowledge_risk, assess_risk->knowledge_risk, get_weather->knowledge_risk",
+        "knowledge_risk: 3 KB excerpts; risks: CAM03/rice blast=unknown",
+        "orchestrator: [deterministic-test planner] intent=knowledge_risk -> no more tools"
+      ],
+      "trace_id": "493b2cd07e8347e8a2b00679835aa91f",
+      "session_id": "4462ac2fe538",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 100,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 9
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "UC3_report_all",
+    "question": "Generate a monitoring report for all five cameras and highlight missing or low-confidence evidence.",
+    "kwargs": {},
+    "result": {
+      "answer": "Window 2026-12-08T05:08:46.550502Z -> 2026-12-08T07:08:46.550502Z.\nMost rice-pest boxes: CAM05 with 303 boxes in 276 frames (4 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 303/276/4; CAM03 272/272/2; CAM01 152/143/6; CAM02 132/123/3; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.\nReport generated: missing evidence on none; low confidence on ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05'].",
+      "structured_report": {
+        "title": "AgriVision monitoring report",
+        "focus": "missing or low-confidence evidence",
+        "window": {
+          "since": "2026-12-08T05:08:46.550502Z",
+          "until": "2026-12-08T07:08:46.550502Z"
+        },
+        "generated_at": "2026-12-08T07:08:46Z",
+        "cameras": [
+          {
+            "camera_id": "CAM01",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 412,
+            "pest_boxes": 152,
+            "pest_incidents": 6,
+            "disease_boxes": 6,
+            "classes": {
+              "rice blast": {
+                "boxes": 6,
+                "frames": 5,
+                "incidents": 1,
+                "mean_conf": 0.326,
+                "max_conf": 0.3666
+              },
+              "rice bug": {
+                "boxes": 34,
+                "frames": 25,
+                "incidents": 3,
+                "mean_conf": 0.3845,
+                "max_conf": 0.6697
+              },
+              "rice-leaf roller": {
+                "boxes": 118,
+                "frames": 118,
+                "incidents": 3,
+                "mean_conf": 0.3964,
+                "max_conf": 0.7311
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "rice blast: mean conf 0.326, 0 boxes < 0.4",
+              "rice bug: mean conf 0.3845, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.3964, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM02",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 403,
+            "pest_boxes": 132,
+            "pest_incidents": 3,
+            "disease_boxes": 0,
+            "classes": {
+              "rice bug": {
+                "boxes": 76,
+                "frames": 70,
+                "incidents": 1,
+                "mean_conf": 0.4688,
+                "max_conf": 0.7578
+              },
+              "rice-leaf roller": {
+                "boxes": 56,
+                "frames": 53,
+                "incidents": 2,
+                "mean_conf": 0.4161,
+                "max_conf": 0.8158
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "rice bug: mean conf 0.4688, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.4161, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM03",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 389,
+            "pest_boxes": 272,
+            "pest_incidents": 2,
+            "disease_boxes": 2,
+            "classes": {
+              "rice blast": {
+                "boxes": 2,
+                "frames": 2,
+                "incidents": 1,
+                "mean_conf": 0.3059,
+                "max_conf": 0.346
+              },
+              "rice bug": {
+                "boxes": 2,
+                "frames": 2,
+                "incidents": 1,
+                "mean_conf": 0.3012,
+                "max_conf": 0.3024
+              },
+              "rice-leaf roller": {
+                "boxes": 270,
+                "frames": 270,
+                "incidents": 1,
+                "mean_conf": 0.4759,
+                "max_conf": 0.709
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "rice blast: mean conf 0.3059, 0 boxes < 0.4",
+              "rice bug: mean conf 0.3012, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.4759, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM04",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 370,
+            "pest_boxes": 0,
+            "pest_incidents": 0,
+            "disease_boxes": 1712,
+            "classes": {
+              "blight": {
+                "boxes": 1588,
+                "frames": 370,
+                "incidents": 1,
+                "mean_conf": 0.4096,
+                "max_conf": 0.6792
+              },
+              "rice blast": {
+                "boxes": 124,
+                "frames": 36,
+                "incidents": 4,
+                "mean_conf": 0.3312,
+                "max_conf": 0.4941
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "blight: mean conf 0.4096, 0 boxes < 0.4",
+              "rice blast: mean conf 0.3312, 0 boxes < 0.4"
+            ]
+          },
+          {
+            "camera_id": "CAM05",
+            "status": "online",
+            "fresh": true,
+            "frames_inferred": 391,
+            "pest_boxes": 303,
+            "pest_incidents": 4,
+            "disease_boxes": 1156,
+            "classes": {
+              "blight": {
+                "boxes": 348,
+                "frames": 77,
+                "incidents": 3,
+                "mean_conf": 0.4117,
+                "max_conf": 0.674
+              },
+              "rice blast": {
+                "boxes": 808,
+                "frames": 61,
+                "incidents": 3,
+                "mean_conf": 0.4279,
+                "max_conf": 0.8123
+              },
+              "rice bug": {
+                "boxes": 259,
+                "frames": 232,
+                "incidents": 1,
+                "mean_conf": 0.6248,
+                "max_conf": 0.8852
+              },
+              "rice-leaf roller": {
+                "boxes": 44,
+                "frames": 44,
+                "incidents": 3,
+                "mean_conf": 0.5299,
+                "max_conf": 0.914
+              }
+            },
+            "missing_evidence": [],
+            "low_confidence": [
+              "blight: mean conf 0.4117, 0 boxes < 0.4",
+              "rice blast: mean conf 0.4279, 0 boxes < 0.4",
+              "rice-leaf roller: mean conf 0.5299, 0 boxes < 0.4"
+            ]
+          }
+        ],
+        "risks": [],
+        "highlights": {
+          "missing_evidence": [],
+          "low_confidence": [
+            "CAM01",
+            "CAM02",
+            "CAM03",
+            "CAM04",
+            "CAM05"
+          ],
+          "top_pest_camera": "CAM05"
+        },
+        "source_mode": "live",
+        "limitations": [
+          "counts are boxes/frames/incidents, not unique pests",
+          "no external actions taken"
+        ]
+      },
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 6,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 32,
+          "result_summary": "pest boxes: CAM05=303, CAM03=272, CAM01=152, CAM02=132, CAM04=0; disease boxes: CAM01=6, CAM02=0, CAM03=2, CAM04=1712, CAM05=1156"
+        },
+        {
+          "agent": "report",
+          "tool": "generate_report",
+          "args": {
+            "title": "AgriVision monitoring report",
+            "focus": "missing or low-confidence evidence"
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 1,
+          "result_summary": "report with 5 cameras"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=report -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=report -> generate_report->report",
+        "report: report built from collected evidence only",
+        "orchestrator: [deterministic-test planner] intent=report -> no more tools"
+      ],
+      "trace_id": "5d91fcaa19704931b626bd179f61e4e7",
+      "session_id": "ce6ba6c00a4d",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 110,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 12
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "EDGE_no_detections",
+    "question": "How many rice pests were detected on CAM05 in the last 30 minutes?",
+    "kwargs": {},
+    "result": {
+      "answer": "Window 2026-12-08T06:38:46.667776Z -> 2026-12-08T07:08:46.667776Z.\nMost rice-pest boxes: CAM05 with 303 boxes in 276 frames (4 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 303/276/4\nCAM05 (391 frames inferred): blight: 348 boxes, 77 frames, 3 incidents, mean conf 0.4117, rice blast: 808 boxes, 61 frames, 3 incidents, mean conf 0.4279, rice bug: 259 boxes, 232 frames, 1 incidents, mean conf 0.6248, rice-leaf roller: 44 boxes, 44 frames, 3 incidents, mean conf 0.5299.\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": [
+              "CAM05"
+            ]
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 10,
+          "result_summary": "CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": [
+              "CAM05"
+            ],
+            "since": "-30m",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 38,
+          "result_summary": "CAM05 blight: 348 boxes / 77 frames / 3 incidents, rice blast: 808 boxes / 61 frames / 3 incidents, rice bug: 259 boxes / 232 frames / 1 incidents, rice-leaf roller: 44 boxes / 44 frames / 3 incidents"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=status -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=status -> no more tools"
+      ],
+      "trace_id": "ddc2c3603c814ef09cf75e4f7c8ff3ca",
+      "session_id": "cbc060b55a07",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 2,
+      "latency_ms": 116,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 17
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "EDGE_stale",
+    "question": "Is CAM05 fresh, and what is its status?",
+    "kwargs": {
+      "camera_ids": [
+        "CAM05"
+      ]
+    },
+    "result": {
+      "answer": "Window 2026-12-08T05:08:46.783972Z -> 2026-12-08T07:08:46.783972Z.\nMost rice-pest boxes: CAM05 with 303 boxes in 276 frames (4 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 303/276/4\nCAM05 (391 frames inferred): blight: 348 boxes, 77 frames, 3 incidents, mean conf 0.4117, rice blast: 808 boxes, 61 frames, 3 incidents, mean conf 0.4279, rice bug: 259 boxes, 232 frames, 1 incidents, mean conf 0.6248, rice-leaf roller: 44 boxes, 44 frames, 3 incidents, mean conf 0.5299.\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": [
+              "CAM05"
+            ]
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 8,
+          "result_summary": "CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": [
+              "CAM05"
+            ],
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 35,
+          "result_summary": "CAM05 blight: 348 boxes / 77 frames / 3 incidents, rice blast: 808 boxes / 61 frames / 3 incidents, rice bug: 259 boxes / 232 frames / 1 incidents, rice-leaf roller: 44 boxes / 44 frames / 3 incidents"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=status -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=status -> no more tools"
+      ],
+      "trace_id": "8dbb027fd039462ea4f10bb6ebef9a70",
+      "session_id": "752518f08633",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 2,
+      "latency_ms": 114,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 17
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "EDGE_invalid_camera",
+    "question": "Show detections for CAM09 in the last 30 minutes.",
+    "kwargs": {},
+    "result": {
+      "answer": "Request problem in get_stream_status: unknown camera id(s): ['CAM09']; known: ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05']. No data was fabricated.\nRequest problem in aggregate_detections: unknown camera id(s): ['CAM09']; known: ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05']. No data was fabricated.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": [
+              "CAM09"
+            ]
+          },
+          "ok": false,
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "unknown camera id(s): ['CAM09']; known: ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05']"
+          },
+          "latency_ms": 6,
+          "result_summary": "ERROR NOT_FOUND: unknown camera id(s): ['CAM09']; known: ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05']"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": [
+              "CAM09"
+            ],
+            "since": "-30m",
+            "until": null
+          },
+          "ok": false,
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "unknown camera id(s): ['CAM09']; known: ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05']"
+          },
+          "latency_ms": 4,
+          "result_summary": "ERROR NOT_FOUND: unknown camera id(s): ['CAM09']; known: ['CAM01', 'CAM02', 'CAM03', 'CAM04', 'CAM05']"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=status -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: errors: ['NOT_FOUND', 'NOT_FOUND']",
+        "orchestrator: [deterministic-test planner] tool errors, no data -> stop (no fabrication) -> no more tools"
+      ],
+      "trace_id": "1fc119f862404b018c99f85dd49002bf",
+      "session_id": "76dd17ec23da",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 2,
+      "latency_ms": 76,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "EDGE_low_confidence",
+    "question": "What is the risk from rice bug detections on CAM04?",
+    "kwargs": {},
+    "result": {
+      "answer": "Window 2026-12-08T05:08:46.962452Z -> 2026-12-08T07:08:46.962452Z.\nCAM04 (371 frames inferred): blight: 1594 boxes, 371 frames, 1 incidents, mean conf 0.4096, rice blast: 124 boxes, 36 frames, 4 incidents, mean conf 0.3312.\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.\nRisk indicator CAM04/rice bug: LOW - 0 boxes of this class in window. Caveats: no detections in window does not prove absence. Rule-based indicator from automated detections, not a diagnosis. Confirm in the field / with extension staff.\nReference notes (curated KB): Rice bug (Leptocorisa spp.) - What to inspect next | Rice bug (Leptocorisa spp.) - Overview | Bacterial leaf blight (Xanthomonas oryzae pv. oryzae) - What to inspect next\nWhat to inspect next: Check panicles at flowering to milk stage, preferably early morning or late afternoon, and count bugs per hill over several sample points; look for unfilled or spotted grains. A camera box count is not a bug count. Follow local IPM thresholds and extension advice before any intervention.\nWeather: unavailable (no field location configured (A2_WEATHER_LAT/LON))",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": [
+              "CAM04"
+            ],
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 36,
+          "result_summary": "CAM04 blight: 1594 boxes / 371 frames / 1 incidents, rice blast: 124 boxes / 36 frames / 4 incidents"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "search_pest_knowledge",
+          "args": {
+            "query": "What is the risk from rice bug detections on CAM04?",
+            "class_name": "rice bug",
+            "top_k": 3
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 5,
+          "result_summary": "3 excerpts: rice_bug.md, rice_bug.md, bacterial_leaf_blight.md"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "assess_risk",
+          "args": {
+            "camera_id": "CAM04",
+            "class_name": "rice bug",
+            "since": "-2h"
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 0,
+          "result_summary": "risk=low (CAM04/rice bug)"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "get_weather",
+          "args": {},
+          "ok": true,
+          "error": null,
+          "latency_ms": 0,
+          "result_summary": "weather status=unavailable"
+        }
+      ],
+      "sources": [
+        {
+          "title": "IRRI Rice Knowledge Bank - Rice bug",
+          "url": "https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/insects/item/rice-bug"
+        },
+        {
+          "title": "IRRI Rice Knowledge Bank - Bacterial blight",
+          "url": "https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/bacterial-blight"
+        }
+      ],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=knowledge_risk -> aggregate_detections->monitoring",
+        "monitoring: top pest camera CAM04; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=knowledge_risk -> search_pest_knowledge->knowledge_risk, assess_risk->knowledge_risk, get_weather->knowledge_risk",
+        "knowledge_risk: 3 KB excerpts; risks: CAM04/rice bug=low",
+        "orchestrator: [deterministic-test planner] intent=knowledge_risk -> no more tools"
+      ],
+      "trace_id": "4216a52af15b42a094781f1f50c364d3",
+      "session_id": "7488d5ab9df1",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 108,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 9
+      },
+      "error": null
+    }
+  }
+]

@@ -59,6 +59,12 @@ Tracked in git: `Assignment_1/models/agrivision-yolo26n-2026-12-07-v4-run1/` wit
   GPU, driver and TensorRT version. They are rebuilt locally on first run of the model server with
   `MODEL_BACKEND=onnx-trt` (e.g. `make model-server MODEL_BACKEND=onnx-trt MODEL_DEVICE=cuda MODEL_HALF=1`);
   optimized ONNX variants come from `make export-optimize`. See [Assignment_1/models/README.md](Assignment_1/models/README.md).
+
+> **Serve `optimized/model_640.onnx`, not `best.onnx`.** The Colab `best.onnx` was exported with `nms=False`
+> (one2one head) and scores mAP50 0.168 on the server-path eval vs 0.609 for `optimized/model_640.onnx`
+> (one2many + NMS), see `Assignment_1/reports/model/rice_yolo26n_eval_server_paths.json` and
+> `rice_yolo26n_val_precision.json` (torch test-subset mAP50 0.772). `optimized/model_640.onnx` is tracked in git;
+> the ONNX backends use it by default.
 - A new Colab training bundle can be imported with `make import-model MODEL_DIR=/abs/path/to/bundle`.
 
 ## Media (not included)

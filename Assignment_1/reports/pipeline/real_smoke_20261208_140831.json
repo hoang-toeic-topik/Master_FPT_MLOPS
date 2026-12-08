@@ -1,0 +1,865 @@
+{
+ "note": "Agent R real-model smoke: AV1-AV3 user-provided YouTube MP4s via MediaMTX RTSP (-c copy, looped), AV4/AV5 SIMULATED phones = held-out test-image slideshows. Model server onnx-trt FP16 optimized/model_640.onnx (one2many + server NMS), RTX 3050 Laptop.",
+ "health": {
+  "status": "ok",
+  "mode": "simulated",
+  "model_id": "agrivision-yolo26n",
+  "model_loaded": true,
+  "model_is_mock": false,
+  "time": "2026-12-08T07:08:31.281026Z"
+ },
+ "streams": {
+  "items": [
+   {
+    "stream_id": "CAM01",
+    "name": "AV1 rice bug (YouTube-derived, looped)",
+    "source_type": "file_loop",
+    "source_mode": "simulated",
+    "url_redacted": "rtsp://127.0.0.1:8554/av1",
+    "status": "online",
+    "last_capture_at": "2026-12-08T07:08:31.246805Z",
+    "last_inference_at": "2026-12-08T07:08:31.223249Z",
+    "frames_received": 4048,
+    "frames_inferred": 336,
+    "frames_dropped": 2,
+    "inferred_fps": 5.04,
+    "location": {
+     "name": "Field A - plot 1"
+    },
+    "frames_sampled": 339,
+    "reconnects": 0,
+    "manual_reconnects": 0,
+    "last_reconnect_at": null,
+    "last_error": null,
+    "queue1_depth": 0
+   },
+   {
+    "stream_id": "CAM02",
+    "name": "AV2 rice leaf roller (YouTube-derived, looped)",
+    "source_type": "file_loop",
+    "source_mode": "simulated",
+    "url_redacted": "rtsp://127.0.0.1:8554/av2",
+    "status": "online",
+    "last_capture_at": "2026-12-08T07:08:31.274279Z",
+    "last_inference_at": "2026-12-08T07:08:31.223249Z",
+    "frames_received": 1976,
+    "frames_inferred": 327,
+    "frames_dropped": 3,
+    "inferred_fps": 5.04,
+    "location": {
+     "name": "Field A - plot 2"
+    },
+    "frames_sampled": 331,
+    "reconnects": 0,
+    "manual_reconnects": 0,
+    "last_reconnect_at": null,
+    "last_error": null,
+    "queue1_depth": 1
+   },
+   {
+    "stream_id": "CAM03",
+    "name": "AV3 rice blast/blight (YouTube-derived, looped)",
+    "source_type": "file_loop",
+    "source_mode": "simulated",
+    "url_redacted": "rtsp://127.0.0.1:8554/av3",
+    "status": "online",
+    "last_capture_at": "2026-12-08T07:08:31.249955Z",
+    "last_inference_at": "2026-12-08T07:08:31.223249Z",
+    "frames_received": 1572,
+    "frames_inferred": 313,
+    "frames_dropped": 2,
+    "inferred_fps": 5.04,
+    "location": {
+     "name": "Field B - plot 1"
+    },
+    "frames_sampled": 316,
+    "reconnects": 0,
+    "manual_reconnects": 0,
+    "last_reconnect_at": null,
+    "last_error": null,
+    "queue1_depth": 0
+   },
+   {
+    "stream_id": "CAM04",
+    "name": "AV4 phone1 SIMULATED from file (heldout_av4.mp4)",
+    "source_type": "phone",
+    "source_mode": "simulated",
+    "url_redacted": "rtsp://127.0.0.1:8554/phone1",
+    "status": "online",
+    "last_capture_at": "2026-12-08T07:08:31.124432Z",
+    "last_inference_at": "2026-12-08T07:08:31.075718Z",
+    "frames_received": 889,
+    "frames_inferred": 293,
+    "frames_dropped": 3,
+    "inferred_fps": 4.99,
+    "location": {
+     "name": "Field B - plot 2"
+    },
+    "frames_sampled": 297,
+    "reconnects": 1,
+    "manual_reconnects": 0,
+    "last_reconnect_at": null,
+    "last_error": null,
+    "queue1_depth": 0
+   },
+   {
+    "stream_id": "CAM05",
+    "name": "AV5 phone2 SIMULATED from file (heldout_av5.mp4)",
+    "source_type": "phone",
+    "source_mode": "simulated",
+    "url_redacted": "rtsp://127.0.0.1:8554/phone2",
+    "status": "online",
+    "last_capture_at": "2026-12-08T07:08:31.132058Z",
+    "last_inference_at": "2026-12-08T07:08:31.075718Z",
+    "frames_received": 952,
+    "frames_inferred": 314,
+    "frames_dropped": 3,
+    "inferred_fps": 4.99,
+    "location": {
+     "name": "Field C - plot 1"
+    },
+    "frames_sampled": 318,
+    "reconnects": 0,
+    "manual_reconnects": 0,
+    "last_reconnect_at": null,
+    "last_error": null,
+    "queue1_depth": 0
+   }
+  ]
+ },
+ "metrics": {
+  "uptime_s": 72.4,
+  "batches": 616,
+  "batch_errors": 0,
+  "association_errors": 0,
+  "current_batch_size": 4,
+  "mean_batch_size": 2.576,
+  "batch_size_histogram": {
+   "1": 25,
+   "2": 263,
+   "3": 292,
+   "4": 20,
+   "5": 16
+  },
+  "model_latency_ms_p50": 45.79,
+  "model_latency_ms_p95": 64.56,
+  "e2e_latency_ms_p50": 115.74,
+  "e2e_latency_ms_p95": 172.28,
+  "render_ms_p50": 4.73,
+  "render_ms_p95": 6.48,
+  "inferred_fps_total": 25.05,
+  "streams": {
+   "CAM01": {
+    "frames_received": 339,
+    "frames_inferred": 336,
+    "frames_dropped": 2,
+    "dropped_overflow": 2,
+    "dropped_stale": 0,
+    "inference_errors": 0,
+    "frames_with_detections": 106,
+    "inferred_fps": 5.03,
+    "model_latency_ms_p50": 49.3,
+    "model_latency_ms_p95": 83.32,
+    "e2e_latency_ms_p50": 119.64,
+    "e2e_latency_ms_p95": 195.25,
+    "last_capture_at": "2026-12-08T07:08:31.246805Z",
+    "last_inference_at": "2026-12-08T07:08:31.223249Z"
+   },
+   "CAM02": {
+    "frames_received": 331,
+    "frames_inferred": 327,
+    "frames_dropped": 3,
+    "dropped_overflow": 3,
+    "dropped_stale": 0,
+    "inference_errors": 0,
+    "frames_with_detections": 116,
+    "inferred_fps": 5.03,
+    "model_latency_ms_p50": 49.07,
+    "model_latency_ms_p95": 78.28,
+    "e2e_latency_ms_p50": 95.1,
+    "e2e_latency_ms_p95": 194.09,
+    "last_capture_at": "2026-12-08T07:08:31.274279Z",
+    "last_inference_at": "2026-12-08T07:08:31.223249Z"
+   },
+   "CAM03": {
+    "frames_received": 316,
+    "frames_inferred": 313,
+    "frames_dropped": 2,
+    "dropped_overflow": 2,
+    "dropped_stale": 0,
+    "inference_errors": 0,
+    "frames_with_detections": 209,
+    "inferred_fps": 5.03,
+    "model_latency_ms_p50": 49.36,
+    "model_latency_ms_p95": 83.32,
+    "e2e_latency_ms_p50": 116.17,
+    "e2e_latency_ms_p95": 193.26,
+    "last_capture_at": "2026-12-08T07:08:31.249955Z",
+    "last_inference_at": "2026-12-08T07:08:31.223249Z"
+   },
+   "CAM04": {
+    "frames_received": 297,
+    "frames_inferred": 293,
+    "frames_dropped": 3,
+    "dropped_overflow": 3,
+    "dropped_stale": 0,
+    "inference_errors": 0,
+    "frames_with_detections": 293,
+    "inferred_fps": 4.98,
+    "model_latency_ms_p50": 27.74,
+    "model_latency_ms_p95": 78.77,
+    "e2e_latency_ms_p50": 124.35,
+    "e2e_latency_ms_p95": 222.66,
+    "last_capture_at": "2026-12-08T07:08:31.124432Z",
+    "last_inference_at": "2026-12-08T07:08:31.075718Z"
+   },
+   "CAM05": {
+    "frames_received": 318,
+    "frames_inferred": 314,
+    "frames_dropped": 3,
+    "dropped_overflow": 3,
+    "dropped_stale": 0,
+    "inference_errors": 0,
+    "frames_with_detections": 312,
+    "inferred_fps": 4.98,
+    "model_latency_ms_p50": 27.66,
+    "model_latency_ms_p95": 77.55,
+    "e2e_latency_ms_p50": 117.43,
+    "e2e_latency_ms_p95": 221.49,
+    "last_capture_at": "2026-12-08T07:08:31.132058Z",
+    "last_inference_at": "2026-12-08T07:08:31.075718Z"
+   }
+  },
+  "system": {
+   "cpu_percent": 20.5,
+   "ram_used_mb": 11698,
+   "ram_total_mb": 15768,
+   "ram_percent": 74.2,
+   "process_rss_mb": 552.6,
+   "gpu_util_percent": 6,
+   "vram_used_mb": 594,
+   "vram_total_mb": 4096
+  },
+  "queues": {
+   "queue1_total": 1,
+   "queue1_per_stream": {
+    "CAM01": 0,
+    "CAM02": 1,
+    "CAM05": 0,
+    "CAM03": 0,
+    "CAM04": 0
+   },
+   "queue1_per_stream_max": 2,
+   "queue2": 0,
+   "queue2_max": 20,
+   "queue2_dropped": 0,
+   "event_writer": 3,
+   "event_write_dropped": 0
+  },
+  "config": {
+   "max_batch": 5,
+   "batch_timeout_ms": 40.0,
+   "q1_max_age_s": 1.0,
+   "source_mode": "rtsp"
+  },
+  "mode": "simulated",
+  "model": {
+   "model_id": "agrivision-yolo26n",
+   "model_version": "2026-12-07-v4-run1",
+   "runtime": "onnxruntime-tensorrt-fp16",
+   "is_mock": false,
+   "loaded": true
+  }
+ },
+ "aggregate": {
+  "window": {
+   "since": "2026-12-08T06:58:31.291713Z",
+   "until": "2026-12-08T07:08:31.291713Z"
+  },
+  "by_stream": {
+   "CAM01": {
+    "frames_inferred": 335,
+    "frames_with_detections": 106,
+    "boxes_total": 116,
+    "by_class": {
+     "rice blast": {
+      "boxes": 6,
+      "frames": 5,
+      "incidents": 1,
+      "mean_conf": 0.326,
+      "max_conf": 0.3666
+     },
+     "rice bug": {
+      "boxes": 32,
+      "frames": 23,
+      "incidents": 3,
+      "mean_conf": 0.385,
+      "max_conf": 0.6697
+     },
+     "rice-leaf roller": {
+      "boxes": 78,
+      "frames": 78,
+      "incidents": 3,
+      "mean_conf": 0.369,
+      "max_conf": 0.7311
+     }
+    }
+   },
+   "CAM02": {
+    "frames_inferred": 326,
+    "frames_with_detections": 116,
+    "boxes_total": 125,
+    "by_class": {
+     "rice bug": {
+      "boxes": 76,
+      "frames": 70,
+      "incidents": 1,
+      "mean_conf": 0.4688,
+      "max_conf": 0.7578
+     },
+     "rice-leaf roller": {
+      "boxes": 49,
+      "frames": 46,
+      "incidents": 1,
+      "mean_conf": 0.435,
+      "max_conf": 0.8158
+     }
+    }
+   },
+   "CAM03": {
+    "frames_inferred": 312,
+    "frames_with_detections": 208,
+    "boxes_total": 210,
+    "by_class": {
+     "rice blast": {
+      "boxes": 2,
+      "frames": 2,
+      "incidents": 1,
+      "mean_conf": 0.3059,
+      "max_conf": 0.346
+     },
+     "rice bug": {
+      "boxes": 2,
+      "frames": 2,
+      "incidents": 1,
+      "mean_conf": 0.3012,
+      "max_conf": 0.3024
+     },
+     "rice-leaf roller": {
+      "boxes": 206,
+      "frames": 206,
+      "incidents": 1,
+      "mean_conf": 0.4662,
+      "max_conf": 0.709
+     }
+    }
+   },
+   "CAM04": {
+    "frames_inferred": 293,
+    "frames_with_detections": 293,
+    "boxes_total": 1354,
+    "by_class": {
+     "blight": {
+      "boxes": 1261,
+      "frames": 293,
+      "incidents": 1,
+      "mean_conf": 0.4095,
+      "max_conf": 0.6792
+     },
+     "rice blast": {
+      "boxes": 93,
+      "frames": 27,
+      "incidents": 3,
+      "mean_conf": 0.3312,
+      "max_conf": 0.4941
+     }
+    }
+   },
+   "CAM05": {
+    "frames_inferred": 314,
+    "frames_with_detections": 312,
+    "boxes_total": 1243,
+    "by_class": {
+     "blight": {
+      "boxes": 240,
+      "frames": 53,
+      "incidents": 2,
+      "mean_conf": 0.4102,
+      "max_conf": 0.6706
+     },
+     "rice blast": {
+      "boxes": 743,
+      "frames": 52,
+      "incidents": 2,
+      "mean_conf": 0.4247,
+      "max_conf": 0.8123
+     },
+     "rice bug": {
+      "boxes": 216,
+      "frames": 189,
+      "incidents": 1,
+      "mean_conf": 0.6241,
+      "max_conf": 0.8852
+     },
+     "rice-leaf roller": {
+      "boxes": 44,
+      "frames": 44,
+      "incidents": 3,
+      "mean_conf": 0.5299,
+      "max_conf": 0.914
+     }
+    }
+   }
+  },
+  "buckets": [
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM01",
+    "class_name": "rice bug",
+    "boxes": 25
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM01",
+    "class_name": "rice-leaf roller",
+    "boxes": 54
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM02",
+    "class_name": "rice-leaf roller",
+    "boxes": 47
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM03",
+    "class_name": "rice bug",
+    "boxes": 2
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM03",
+    "class_name": "rice-leaf roller",
+    "boxes": 78
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM04",
+    "class_name": "blight",
+    "boxes": 601
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM04",
+    "class_name": "rice blast",
+    "boxes": 31
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM05",
+    "class_name": "blight",
+    "boxes": 122
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM05",
+    "class_name": "rice blast",
+    "boxes": 354
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM05",
+    "class_name": "rice bug",
+    "boxes": 116
+   },
+   {
+    "t": "2026-12-08T07:07:00Z",
+    "stream_id": "CAM05",
+    "class_name": "rice-leaf roller",
+    "boxes": 26
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM01",
+    "class_name": "rice blast",
+    "boxes": 6
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM01",
+    "class_name": "rice bug",
+    "boxes": 7
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM01",
+    "class_name": "rice-leaf roller",
+    "boxes": 24
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM02",
+    "class_name": "rice bug",
+    "boxes": 76
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM02",
+    "class_name": "rice-leaf roller",
+    "boxes": 2
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM03",
+    "class_name": "rice blast",
+    "boxes": 2
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM03",
+    "class_name": "rice-leaf roller",
+    "boxes": 128
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM04",
+    "class_name": "blight",
+    "boxes": 660
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM04",
+    "class_name": "rice blast",
+    "boxes": 62
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM05",
+    "class_name": "blight",
+    "boxes": 118
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM05",
+    "class_name": "rice blast",
+    "boxes": 389
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM05",
+    "class_name": "rice bug",
+    "boxes": 100
+   },
+   {
+    "t": "2026-12-08T07:08:00Z",
+    "stream_id": "CAM05",
+    "class_name": "rice-leaf roller",
+    "boxes": 18
+   }
+  ],
+  "definitions": {
+   "boxes": "frame detections: one box in one inferred frame (same pest in 50 frames = 50 boxes)",
+   "frames": "inferred frames containing >=1 box of the class",
+   "incidents": "runs of frames of the same (stream_id, class_name) whose consecutive gaps are <= 10s merged into one; NOT a verified unique pest count",
+   "bucket_seconds": 60,
+   "incident_gap_seconds": 10,
+   "note": "absence of boxes is not evidence that plants are healthy"
+  }
+ },
+ "sample_detections": {
+  "items": [
+   {
+    "schema_version": "1.0.0",
+    "event_id": "e0035601-d3f7-4f8a-b9af-f610a3ac1c60",
+    "stream_id": "CAM05",
+    "frame_id": 317,
+    "captured_at": "2026-12-08T07:08:30.931196Z",
+    "inferred_at": "2026-12-08T07:08:31.075718Z",
+    "model_latency_ms": 46.77036199973372,
+    "e2e_latency_ms": 144.64321199966435,
+    "batch_size": 2,
+    "model_id": "agrivision-yolo26n",
+    "model_version": "2026-12-07-v4-run1",
+    "runtime": "onnxruntime-tensorrt-fp16",
+    "image_width": 1280,
+    "image_height": 720,
+    "location": {
+     "name": "Field C - plot 1"
+    },
+    "source_mode": "simulated",
+    "detections": [
+     {
+      "class_id": 2,
+      "class_name": "rice bug",
+      "confidence": 0.8459442853927612,
+      "bbox_xyxy": [
+       401.25,
+       326.8125,
+       526.75,
+       622.875
+      ],
+      "track_id": null
+     }
+    ]
+   },
+   {
+    "schema_version": "1.0.0",
+    "event_id": "9b2a349e-058c-4b83-b4de-7ace6f827495",
+    "stream_id": "CAM04",
+    "frame_id": 296,
+    "captured_at": "2026-12-08T07:08:30.924231Z",
+    "inferred_at": "2026-12-08T07:08:31.075718Z",
+    "model_latency_ms": 46.77036199973372,
+    "e2e_latency_ms": 151.60886700004994,
+    "batch_size": 2,
+    "model_id": "agrivision-yolo26n",
+    "model_version": "2026-12-07-v4-run1",
+    "runtime": "onnxruntime-tensorrt-fp16",
+    "image_width": 1280,
+    "image_height": 720,
+    "location": {
+     "name": "Field B - plot 2"
+    },
+    "source_mode": "simulated",
+    "detections": [
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.6095243096351624,
+      "bbox_xyxy": [
+       602.3125,
+       72.75,
+       645.875,
+       319.75
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.5097644925117493,
+      "bbox_xyxy": [
+       587.765625,
+       537.90625,
+       607.703125,
+       656.25
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.462958425283432,
+      "bbox_xyxy": [
+       637.5625,
+       353.8125,
+       662.0703125,
+       444.15625
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.36206668615341187,
+      "bbox_xyxy": [
+       636.796875,
+       280.75,
+       664.25,
+       442.6875
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.29583969712257385,
+      "bbox_xyxy": [
+       639.53125,
+       265.25,
+       670.078125,
+       445.8125
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.26894259452819824,
+      "bbox_xyxy": [
+       642.125,
+       77.625,
+       678.09375,
+       438.25
+      ],
+      "track_id": null
+     }
+    ]
+   },
+   {
+    "schema_version": "1.0.0",
+    "event_id": "d3dc5c68-deb5-4480-9152-72db57e1c307",
+    "stream_id": "CAM03",
+    "frame_id": 314,
+    "captured_at": "2026-12-08T07:08:30.849799Z",
+    "inferred_at": "2026-12-08T07:08:30.969077Z",
+    "model_latency_ms": 55.37273800018738,
+    "e2e_latency_ms": 119.39976099984051,
+    "batch_size": 3,
+    "model_id": "agrivision-yolo26n",
+    "model_version": "2026-12-07-v4-run1",
+    "runtime": "onnxruntime-tensorrt-fp16",
+    "image_width": 1280,
+    "image_height": 720,
+    "location": {
+     "name": "Field B - plot 1"
+    },
+    "source_mode": "simulated",
+    "detections": [
+     {
+      "class_id": 3,
+      "class_name": "rice-leaf roller",
+      "confidence": 0.6169357895851135,
+      "bbox_xyxy": [
+       474.7347717285156,
+       186.285888671875,
+       736.0528564453125,
+       510.4327392578125
+      ],
+      "track_id": null
+     }
+    ]
+   },
+   {
+    "schema_version": "1.0.0",
+    "event_id": "803f6250-91e7-4c12-bc86-6f6a546d9d4a",
+    "stream_id": "CAM05",
+    "frame_id": 316,
+    "captured_at": "2026-12-08T07:08:30.731007Z",
+    "inferred_at": "2026-12-08T07:08:30.840616Z",
+    "model_latency_ms": 26.510458000302606,
+    "e2e_latency_ms": 109.7013789999437,
+    "batch_size": 2,
+    "model_id": "agrivision-yolo26n",
+    "model_version": "2026-12-07-v4-run1",
+    "runtime": "onnxruntime-tensorrt-fp16",
+    "image_width": 1280,
+    "image_height": 720,
+    "location": {
+     "name": "Field C - plot 1"
+    },
+    "source_mode": "simulated",
+    "detections": [
+     {
+      "class_id": 2,
+      "class_name": "rice bug",
+      "confidence": 0.8459442853927612,
+      "bbox_xyxy": [
+       401.25,
+       326.8125,
+       526.75,
+       622.875
+      ],
+      "track_id": null
+     }
+    ]
+   },
+   {
+    "schema_version": "1.0.0",
+    "event_id": "a597d8c8-1d6a-4c5b-8d26-2a7e59298317",
+    "stream_id": "CAM04",
+    "frame_id": 295,
+    "captured_at": "2026-12-08T07:08:30.723937Z",
+    "inferred_at": "2026-12-08T07:08:30.840616Z",
+    "model_latency_ms": 26.510458000302606,
+    "e2e_latency_ms": 116.7713569998341,
+    "batch_size": 2,
+    "model_id": "agrivision-yolo26n",
+    "model_version": "2026-12-07-v4-run1",
+    "runtime": "onnxruntime-tensorrt-fp16",
+    "image_width": 1280,
+    "image_height": 720,
+    "location": {
+     "name": "Field B - plot 2"
+    },
+    "source_mode": "simulated",
+    "detections": [
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.6067314743995667,
+      "bbox_xyxy": [
+       602.3125,
+       72.875,
+       645.90625,
+       319.75
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.5087882280349731,
+      "bbox_xyxy": [
+       586.1875,
+       534.5,
+       610.15625,
+       665.8125
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.4590761959552765,
+      "bbox_xyxy": [
+       637.609375,
+       353.8125,
+       662.0703125,
+       444.1875
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.36026448011398315,
+      "bbox_xyxy": [
+       636.859375,
+       280.875,
+       664.21875,
+       442.75
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.29502636194229126,
+      "bbox_xyxy": [
+       639.515625,
+       265.0625,
+       670.078125,
+       446.125
+      ],
+      "track_id": null
+     },
+     {
+      "class_id": 0,
+      "class_name": "blight",
+      "confidence": 0.2605762481689453,
+      "bbox_xyxy": [
+       642.078125,
+       78.0,
+       678.03125,
+       438.5
+      ],
+      "track_id": null
+     }
+    ]
+   }
+  ],
+  "next_cursor": "MTc5NjcxMzcxMDcyMzkzNzoxNTc0",
+  "count": 5
+ }
+}

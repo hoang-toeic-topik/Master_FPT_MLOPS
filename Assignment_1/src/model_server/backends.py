@@ -119,6 +119,15 @@ def preload_tensorrt_libs() -> bool:
     return True
 
 
+
+def default_onnx(model_dir: str, manifest) -> Path:
+    """Prefer optimized/model_640.onnx (one2many + server NMS); fall back to manifest best_onnx only if absent.
+
+    Colab best.onnx was exported nms=False (one2one head) and scores mAP50 ~0.17 on the server path.
+    """
+    opt = Path(model_dir) / "optimized" / "model_640.onnx"
+    return opt if opt.is_file() else resolve_file(model_dir, manifest, "best_onnx")
+
 class OnnxBackend(Backend):
     """ONNX Runtime with a dynamic batch axis; batch array [N,3,S,S] -> single session.run()."""
 
@@ -127,7 +136,7 @@ class OnnxBackend(Backend):
         import onnxruntime as ort
 
         m = load_manifest(model_dir)
-        wp = Path(onnx_path) if onnx_path else resolve_file(model_dir, m, "best_onnx")
+        wp = Path(onnx_path) if onnx_path else default_onnx(model_dir, m)
         if not wp.is_file():
             raise ModelBundleError(f"ONNX file not found: {wp}")
         _from_manifest(self, model_dir, m, wp)
@@ -161,6 +170,13 @@ class OnnxBackend(Backend):
         self.in_fp16 = "float16" in self.sess.get_inputs()[0].type
         self.half = self.in_fp16
         meta = self.sess.get_modelmeta().custom_metadata_map
+        self.onnx_end2end = meta.get("end2end") == "True"
+        if self.onnx_end2end:
+            import logging
+            logging.getLogger("model_server").warning(
+                "ONNX %s uses the one2one (NMS-free) head; for the rice model this head scored mAP50 0.168 vs 0.608 for "
+                "one2many+NMS on the test split (reports/model/rice_yolo26n_eval_server_paths.json). Prefer the raw "
+                "export: --onnx-path <model-dir>/optimized/model_640.onnx", wp.name)
         if "names" in meta:
             import ast
             names_d = ast.literal_eval(meta["names"])
@@ -187,7 +203,7 @@ class OpenVinoBackend(Backend):
         except ImportError as e:
             raise ModelBundleError("openvino not installed: `uv add openvino` (CPU-only wheel)") from e
         m = load_manifest(model_dir)
-        wp = Path(onnx_path) if onnx_path else resolve_file(model_dir, m, "best_onnx")
+        wp = Path(onnx_path) if onnx_path else default_onnx(model_dir, m)
         _from_manifest(self, model_dir, m, wp)
         if imgsz:
             self.input_size = int(imgsz)

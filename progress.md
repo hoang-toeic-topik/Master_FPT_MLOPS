@@ -18,13 +18,13 @@ Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PE
 |---|---|---|---|
 | A1.1 | Problem Description | PARTIAL | README, slides |
 | A1.2 | Solutions | PARTIAL | docs/ARCHITECTURE.md |
-| A1.3 | Data Collection | PENDING | needs Roboflow export (ROBOFLOW_API_KEY in Colab Secrets) |
-| A1.4 | Finetune YOLO26 | PENDING | training not run yet |
-| A1.5 | Inference System Architecture | PARTIAL | mock 5-stream run `reports/pipeline/mock_smoke_*.json`, dashboard PNG |
-| A1.6 | Hardware acceleration | PARTIAL | base-COCO smoke: CPU vs CUDA vs TensorRT FP16 `reports/model/*` |
-| A1.7 | Compression / batching | PARTIAL | FP16 + TRT FP16 base-COCO smoke; batching histogram (mock) |
-| A1.8 | Performance testing | PARTIAL | mock 1/3/5-stream `reports/benchmarks/pipeline_mock-smoke_*` |
-| A2.1–A2.5 | Problem … Tool calling | PARTIAL | replay + deterministic planner; no real LLM configured |
+| A1.3 | Data Collection | DONE | Roboflow export used for training (model 2026-12-07-v4-run1) |
+| A1.4 | Finetune YOLO26 | DONE | test (51 img/292 boxes): P 0.844 R 0.689 F1 0.759 mAP50 0.772 mAP50-95 0.526 `Assignment_1/reports/training/metrics_test.json`; serve `optimized/model_640.onnx` (server-path mAP50 0.609; Colab `best.onnx` nms=False = 0.168) |
+| A1.5 | Inference System Architecture | DONE | real-model smoke `reports/pipeline/real_smoke_20261208_140831.json` (onnx-trt FP16, 5 RTSP streams, ~5.04 fps/stream) |
+| A1.6 | Hardware acceleration | DONE | rice model b=1 e2e p50: torch-cpu 132.0 ms, onnx-cpu 52.3, torch-cuda 19.4, onnx-cuda 9.9, TRT FP16 7.4 ms (134.6 img/s; b=5 158.1 img/s) `reports/model/rice_yolo26n_20261208_135711.json` |
+| A1.7 | Compression / batching | DONE | FP16 accuracy: mAP50 0.7755 vs FP32 0.7720 (`rice_yolo26n_val_precision.json`); dynamic batching mean 4.95 in sustained 5-stream run |
+| A1.8 | Performance testing | DONE | real TRT FP16 `reports/benchmarks/pipeline_real_trt_fp16_20261208_140914.csv`: 1/3/5 streams 4.98/14.30/22.47 fps, sustained 5 streams 150 s 24.45 fps, drop 0.21%, e2e p50/p95 303/538 ms, VRAM 594 MB |
+| A2.1–A2.5 | Problem … Tool calling | PARTIAL; A2 live run in progress (Agent R) | replay + deterministic planner; no real LLM configured |
 | A2.6 | Sequence diagrams | DONE | `Assignment_2/docs/components/agents.md` |
 | A2.7 | Monitoring (Dashboard) | PARTIAL (no Langfuse by decision) | local trace log + eval summary |
 | A2.8 | Monitoring (Traces) | PARTIAL (no Langfuse by decision) | `reports/runtime/traces.jsonl` |
@@ -32,7 +32,7 @@ Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PE
 | A2.10 | Limitations | PARTIAL | docs |
 
 ## Open blockers
-- Training: Colab GPU (user's paid account, local Chrome) + `ROBOFLOW_API_KEY` secret.
+- Demo video with real model + A2 live: in progress (Agent R).
 - YouTube media (AV1–AV3): download blocked by YouTube (HTTP 403); user to provide MP4s in `Assignment_1/media/`.
 - Phone streams: need 2 phones on LAN.
 - Real LLM for A2: optional, needs provider key in `Assignment_2/.env`.
@@ -42,3 +42,4 @@ Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PE
 - 17:30–22:40 streaming, model server, pipeline/API/UI, agents, evaluation, QA, TensorRT done; tests green; commits.
 - 22:45 demo video + slide deck produced.
 - 23:15 switched Chrome control to the local Ubuntu browser (earlier session had been driving a different Windows browser); re-uploading notebook to Colab.
+- 2026-12-08 14:10 rice model results recorded (test mAP50 0.772); ONNX default switched to optimized/model_640.onnx (best.onnx nms=False one2one = mAP50 0.168 server path); model_640.onnx un-ignored. Demo video / A2 live in progress (Agent R).

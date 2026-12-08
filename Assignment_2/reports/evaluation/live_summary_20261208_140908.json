@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-08T07:08:54.675416+00:00",
+  "mode": "live",
+  "n_cases": 3,
+  "tracing_backend": "local-jsonl",
+  "llm_providers": [
+    "deterministic-test"
+  ],
+  "metrics": {
+    "expected_tool_use": {
+      "n_applicable": 2,
+      "mean": 1.0
+    },
+    "numeric_correctness": {
+      "n_applicable": 2,
+      "mean": 0.5
+    },
+    "source_grounding": {
+      "n_applicable": 0,
+      "mean": null
+    },
+    "schema_validity": {
+      "n_applicable": 3,
+      "mean": 1.0
+    },
+    "graceful_handling": {
+      "n_applicable": 1,
+      "mean": 0.667
+    },
+    "latency_budget": {
+      "n_applicable": 3,
+      "mean": 1.0
+    },
+    "task_success": {
+      "n_applicable": 3,
+      "mean": 0.3333
+    }
+  }
+}
