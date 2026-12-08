@@ -1,0 +1,36 @@
+# collected_at: 2026-12-07T10:26:17Z  label: devlaptop
+## os
+Linux htrobot 6.14.0-37-generic #37~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Nov 20 10:25:38 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+## cpu
+CPU(s):                                  16
+Model name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU(s) scaling MHz:                      26%
+## cpu isa
+avx2 avx512f avx512_vnni 
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        11Gi       641Mi       885Mi       5.2Gi       4.3Gi
+Swap:          4.0Gi       3.1Gi       878Mi
+## disk
+/dev/nvme0n1p3  466G  421G   22G  96% /
+## gpu
+NVIDIA GeForce RTX 3050 Laptop GPU, 595.99.02, 4096 MiB
+## python
+Python 3.12.3
+## uv
+uv 0.12.0 (x86_64-unknown-linux-gnu)
+## docker
+Docker version 29.3.0, build 5927d80
+## ffmpeg
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+## runtimes
+onnxruntime 1.32.0 providers=['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+openvino: not available (ModuleNotFoundError)
+torch 2.15.0+cu132 cuda=True threads=8
+ultralytics 8.4.229
+cv2 5.1.0
+grpc 1.86.0

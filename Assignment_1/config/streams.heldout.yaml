@@ -1,0 +1,14 @@
+# Five held-out TEST-IMAGE slideshow streams (Agent R). Built from the Roboflow test split
+# (models/incoming/bundle_20261207/test_subset, never used for training) - NOT live field video.
+# Use: run_a1.py --mode simulated --source-mode file --config config/streams.heldout.yaml
+# Media files are git-ignored; regenerate per media/media_manifest.yaml (heldout_slideshows).
+defaults:
+  infer_fps: 5
+  resize_width: 1280
+  reconnect_seconds: 3
+streams:
+  - {stream_id: CAM01, name: "AV1 held-out test images (mostly rice bug) SLIDESHOW", source_type: file_loop, source_mode: simulated, url: "rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av1", media_file: media/heldout_av1.mp4, location: {name: "Field A - plot 1"}}
+  - {stream_id: CAM02, name: "AV2 held-out test images (mostly rice-leaf roller) SLIDESHOW", source_type: file_loop, source_mode: simulated, url: "rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av2", media_file: media/heldout_av2.mp4, location: {name: "Field A - plot 2"}}
+  - {stream_id: CAM03, name: "AV3 held-out test images (mostly rice blast) SLIDESHOW", source_type: file_loop, source_mode: simulated, url: "rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av3", media_file: media/heldout_av3.mp4, location: {name: "Field B - plot 1"}}
+  - {stream_id: CAM04, name: "AV4 held-out test images (mostly blight) SLIDESHOW", source_type: file_loop, source_mode: simulated, url: "rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av4", media_file: media/heldout_av4.mp4, location: {name: "Field B - plot 2"}}
+  - {stream_id: CAM05, name: "AV5 held-out test images (mixed classes) SLIDESHOW", source_type: file_loop, source_mode: simulated, url: "rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av5", media_file: media/heldout_av5.mp4, location: {name: "Field C - plot 1"}}

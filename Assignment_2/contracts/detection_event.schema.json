@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrivision.local/contracts/detection_event/1.0.0",
+  "title": "AgriVision DetectionEvent",
+  "description": "One inference result for one frame of one stream. Single source of truth for A1 -> A2. A frame-level event is NOT a unique pest count; incidents are derived by temporal deduplication (see contracts/README.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "event_id", "stream_id", "frame_id", "captured_at", "inferred_at",
+    "model_id", "model_version", "image_width", "image_height", "source_mode", "detections"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "event_id": {"type": "string", "description": "UUID4"},
+    "stream_id": {"type": "string", "pattern": "^CAM0[1-9]$|^CAM[1-9][0-9]$"},
+    "frame_id": {"type": "integer", "minimum": 0, "description": "Monotonic per stream, starts at 0 on each (re)connect session"},
+    "captured_at": {"type": "string", "format": "date-time", "description": "UTC ISO-8601 time the frame was received from the source"},
+    "inferred_at": {"type": "string", "format": "date-time", "description": "UTC ISO-8601 time predictions returned from model server"},
+    "model_latency_ms": {"type": "number", "minimum": 0},
+    "e2e_latency_ms": {"type": "number", "minimum": 0, "description": "inferred_at - captured_at in ms"},
+    "batch_size": {"type": "integer", "minimum": 1},
+    "model_id": {"type": "string", "examples": ["agrivision-yolo26n", "mock-detector"]},
+    "model_version": {"type": "string"},
+    "runtime": {"type": "string", "examples": ["torch-cuda-fp32", "torch-cuda-fp16", "onnxruntime-cuda", "onnxruntime-cpu", "tensorrt-fp16", "mock"]},
+    "image_width": {"type": "integer", "minimum": 1},
+    "image_height": {"type": "integer", "minimum": 1},
+    "location": {
+      "type": ["object", "null"],
+      "description": "Optional CONFIGURED metadata for the camera, never inferred from boxes",
+      "properties": {"name": {"type": "string"}, "lat": {"type": "number"}, "lon": {"type": "number"}}
+    },
+    "source_mode": {"enum": ["real", "simulated", "mock", "replay"],
+      "description": "real=physical camera + real model; simulated=looped media file + real model; mock=deterministic fake model; replay=recorded/synthetic fixture"},
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["class_id", "class_name", "confidence", "bbox_xyxy"],
+        "properties": {
+          "class_id": {"type": "integer", "minimum": 0},
+          "class_name": {"type": "string", "description": "Original dataset class name from model manifest"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "bbox_xyxy": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
+            "description": "x1,y1,x2,y2 in ORIGINAL frame pixels (letterbox reversed)"},
+          "track_id": {"type": ["integer", "null"]}
+        }
+      }
+    }
+  }
+}

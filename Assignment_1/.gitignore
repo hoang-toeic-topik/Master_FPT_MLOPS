@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.pt
+*.onnx
+*.engine
+*.plan
+models/*
+!models/README.md
+!models/manifest.example.json
+# Track only the release artifacts of versioned model dirs (must come after *.pt / *.onnx above)
+!models/agrivision-yolo26n-*/
+models/agrivision-yolo26n-*/*
+!models/agrivision-yolo26n-*/best.pt
+!models/agrivision-yolo26n-*/best.onnx
+!models/agrivision-yolo26n-*/manifest.json
+!models/agrivision-yolo26n-*/data.yaml
+# Held-out test images are never committed
+models/**/test_subset/
+data/
+datasets/
+media/*.mp4
+media/*.mkv
+media/raw/
+infra/bin/
+*.db
+*.sqlite*
+logs/
+node_modules/
+web/dist/
+.pytest_cache/
+infra/certs/

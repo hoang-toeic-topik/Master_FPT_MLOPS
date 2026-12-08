@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgriVision model bundle manifest (models/<bundle>/manifest.json)",
+  "type": "object",
+  "required": ["model_id", "model_version", "architecture", "class_names", "input_size", "files"],
+  "properties": {
+    "model_id": {"type": "string", "examples": ["agrivision-yolo26n"]},
+    "model_version": {"type": "string", "examples": ["2026-12-07-run1"]},
+    "architecture": {"type": "string", "examples": ["yolo26n"]},
+    "base_weights": {"type": "string", "examples": ["yolo26n.pt (Ultralytics official)"]},
+    "class_names": {"type": "array", "items": {"type": "string"}, "description": "index == class_id, exact dataset spelling"},
+    "input_size": {"type": "integer", "examples": [640]},
+    "stride": {"type": "integer"},
+    "preprocessing": {"type": "object", "description": "letterbox, RGB, /255, CHW, pad value 114"},
+    "output_format": {"type": "object", "description": "ONNX output tensor name/shape/layout and whether NMS is embedded (YOLO26 is end-to-end NMS-free by default)"},
+    "files": {
+      "type": "object",
+      "properties": {
+        "best_pt": {"type": "object", "properties": {"path": {"type": "string"}, "sha256": {"type": "string"}, "bytes": {"type": "integer"}}},
+        "last_pt": {"type": "object"},
+        "best_onnx": {"type": "object"}
+      }
+    },
+    "training": {"type": "object", "description": "epochs_requested, epochs_completed, freeze, imgsz, batch, seed, early_stopped"},
+    "metrics_test": {"type": "object"},
+    "versions": {"type": "object"},
+    "dataset": {"type": "object", "description": "url, version, license, accessed_at, counts"}
+  }
+}

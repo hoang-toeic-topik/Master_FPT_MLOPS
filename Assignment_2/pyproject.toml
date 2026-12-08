@@ -1,0 +1,27 @@
+[project]
+name = "agrivision-a2"
+version = "0.1.0"
+description = "AgriVision AI - Assignment 2: ReAct agricultural monitoring agents with Langfuse"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "langgraph",
+  "langchain-core",
+  "langchain-openai",
+  "langchain-anthropic",
+  "langfuse",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "httpx",
+  "jsonschema",
+  "pyyaml",
+  "python-dotenv",
+]
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "pytest-timeout", "respx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+timeout = 120
+asyncio_default_fixture_loop_scope = "function"

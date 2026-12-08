@@ -1,0 +1,51 @@
+# AgriVision AI - MediaMTX v1.22.1 config (Agent S).
+# Default: bound to 127.0.0.1 only. LAN mode (phones) is enabled by scripts/start_streams.sh --lan
+# (or AGRI_STREAM_LAN=1), which overrides the *Address keys via MediaMTX env vars, e.g.
+#   MTX_RTSPADDRESS=0.0.0.0:8554 MTX_WEBRTCADDRESS=0.0.0.0:8889 ...
+# Certs: run scripts/gen_certs.sh first (infra/certs/server.{key,crt}, self-signed, SAN 127.0.0.1/localhost/LAN IP).
+# Paths below (server.key/crt, relative) are resolved from the working directory = infra/.
+logLevel: info
+logDestinations: [stdout]
+
+api: false
+metrics: false
+pprof: false
+playback: false
+rtmp: false
+srt: false
+moq: false
+
+rtsp: true
+rtspTransports: [tcp, udp]
+rtspAddress: 127.0.0.1:8554
+rtpAddress: 127.0.0.1:8000
+rtcpAddress: 127.0.0.1:8001
+
+hls: true
+hlsAddress: 127.0.0.1:8888
+hlsEncryption: false
+
+# WebRTC over HTTPS: browsers only allow getUserMedia in a secure context (https or localhost).
+webrtc: true
+webrtcAddress: 127.0.0.1:8889
+webrtcEncryption: true
+webrtcServerKey: certs/server.key
+webrtcServerCert: certs/server.crt
+webrtcAllowOrigins: ["*"]
+webrtcLocalUDPAddress: 127.0.0.1:8189
+webrtcIPsFromInterfaces: true
+webrtcAdditionalHosts: []
+
+pathDefaults:
+  # anyone on the bound interface may publish/read; in LAN mode restrict with ufw (see infra/README_streaming.md)
+  overridePublisher: true
+
+paths:
+  # AV1-AV3: published by FFmpeg (scripts/start_streams.sh), looped MP4.
+  av1: {source: publisher}
+  av2: {source: publisher}
+  av3: {source: publisher}
+  # AV4-AV5: phone browsers (WebRTC/WHIP at https://<host>:8889/phoneN/publish) or RTSP phone apps;
+  # in --simulate-phones mode FFmpeg publishes fallback media here (labeled simulated).
+  phone1: {source: publisher}
+  phone2: {source: publisher}

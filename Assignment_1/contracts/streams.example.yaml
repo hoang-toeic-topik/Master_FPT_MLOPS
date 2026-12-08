@@ -1,0 +1,36 @@
+# Five independent AV sources. Copy to config/streams.yaml and edit.
+defaults:
+  infer_fps: 5          # frames sampled per stream per second for inference
+  resize_width: 1280    # ingestion resize (keeps aspect); 0 = no resize
+  reconnect_seconds: 3
+streams:
+  - stream_id: CAM01
+    name: "AV1 rice bug (YouTube-derived, looped)"
+    source_type: file_loop
+    url: rtsp://127.0.0.1:8554/av1
+    media_file: media/av1_rice_bug.mp4
+    location: {name: "Field A - plot 1"}
+  - stream_id: CAM02
+    name: "AV2 rice leaf roller (YouTube-derived, looped)"
+    source_type: file_loop
+    url: rtsp://127.0.0.1:8554/av2
+    media_file: media/av2_leaf_roller.mp4
+    location: {name: "Field A - plot 2"}
+  - stream_id: CAM03
+    name: "AV3 rice blast/blight (YouTube-derived, looped)"
+    source_type: file_loop
+    url: rtsp://127.0.0.1:8554/av3
+    media_file: media/av3_rice_disease.mp4
+    location: {name: "Field B - plot 1"}
+  - stream_id: CAM04
+    name: "AV4 phone camera 1 (WebRTC/WHIP)"
+    source_type: phone
+    url: rtsp://127.0.0.1:8554/phone1
+    fallback_media_file: media/av1_rice_bug.mp4   # used only in --simulate-phones mode, labeled simulated
+    location: {name: "Field B - plot 2"}
+  - stream_id: CAM05
+    name: "AV5 phone camera 2 (WebRTC/WHIP)"
+    source_type: phone
+    url: rtsp://127.0.0.1:8554/phone2
+    fallback_media_file: media/av2_leaf_roller.mp4
+    location: {name: "Field C - plot 1"}

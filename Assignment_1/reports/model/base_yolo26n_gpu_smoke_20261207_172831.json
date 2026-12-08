@@ -1,0 +1,142 @@
+{
+  "env": {
+    "python": "3.12.3",
+    "machine": "x86_64",
+    "cpu": "x86_64",
+    "nproc": 16,
+    "model_id": "yolo26n-coco-base",
+    "model_version": "ultralytics-8.4.229",
+    "is_base_coco": true,
+    "onnxruntime": "1.32.0",
+    "torch": "2.15.0+cu132",
+    "ultralytics": "8.4.229",
+    "cuda": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "images": [
+    "/home/hello/project/master/MLOPS/Assignment_1/.venv/lib/python3.12/site-packages/ultralytics/assets/bus.jpg",
+    "/home/hello/project/master/MLOPS/Assignment_1/.venv/lib/python3.12/site-packages/ultralytics/assets/zidane.jpg"
+  ],
+  "rows": [
+    {
+      "config": "torch-cuda",
+      "label": "",
+      "runtime": "torch-cuda-fp32",
+      "imgsz": 640,
+      "batch": 1,
+      "threads": 0,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 21.034927498476463,
+      "forward_p95_ms": 22.506457848976424,
+      "e2e_p50_ms": 36.31471500193584,
+      "e2e_p95_ms": 39.000404299440554,
+      "throughput_img_s_mean": 28.241332615222362,
+      "throughput_img_s_std": 0.7995057618358371,
+      "gpu_max_alloc_mib": 56.39892578125
+    },
+    {
+      "config": "torch-cuda",
+      "label": "",
+      "runtime": "torch-cuda-fp32",
+      "imgsz": 640,
+      "batch": 5,
+      "threads": 0,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 25.008705501022632,
+      "forward_p95_ms": 25.16203645063797,
+      "e2e_p50_ms": 135.1215124996088,
+      "e2e_p95_ms": 393.7952438998763,
+      "throughput_img_s_mean": 28.847563420500045,
+      "throughput_img_s_std": 9.486334895817782,
+      "gpu_max_alloc_mib": 127.99853515625
+    },
+    {
+      "config": "torch-cuda-fp16",
+      "label": "",
+      "runtime": "torch-cuda-fp16",
+      "imgsz": 640,
+      "batch": 1,
+      "threads": 0,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 17.845065998699283,
+      "forward_p95_ms": 26.18152824998105,
+      "e2e_p50_ms": 50.58110450045206,
+      "e2e_p95_ms": 75.8725219508051,
+      "throughput_img_s_mean": 18.542037976232137,
+      "throughput_img_s_std": 1.9559098985436094,
+      "gpu_max_alloc_mib": 127.99853515625
+    },
+    {
+      "config": "torch-cuda-fp16",
+      "label": "",
+      "runtime": "torch-cuda-fp16",
+      "imgsz": 640,
+      "batch": 5,
+      "threads": 0,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 20.752845499373507,
+      "forward_p95_ms": 24.43978539959062,
+      "e2e_p50_ms": 190.9887455003627,
+      "e2e_p95_ms": 212.32425135040103,
+      "throughput_img_s_mean": 25.821730548049604,
+      "throughput_img_s_std": 0.3145036022974992,
+      "gpu_max_alloc_mib": 127.99853515625
+    },
+    {
+      "config": "onnx-cuda",
+      "label": "",
+      "runtime": "onnxruntime-cuda-fp32",
+      "imgsz": 640,
+      "batch": 1,
+      "threads": 0,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 10.188568499870598,
+      "forward_p95_ms": 19.60977959934098,
+      "e2e_p50_ms": 20.217953000610578,
+      "e2e_p95_ms": 37.21564144834701,
+      "throughput_img_s_mean": 45.11916296738127,
+      "throughput_img_s_std": 11.978568042679072,
+      "gpu_max_alloc_mib": 127.99853515625
+    },
+    {
+      "config": "onnx-cuda",
+      "label": "",
+      "runtime": "onnxruntime-cuda-fp32",
+      "imgsz": 640,
+      "batch": 5,
+      "threads": 0,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 36.58418050144974,
+      "forward_p95_ms": 39.9878632500986,
+      "e2e_p50_ms": 332.64654699814855,
+      "e2e_p95_ms": 388.9166433509672,
+      "throughput_img_s_mean": 15.6307742072933,
+      "throughput_img_s_std": 1.7625602905522513,
+      "gpu_max_alloc_mib": 127.99853515625
+    }
+  ],
+  "agreement_vs_ref": {
+    "ref": "torch-cuda@640",
+    "torch-cuda-fp16@640": {
+      "ref_dets": 8,
+      "matched": 8,
+      "recall_vs_ref": 1.0,
+      "mean_abs_dconf": 0.0003309100866317749
+    },
+    "onnx-cuda@640": {
+      "ref_dets": 8,
+      "matched": 8,
+      "recall_vs_ref": 1.0,
+      "mean_abs_dconf": 0.0001271665096282959
+    }
+  },
+  "file_sizes_bytes": {
+    "yolo26n.pt": 5544453,
+    "yolo26n.onnx": 10401430
+  }
+}

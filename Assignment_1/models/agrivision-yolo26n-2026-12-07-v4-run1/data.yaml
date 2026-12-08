@@ -1,0 +1,9 @@
+path: /content/work/rice_yolo
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: 'blight'
+  1: 'rice blast'
+  2: 'rice bug'
+  3: 'rice-leaf roller'

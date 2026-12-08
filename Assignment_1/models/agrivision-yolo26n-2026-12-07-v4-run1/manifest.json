@@ -1,0 +1,312 @@
+{
+ "model_id": "agrivision-yolo26n",
+ "model_version": "2026-12-07-v4-run1",
+ "architecture": "yolo26n",
+ "base_weights": "yolo26n.pt (Ultralytics official, COCO pretrained)",
+ "class_names": [
+  "blight",
+  "rice blast",
+  "rice bug",
+  "rice-leaf roller"
+ ],
+ "input_size": 640,
+ "stride": 32,
+ "preprocessing": {
+  "letterbox": true,
+  "pad_value": 114,
+  "color": "RGB",
+  "normalize": "/255",
+  "layout": "NCHW",
+  "dtype": "float32"
+ },
+ "output_format": {
+  "onnx_io": {
+   "inputs": [
+    [
+     "images",
+     [
+      "batch",
+      3,
+      "height",
+      "width"
+     ],
+     "tensor(float)"
+    ]
+   ],
+   "outputs": [
+    [
+     "output0",
+     [
+      "batch",
+      1000,
+      6
+     ],
+     "tensor(float)"
+    ]
+   ],
+   "metadata": {
+    "description": "Ultralytics YOLO26n model trained on /content/work/rice_yolo/data.yaml",
+    "author": "Ultralytics",
+    "date": "2026-12-07T16:57:08.946315+00:00",
+    "version": "8.4.230",
+    "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "docs": "https://docs.ultralytics.com",
+    "stride": "32",
+    "task": "detect",
+    "head": "Detect",
+    "batch": "5",
+    "imgsz": "[640, 640]",
+    "names": "{0: 'blight', 1: 'rice blast', 2: 'rice bug', 3: 'rice-leaf roller'}",
+    "args": "{'data': None, 'batch': 5, 'fraction': 1.0, 'quantize': None, 'nms': False, 'dynamic': True, 'simplify': True, 'opset': None}",
+    "channels": "3",
+    "end2end": "True"
+   }
+  },
+  "note": "inspect outputs above; YOLO26 exports end-to-end (NMS-free) by default -> verify layout [N, max_det, 6] = x1,y1,x2,y2,score,class in letterboxed input pixels"
+ },
+ "files": {
+  "best_pt": {
+   "path": "best.pt",
+   "sha256": "6171d234057e988752b1fd973bf77b5a9047abd9edff2a1597174ecb76a6f001",
+   "bytes": 5454021
+  },
+  "last_pt": {
+   "path": "last.pt",
+   "sha256": "312f1bace8e8f1ad8fa0fc910834259654b5d9e6193b1caf8eccd3c990b25959",
+   "bytes": 5454021
+  },
+  "best_onnx": {
+   "path": "best.onnx",
+   "sha256": "082e1bf937a3734d55d1262e9d29a5929ef428611ea2109bbf0f2537479e5d60",
+   "bytes": 10052533
+  },
+  "data_yaml": {
+   "path": "data.yaml",
+   "sha256": "69365299f0e565243503c044a62ef1c1e2171437691d0d74a321505eca6f411d",
+   "bytes": 163
+  }
+ },
+ "training": {
+  "epochs_requested": 50,
+  "epochs_completed": 41,
+  "early_stopped": true,
+  "best_epoch_by_fitness": 31,
+  "freeze": 10,
+  "imgsz": 640,
+  "batch": 16,
+  "patience": 10,
+  "seed": 42,
+  "train_seconds": 201.2
+ },
+ "params": {
+  "total": 2572280,
+  "frozen_first_10_modules": 1115744,
+  "trainable": 1456536
+ },
+ "metrics_test": {
+  "precision": 0.8440849686947502,
+  "recall": 0.6888062661449769,
+  "f1": 0.7585809116812259,
+  "mAP50": 0.7720525702677293,
+  "mAP50_95": 0.5256324666714226,
+  "per_class_AP50_95": {
+   "blight": 0.2671692241184007,
+   "rice blast": 0.23598087125682565,
+   "rice bug": 0.8262586258625862,
+   "rice-leaf roller": 0.7731211454478782
+  },
+  "per_class_AP50": {
+   "blight": 0.5513354715869503,
+   "rice blast": 0.6310875640927608,
+   "rice bug": 1.0,
+   "rice-leaf roller": 0.905787245391206
+  },
+  "definition": "P/R are mean over classes at the confidence that maximises mean F1 (Ultralytics), IoU=0.5; F1 = 2PR/(P+R) of those means",
+  "test_images": 51,
+  "test_boxes": 292
+ },
+ "colab_benchmark": [
+  {
+   "batch": 1,
+   "half": false,
+   "p50_ms": 15.34929149988784,
+   "p95_ms": 22.426345850021782,
+   "imgs_per_s": 60.42370735044647,
+   "device": "Tesla T4"
+  },
+  {
+   "batch": 1,
+   "half": true,
+   "p50_ms": 14.594330000136324,
+   "p95_ms": 16.098120249944255,
+   "imgs_per_s": 68.08146301037472,
+   "device": "Tesla T4"
+  },
+  {
+   "batch": 5,
+   "half": false,
+   "p50_ms": 23.166618999766797,
+   "p95_ms": 23.748828099951425,
+   "imgs_per_s": 216.83119574496078,
+   "device": "Tesla T4"
+  },
+  {
+   "batch": 5,
+   "half": true,
+   "p50_ms": 18.63627600005202,
+   "p95_ms": 30.89450104971547,
+   "imgs_per_s": 232.1055721738436,
+   "device": "Tesla T4"
+  }
+ ],
+ "onnx_parity": {
+  "same_count_rate": 0.6333333333333333,
+  "max_box_diff_px": 442.99493408203125
+ },
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "ultralytics": "8.4.230",
+  "onnx": "1.23.2",
+  "onnxruntime": "1.32.0",
+  "ort_providers": [
+   "TensorrtExecutionProvider",
+   "CUDAExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "opencv": "4.14.0",
+  "numpy": "2.4.6"
+ },
+ "dataset": {
+  "workspace": "label-knoos",
+  "project": "rice-disease-and-pest",
+  "url": "https://universe.roboflow.com/label-knoos/rice-disease-and-pest",
+  "type": "object-detection",
+  "classes": {
+   "rice-leaf roller": 78,
+   "rice bug": 97,
+   "rice blast": 1599,
+   "blight": 469
+  },
+  "license": null,
+  "accessed_at": "2026-12-07T16:32:07.338821Z",
+  "version": "4",
+  "versions_available": [
+   {
+    "version": "4",
+    "name": "rice disease and pest",
+    "images": 313,
+    "splits": {
+     "train": 313
+    },
+    "augmentation": {},
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    }
+   },
+   {
+    "version": "3",
+    "name": "rice disease and pest",
+    "images": 393,
+    "splits": {
+     "train": 393
+    },
+    "augmentation": {},
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     }
+    }
+   },
+   {
+    "version": "2",
+    "name": "rice disease and pest",
+    "images": 276,
+    "splits": {
+     "train": 276
+    },
+    "augmentation": {},
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     }
+    }
+   },
+   {
+    "version": "1",
+    "name": "rice disease and pest",
+    "images": 828,
+    "splits": {
+     "train": 828
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "hue": {
+      "degrees": 15
+     },
+     "rgrayscale": {
+      "percent": 15
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": true
+     }
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     }
+    }
+   }
+  ],
+  "summary": {
+   "images_per_split": {
+    "train": 313
+   },
+   "boxes_per_split": {
+    "train": 2243
+   },
+   "images_without_boxes": 0,
+   "problems": 0,
+   "phash_duplicate_groups": 2,
+   "cross_split_duplicate_groups": 0
+  },
+  "split_policy": {
+   "preserved_source_split": false,
+   "source_stems_in_multiple_splits": 0,
+   "phash_cross_split_groups": 0
+  },
+  "split_counts": {
+   "test": 51,
+   "train": 217,
+   "val": 45
+  }
+ }
+}

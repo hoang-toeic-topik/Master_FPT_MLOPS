@@ -1,0 +1,32 @@
+{
+ "images": 51,
+ "conf": 0.25,
+ "onnx_vs_torch_same_preproc": {
+  "same_count_rate": 1.0,
+  "ref_dets": 239,
+  "matched": 239,
+  "recall_vs_ref": 1.0,
+  "mean_abs_dconf": 7.080233745495146e-07
+ },
+ "ultralytics_predict_vs_onnx_server": {
+  "same_count_rate": 0.5294117647058824,
+  "ref_dets": 262,
+  "matched": 204,
+  "recall_vs_ref": 0.7786259541984732,
+  "mean_abs_dconf": 0.11850432642534667
+ },
+ "ultralytics_predict_vs_torch_server": {
+  "same_count_rate": 0.5294117647058824,
+  "ref_dets": 262,
+  "matched": 204,
+  "recall_vs_ref": 0.7786259541984732,
+  "mean_abs_dconf": 0.11850423628793043
+ },
+ "ultralytics_predict_on_square_letterboxed_input_vs_onnx": {
+  "same_count_rate": 0.5294117647058824,
+  "ref_dets": 262,
+  "matched": 204,
+  "recall_vs_ref": 0.7786259541984732,
+  "mean_abs_dconf": 0.11850432642534667
+ }
+}

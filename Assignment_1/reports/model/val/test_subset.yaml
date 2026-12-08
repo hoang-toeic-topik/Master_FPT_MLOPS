@@ -1,0 +1,5 @@
+path: /home/hello/project/master/MLOPS/Assignment_1/models/current/test_subset
+train: images
+val: images
+test: images
+names: {0: 'blight', 1: 'rice blast', 2: 'rice bug', 3: 'rice-leaf roller'}

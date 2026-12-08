@@ -1,0 +1,49 @@
+[project]
+name = "agrivision-a1"
+version = "0.1.0"
+description = "AgriVision AI - Assignment 1: real-time multi-stream rice pest/disease inference system"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch==2.15.0",
+  "ultralytics",
+  "onnx",
+  "onnxruntime-gpu",
+  "opencv-python-headless",
+  "numpy",
+  "grpcio",
+  "grpcio-tools",
+  "protobuf",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "pyyaml",
+  "jsonschema",
+  "httpx",
+  "psutil",
+  "nvidia-ml-py",
+  "matplotlib",
+  "pandas",
+  "pycocotools",
+  "tensorrt-cu13-libs==10.16.1.11",
+  "tensorrt-cu13-bindings==10.16.1.11",
+  "tensorrt-cu13==10.16.1.11",
+]
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "pytest-timeout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+timeout = 120
+asyncio_default_fixture_loop_scope = "function"
+
+# TensorRT (approved): libs wheels are hosted only on NVIDIA's index; explicit=true limits it to these packages.
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+explicit = true
+
+[tool.uv.sources]
+tensorrt-cu13-libs = { index = "nvidia" }
+tensorrt-cu13-bindings = { index = "nvidia" }
+tensorrt-cu13 = { index = "nvidia" }

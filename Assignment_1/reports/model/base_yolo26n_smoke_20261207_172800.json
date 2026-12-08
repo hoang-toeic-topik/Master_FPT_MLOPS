@@ -1,0 +1,182 @@
+{
+  "env": {
+    "python": "3.12.3",
+    "machine": "x86_64",
+    "cpu": "x86_64",
+    "nproc": 16,
+    "model_id": "yolo26n-coco-base",
+    "model_version": "ultralytics-8.4.229",
+    "is_base_coco": true,
+    "onnxruntime": "1.32.0",
+    "torch": "2.15.0+cu132",
+    "ultralytics": "8.4.229",
+    "cuda": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "images": [
+    "/home/hello/project/master/MLOPS/Assignment_1/.venv/lib/python3.12/site-packages/ultralytics/assets/bus.jpg",
+    "/home/hello/project/master/MLOPS/Assignment_1/.venv/lib/python3.12/site-packages/ultralytics/assets/zidane.jpg"
+  ],
+  "rows": [
+    {
+      "config": "onnx-cpu",
+      "label": "",
+      "runtime": "onnxruntime-cpu-fp32",
+      "imgsz": 640,
+      "batch": 1,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 69.48652949904499,
+      "forward_p95_ms": 71.17806114929408,
+      "e2e_p50_ms": 87.40152949940239,
+      "e2e_p95_ms": 110.4654387478149,
+      "throughput_img_s_mean": 11.00921777394932,
+      "throughput_img_s_std": 0.953513132202688,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "onnx-cpu",
+      "label": "",
+      "runtime": "onnxruntime-cpu-fp32",
+      "imgsz": 640,
+      "batch": 5,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 378.5801360008918,
+      "forward_p95_ms": 437.8206929019143,
+      "e2e_p50_ms": 483.95962299946405,
+      "e2e_p95_ms": 555.3845659003855,
+      "throughput_img_s_mean": 10.031665023266722,
+      "throughput_img_s_std": 0.3835874517339474,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "torch-cpu",
+      "label": "",
+      "runtime": "torch-cpu-fp32",
+      "imgsz": 640,
+      "batch": 1,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 135.67379400046775,
+      "forward_p95_ms": 153.9641308496357,
+      "e2e_p50_ms": 147.81726949877338,
+      "e2e_p95_ms": 167.74533704829082,
+      "throughput_img_s_mean": 6.615594470429916,
+      "throughput_img_s_std": 0.25930084980684853,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "torch-cpu",
+      "label": "",
+      "runtime": "torch-cpu-fp32",
+      "imgsz": 640,
+      "batch": 5,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 698.1672875008371,
+      "forward_p95_ms": 738.149284699648,
+      "e2e_p50_ms": 794.5676314993761,
+      "e2e_p95_ms": 831.1582214500959,
+      "throughput_img_s_mean": 6.34093604360026,
+      "throughput_img_s_std": 0.14065779391314326,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "onnx-cpu",
+      "label": "",
+      "runtime": "onnxruntime-cpu-fp32",
+      "imgsz": 320,
+      "batch": 1,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 21.7425020000519,
+      "forward_p95_ms": 22.192237399758596,
+      "e2e_p50_ms": 25.87534849772055,
+      "e2e_p95_ms": 26.47096664968558,
+      "throughput_img_s_mean": 38.73521601345978,
+      "throughput_img_s_std": 0.47347389386949246,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "onnx-cpu",
+      "label": "",
+      "runtime": "onnxruntime-cpu-fp32",
+      "imgsz": 320,
+      "batch": 5,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 94.28698400006397,
+      "forward_p95_ms": 102.77500609954585,
+      "e2e_p50_ms": 112.22739650293079,
+      "e2e_p95_ms": 121.04041674938343,
+      "throughput_img_s_mean": 43.89803818657946,
+      "throughput_img_s_std": 0.4038003327723487,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "torch-cpu",
+      "label": "",
+      "runtime": "torch-cpu-fp32",
+      "imgsz": 320,
+      "batch": 1,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 70.69206450069032,
+      "forward_p95_ms": 91.48928565009554,
+      "e2e_p50_ms": 75.48912950005615,
+      "e2e_p95_ms": 97.31058694796955,
+      "throughput_img_s_mean": 12.888350807038794,
+      "throughput_img_s_std": 0.6533522500215563,
+      "gpu_max_alloc_mib": 0.0
+    },
+    {
+      "config": "torch-cpu",
+      "label": "",
+      "runtime": "torch-cpu-fp32",
+      "imgsz": 320,
+      "batch": 5,
+      "threads": 4,
+      "iters": 5,
+      "trials": 2,
+      "forward_p50_ms": 165.37544250059,
+      "forward_p95_ms": 180.54178770089493,
+      "e2e_p50_ms": 182.69900500126823,
+      "e2e_p95_ms": 199.89925394966122,
+      "throughput_img_s_mean": 27.72215006641403,
+      "throughput_img_s_std": 1.1502410099593785,
+      "gpu_max_alloc_mib": 0.0
+    }
+  ],
+  "agreement_vs_ref": {
+    "ref": "onnx-cpu@640",
+    "torch-cpu@640": {
+      "ref_dets": 8,
+      "matched": 8,
+      "recall_vs_ref": 1.0,
+      "mean_abs_dconf": 1.7136335372924805e-07
+    },
+    "onnx-cpu@320": {
+      "ref_dets": 8,
+      "matched": 0,
+      "recall_vs_ref": 0.0,
+      "mean_abs_dconf": null
+    },
+    "torch-cpu@320": {
+      "ref_dets": 8,
+      "matched": 0,
+      "recall_vs_ref": 0.0,
+      "mean_abs_dconf": null
+    }
+  },
+  "file_sizes_bytes": {
+    "yolo26n.pt": 5544453,
+    "yolo26n.onnx": 10401430
+  }
+}

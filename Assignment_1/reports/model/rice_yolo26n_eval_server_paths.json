@@ -1,0 +1,58 @@
+{
+ "onnx-cuda_one2many_nms(model_640.onnx)": {
+  "runtime": "onnxruntime-cuda-fp32",
+  "mAP50": 0.608828089087943,
+  "mAP50_95": 0.46909907255809047,
+  "precision": 0.6753743618214147,
+  "recall": 0.5836940836940837,
+  "per_class_AP50": {
+   "blight": 0.2721471660693637,
+   "rice blast": 0.4155965137955102,
+   "rice bug": 0.9966996699669967,
+   "rice-leaf roller": 0.7508690065199011
+  },
+  "onnx_path": "optimized/model_640.onnx"
+ },
+ "torch-cuda_one2many": {
+  "runtime": "torch-cuda-fp32",
+  "mAP50": 0.6078661149037299,
+  "mAP50_95": 0.4688804800559968,
+  "precision": 0.6736667636516285,
+  "recall": 0.5824314574314574,
+  "per_class_AP50": {
+   "blight": 0.27671359728166617,
+   "rice blast": 0.40718218584635574,
+   "rice bug": 0.9966996699669967,
+   "rice-leaf roller": 0.7508690065199011
+  },
+  "onnx_path": null
+ },
+ "torch-cuda_one2one": {
+  "runtime": "torch-cuda-fp32",
+  "mAP50": 0.16813465049276524,
+  "mAP50_95": 0.10801967055851894,
+  "precision": 0.2189176319422586,
+  "recall": 0.280810209576967,
+  "per_class_AP50": {
+   "blight": 0.08836512003272078,
+   "rice blast": 0.28647282585221173,
+   "rice bug": 0.21800808542478575,
+   "rice-leaf roller": 0.07969257066134273
+  },
+  "onnx_path": null
+ },
+ "onnx-cuda_one2one(best.onnx)": {
+  "runtime": "onnxruntime-cuda-fp32",
+  "mAP50": 0.16810180857714754,
+  "mAP50_95": 0.10802555808051081,
+  "precision": 0.2183115306292689,
+  "recall": 0.28065468114993114,
+  "per_class_AP50": {
+   "blight": 0.0882009527486421,
+   "rice blast": 0.2863792175851371,
+   "rice bug": 0.21792393780587202,
+   "rice-leaf roller": 0.07990312616893895
+  },
+  "onnx_path": null
+ }
+}

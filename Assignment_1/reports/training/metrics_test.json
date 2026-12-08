@@ -1,0 +1,22 @@
+{
+ "precision": 0.8440849686947502,
+ "recall": 0.6888062661449769,
+ "f1": 0.7585809116812259,
+ "mAP50": 0.7720525702677293,
+ "mAP50_95": 0.5256324666714226,
+ "per_class_AP50_95": {
+  "blight": 0.2671692241184007,
+  "rice blast": 0.23598087125682565,
+  "rice bug": 0.8262586258625862,
+  "rice-leaf roller": 0.7731211454478782
+ },
+ "per_class_AP50": {
+  "blight": 0.5513354715869503,
+  "rice blast": 0.6310875640927608,
+  "rice bug": 1.0,
+  "rice-leaf roller": 0.905787245391206
+ },
+ "definition": "P/R are mean over classes at the confidence that maximises mean F1 (Ultralytics), IoU=0.5; F1 = 2PR/(P+R) of those means",
+ "test_images": 51,
+ "test_boxes": 292
+}

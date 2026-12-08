@@ -1,0 +1,19 @@
+# Master_FPT_MLOPS monorepo
+.venv/
+__pycache__/
+*.pyc
+.env
+*.engine
+*.plan
+trt_cache/
+node_modules/
+.pytest_cache/
+*.db
+logs/
+**/last.pt
+# Assignment_1: third-party / local-only media and raw model bundles
+Assignment_1/media/*.mp4
+Assignment_1/models/incoming/
+Assignment_1/models/base/
+# Assignment_2: runtime traces/state
+Assignment_2/reports/runtime/

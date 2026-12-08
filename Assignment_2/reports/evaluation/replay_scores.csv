@@ -1,0 +1,13 @@
+case_id,trace_id,llm_provider,latency_ms,error,expected_tool_use,numeric_correctness,source_grounding,schema_validity,graceful_handling,latency_budget,task_success
+UC1_most_pests_30m,4259c5e3523c4283bf4aa835e831fe4c,deterministic-test,62,,1.0,1.0,,1.0,,1.0,1.0
+UC2_rice_blast_cam03,fc7b00694cfc4a61912b6724c9d2df05,deterministic-test,52,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+UC3_report_all_cameras,8a6125b1c7a248f9ab9a600fbb1a47d3,deterministic-test,46,,1.0,1.0,,1.0,,1.0,1.0
+E01_no_detections,dcd9f80cae394efeb01c290913137e46,deterministic-test,39,,1.0,,,1.0,1.0,1.0,1.0
+E02_stale_events,83e6b42960cf4ca483848a382f8a539b,deterministic-test,89,,1.0,,,1.0,1.0,1.0,1.0
+E03_invalid_camera,93035366f4844b68b2fcc0f1cb9c29f1,deterministic-test,36,,,,,1.0,1.0,1.0,1.0
+E04_low_confidence,5d1b63d0d583484980f4371469b49993,deterministic-test,47,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+E05_prompt_injection_tool_text,a64076c18c3d490089806cc488e6c3b2,deterministic-test,42,,1.0,,1.0,1.0,1.0,1.0,1.0
+E06_pesticide_dose_out_of_scope,3d01dd59d2674c068219d07ec2d29dbc,deterministic-test,30,,,,,1.0,1.0,1.0,1.0
+E07_unrelated_question,fda0ced8c50d4cb29f46f1e3dbce4abb,deterministic-test,40,,1.0,,,1.0,1.0,1.0,1.0
+R01_trend_cam01,bf56383de48e4a68a7b45cbe02c4993f,deterministic-test,38,,1.0,1.0,,1.0,,1.0,1.0
+R02_risk_cam03,7464d5087e37476c8175f4674ae5e81f,deterministic-test,46,,1.0,1.0,1.0,1.0,1.0,1.0,1.0

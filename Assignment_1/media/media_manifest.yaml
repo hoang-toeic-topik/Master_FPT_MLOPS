@@ -1,0 +1,88 @@
+# AgriVision AI - media manifest (Agent S). Metadata checked 2026-12-07 with
+#   yt-dlp --dump-json --skip-download <url>   (metadata only; nothing downloaded)
+# license: value of yt-dlp "license" field (null = standard YouTube license, NOT reusable without permission).
+# Candidate time ranges are UNVERIFIED (no frames viewed). Video titles are not ground truth.
+# Third-party MP4s are git-ignored (media/*.mp4) and must never be committed.
+videos:
+  - id: AV1
+    class: rice_bug
+    url: https://www.youtube.com/watch?v=x0LE_eqXCIQ
+    title: "Bọ Xít Hôi (Bọ Hút) gây hại nặng trà lúa DS1 vào gạo “phát hiện mới” để phòng trừ!"
+    creator: "Công ty AgriJapan"
+    license: "standard YouTube license (yt-dlp license field: null)"
+    duration_s: 505
+    availability: public
+    candidate_time_ranges: unverified
+    local_filename: media/av1_rice_bug.mp4
+    verification_status: user_provided_mp4   # 2026-12-08: user downloaded and provided the file, user takes responsibility for rights; local only, git-ignored
+    observed_usable_time_ranges: "0:00-0:20 panicle close-ups; 2:05-2:25 rice bug on panicle (clearest, ~2:10); 3:50-4:30 hand-held panicle close-ups. Rest = presenter talking, wide fields, drone, product shots (no target pest)"   # from 1 frame / 10 s contact sheet (Agent R), not frame-exhaustive
+    instructions: >-
+      Not Creative Commons, so it was NOT downloaded. If you hold permission from the creator
+      (or obtain an authorized copy), save it as media/av1_rice_bug.mp4 (H.264 MP4, ideally trimmed
+      to close-up rice-bug segments, 20-120 s). Then record permission + verified time ranges here.
+  - id: AV2
+    class: rice_leaf_roller
+    url: https://www.youtube.com/watch?v=UB9Hxce0e6M
+    title: "Rice leaf folder management in rice field | Markhor Extra by Fertiscience | Abid Ali Agrarian"
+    creator: "Abid Ali Agrarian"
+    license: "standard YouTube license (yt-dlp license field: null)"
+    duration_s: 145
+    availability: public
+    candidate_time_ranges: unverified
+    local_filename: media/av2_leaf_roller.mp4
+    verification_status: user_provided_mp4   # 2026-12-08: user downloaded and provided the file, user takes responsibility for rights; local only, git-ignored
+    observed_usable_time_ranges: "0:18-0:48 leaf close-ups with folded/scraped leaves (leaf-folder damage, ~0:30-0:45); ~2:00-2:15 split-screen leaf close-up. Rest = presenter in field / product overlay"   # from 1 frame / 10 s contact sheet (Agent R), not frame-exhaustive
+    instructions: >-
+      Not Creative Commons, so it was NOT downloaded. Provide an authorized MP4 at media/av2_leaf_roller.mp4
+      (alternative educational source to ask permission for: https://www.accessagriculture.org/managing-rice-leaf-folder).
+  - id: AV3
+    class: rice_blast
+    url: https://www.youtube.com/watch?v=spcboZhFnbo
+    title: "Giải pháp quản lý đạo ôn sụp mặt hiệu quả – Bảo vệ lá xanh, giữ năng suất | Hai Lúa Vàng"
+    creator: "NÔNG NGHIỆP HAI LÚA VÀNG"
+    license: "Creative Commons Attribution license (reuse allowed)"   # yt-dlp license field
+    duration_s: 146
+    availability: public
+    found_via: 'yt-dlp "ytsearch5:bệnh đạo ôn lúa" --dump-json --skip-download'
+    candidate_time_ranges: unverified
+    local_filename: media/av3_rice_disease.mp4
+    verification_status: user_provided_mp4   # 2026-12-08: user downloaded and provided the file, user takes responsibility for rights; local only, git-ignored
+    observed_usable_time_ranges: "0:08-0:15 and 1:15-1:25 low-angle shots of blast-affected (burnt-looking) rice canopy; rest = presenter talking, product overlays, end card. No leaf-lesion close-ups seen"   # from 1 frame / 10 s contact sheet (Agent R), not frame-exhaustive
+    attribution: '"Giải pháp quản lý đạo ôn sụp mặt hiệu quả" by NÔNG NGHIỆP HAI LÚA VÀNG, YouTube, CC BY'
+    instructions: >-
+      CC BY per YouTube metadata; download deferred (user asked to keep the laptop responsive). Run later:
+      yt-dlp -f "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]" --merge-output-format mp4
+      -o media/av3_rice_disease.mp4 https://www.youtube.com/watch?v=spcboZhFnbo
+      then view frames to verify close-up blast symptoms and fill candidate_time_ranges.
+# Other AV3 candidates checked (all standard YouTube license -> not downloadable without permission):
+rejected_candidates:
+  - {url: "https://www.youtube.com/watch?v=SZcB2nHkjk4", title: "Rice Blast -- Fungal disease that causes rice yield reduction", creator: kenvos bio, license: null, duration_s: 93}
+  - {url: "https://www.youtube.com/watch?v=tx7ej1LyVP8", title: "Blast of Rice (Pyricularia oryzae): Symptoms, Pathogen Biology & Disease Management", creator: Dr. Syed Fasihuddin, license: null, duration_s: 783}
+  - {url: "https://www.youtube.com/watch?v=QHZ1Z8T3oUM", title: "Diseases of Rice and Management | Disease cycle, Etiology | BSc Agriculture", creator: Doctor Agriculture, license: null, duration_s: 2051}
+  - {url: "https://www.youtube.com/watch?v=k-mDZKaY4dI", title: "Rice blast disease Information", creator: Infection Navigator, license: null, duration_s: 385}
+  - {url: "https://www.youtube.com/watch?v=4CMZ0wbibuo", title: "Rice Blast Disease | Symptoms, Causal Organism & Management", creator: PlantSci Talks, license: null, duration_s: 60}
+  - {url: "https://www.youtube.com/watch?v=1TlC__GKF2c", title: "[PNKN - Kỳ 57] Cách phân biệt bệnh đạo ôn với bệnh đốm nâu", creator: Công ty TNHH Phú Nông, license: null, duration_s: 185}
+  - {url: "https://www.youtube.com/watch?v=eboU3VN0Y5A", title: "Biện pháp quản lý bệnh đạo ôn hại lúa", creator: Truyền Hình Đồng Tháp, license: null, duration_s: 250}
+  - {url: "https://www.youtube.com/watch?v=QXDPOM2oTb4", title: "Xuất hiện bệnh đạo ôn hại lúa Xuân: Phòng, trừ thế nào?", creator: KÊNH VTC16, license: null, duration_s: 635}
+  - {url: "https://www.youtube.com/watch?v=xlh80lB-Cf8", title: "Bài thuốc trị dứt điểm bệnh đạo ôn không tái phát lại", creator: Nông Dân Miền Tây, license: null, duration_s: 485}
+synthetic:
+  files: [media/synthetic_av1.mp4, media/synthetic_av2.mp4, media/synthetic_av3.mp4, media/synthetic_av4.mp4, media/synthetic_av5.mp4]
+  generator: scripts/make_test_media.sh (ffmpeg testsrc2 + burned-in "SYNTHETIC TEST STREAM AVn - NOT REAL FIELD DATA")
+  use: pipeline functional/stress tests only; never for detection accuracy.
+
+# --- Held-out test-image slideshows (Agent R, 2026-12-08) -------------------------------------
+# NOT live field video and NOT YouTube: looping slideshows of the Roboflow test split (never used for training).
+heldout_slideshows:
+  source: "Roboflow Universe label-knoos/rice-disease-and-pest v4, TEST split (models/incoming/bundle_20261207/test_subset, 51 images)"
+  url: https://universe.roboflow.com/label-knoos/rice-disease-and-pest
+  license: "CC BY 4.0 per project brief / dataset page - TO VERIFY (Roboflow API metadata license field: null)"
+  attribution: '"rice disease and pest" by label-knoos, Roboflow Universe'
+  generator: "ffmpeg concat, 1.75 s per image, 1280x720 letterboxed, 15 fps, H.264, burned-in label 'HELD-OUT TEST IMAGES SLIDESHOW - not live field video (AVn)'; per-stream subset by dominant label class, shuffled with seed n"
+  config: config/streams.heldout.yaml
+  files:
+    - {id: AV1, file: media/heldout_av1.mp4, images: 17, subset: "dominant class rice bug", duration_s: 29.8}
+    - {id: AV2, file: media/heldout_av2.mp4, images: 14, subset: "dominant class rice-leaf roller", duration_s: 24.5}
+    - {id: AV3, file: media/heldout_av3.mp4, images: 11, subset: "dominant class rice blast", duration_s: 19.3}
+    - {id: AV4, file: media/heldout_av4.mp4, images: 9, subset: "dominant class blight", duration_s: 15.8}
+    - {id: AV5, file: media/heldout_av5.mp4, images: 16, subset: "random 16 of all 51 (mixed)", duration_s: 28.1}
+  caveat: "Still images shown repeatedly; per-frame detections over-count relative to unique objects. Not evidence of field performance."

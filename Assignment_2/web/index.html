@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriVision A2 - Agent</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f7f4;color:#1d2b1f}header{padding:10px 16px;color:#fff;font-weight:600}
+.replay{background:#8a5a00}.live{background:#1d6b2f}.mock{background:#8b1d1d}main{max-width:1000px;margin:auto;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}textarea{width:100%;height:60px}pre{white-space:pre-wrap;background:#fff;padding:10px;border:1px solid #ccd}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #ccd;padding:4px;font-size:13px;text-align:left}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;background:#e1e8de;margin-right:6px}.warn{background:#ffe1a8}</style></head>
+<body><header id="banner" class="replay">AgriVision A2 &mdash; <span id="mode">...</span> &nbsp;|&nbsp; Planner: <span id="llm">...</span></header>
+<main>
+<div class="row"><label>Camera <select id="cam"><option value="">All</option><option>CAM01</option><option>CAM02</option><option>CAM03</option><option>CAM04</option><option>CAM05</option></select></label>
+<label>Time range <select id="since"><option value="">auto (from question / 2h)</option><option>-30m</option><option>-2h</option><option>-24h</option></select></label>
+<label>Mode <select id="m"><option value="">server default</option><option value="replay">replay</option><option value="live">live A1</option></select></label></div>
+<div class="row"><button data-q="Which camera detected the most rice pests in the last 30 minutes? Show the supporting data.">UC1 most pests</button>
+<button data-q="What might rice blast detections on CAM03 mean, and what should I inspect next?">UC2 rice blast CAM03</button>
+<button data-q="Generate a monitoring report for all five cameras and highlight missing or low-confidence evidence.">UC3 report</button></div>
+<textarea id="q" placeholder="Ask about detections..."></textarea><button id="ask">Ask</button> <span id="busy"></span>
+<h3>Answer</h3><div id="meta"></div><pre id="ans"></pre>
+<h3>Sources</h3><ul id="src"></ul>
+<h3>Tool calls</h3><table><thead><tr><th>agent</th><th>tool</th><th>args</th><th>ok</th><th>ms</th><th>summary / error</th></tr></thead><tbody id="tc"></tbody></table>
+<h3>Decision steps</h3><ol id="steps"></ol>
+<h3>Structured report</h3><pre id="rep">-</pre></main>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function setBanner(mode,label,prov){$('mode').textContent=label||mode;$('banner').className=mode==='live'?'live':(mode==='mock'?'mock':'replay');
+ $('llm').textContent=prov==='deterministic-test'?'DETERMINISTIC TEST (no LLM)':prov;}
+fetch('/health').then(r=>r.json()).then(h=>setBanner(h.mode,h.data_label,h.llm_provider+(h.llm_provider==='deterministic-test'?'':' / '+h.llm_model)));
+document.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;ask()});$('ask').onclick=ask;
+async function ask(){$('busy').textContent='running...';const body={question:$('q').value};if($('cam').value)body.camera_ids=[$('cam').value];
+ if($('since').value)body.since=$('since').value;if($('m').value)body.mode=$('m').value;
+ try{const r=await (await fetch('/api/v1/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+ setBanner(r.mode,r.data_label,r.llm_provider);
+ $('meta').innerHTML=`<span class="pill">trace: ${esc(r.trace_id||'n/a (tracing off)')}</span><span class="pill">${esc(r.data_label)}</span><span class="pill ${r.llm_provider==='deterministic-test'?'warn':''}">${esc(r.llm_provider)}: ${esc(r.llm_model)}</span><span class="pill">${r.latency_ms} ms, ${r.iterations} iterations</span><span class="pill">grounded: ${esc(r.grounding&&r.grounding.grounded)}</span>`;
+ $('ans').textContent=r.answer||r.detail;$('src').innerHTML=(r.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')||'<li>none</li>';
+ $('tc').innerHTML=(r.tool_calls||[]).map(t=>`<tr><td>${esc(t.agent)}</td><td>${esc(t.tool)}</td><td><code>${esc(JSON.stringify(t.args))}</code></td><td>${t.ok?'yes':'NO'}</td><td>${t.latency_ms}</td><td>${esc(t.ok?t.result_summary:(t.error&&t.error.code+': '+t.error.message))}</td></tr>`).join('');
+ $('steps').innerHTML=(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('');$('rep').textContent=r.structured_report?JSON.stringify(r.structured_report,null,2):'-';
+ }catch(e){$('ans').textContent='Request failed: '+e}$('busy').textContent='';}
+</script></body></html>

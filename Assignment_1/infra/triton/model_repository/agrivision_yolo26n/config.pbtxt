@@ -1,0 +1,12 @@
+# EXAMPLE ONLY - Triton was NOT run in this project (no NVIDIA container runtime, disk limits).
+# Place the dynamic-batch ONNX (exported with nms=False -> output0 [N,300,6]) as 1/model.onnx.
+name: "agrivision_yolo26n"
+platform: "onnxruntime_onnx"
+max_batch_size: 5
+input [ { name: "images", data_type: TYPE_FP32, dims: [ 3, 640, 640 ] } ]
+output [ { name: "output0", data_type: TYPE_FP32, dims: [ 300, 6 ] } ]
+# For the default (non-e2e) export use dims: [ 84, 8400 ] (4 + nc rows) and do NMS client-side.
+dynamic_batching { preferred_batch_size: [ 5 ] max_queue_delay_microseconds: 20000 }
+instance_group [ { count: 1, kind: KIND_GPU, gpus: [ 0 ] } ]
+optimization { execution_accelerators { gpu_execution_accelerator: [
+  { name: "tensorrt" parameters { key: "precision_mode" value: "FP16" } parameters { key: "max_workspace_size_bytes" value: "1073741824" } } ] } }

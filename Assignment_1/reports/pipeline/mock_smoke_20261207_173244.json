@@ -1,0 +1,846 @@
+{
+  "label": "MOCK MODEL + SYNTHETIC MEDIA (media/synthetic_av*.mp4) \u2014 pipeline functional smoke test only; NOT real detections, NOT accuracy or GPU-model performance evidence",
+  "timestamp": "20261207_173244",
+  "command": "run_a1.py --mode mock --source-mode file --synthetic --simulate-phones; model server --backend mock (CPU, CUDA_VISIBLE_DEVICES empty)",
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "mode": "mock",
+      "model_id": "mock-detector",
+      "model_loaded": true,
+      "model_is_mock": true,
+      "time": "2026-12-07T10:33:16.236485Z"
+    }
+  },
+  "streams": {
+    "status_code": 200,
+    "body": {
+      "items": [
+        {
+          "stream_id": "CAM01",
+          "name": "AV1 rice bug (YouTube-derived, looped)",
+          "source_type": "file_loop",
+          "source_mode": "mock",
+          "url_redacted": "file:///home/hello/project/master/MLOPS/Assignment_1/media/synthetic_av1.mp4",
+          "status": "online",
+          "last_capture_at": "2026-12-07T10:33:16.003448Z",
+          "last_inference_at": "2026-12-07T10:33:16.139180Z",
+          "frames_received": 875,
+          "frames_inferred": 291,
+          "frames_dropped": 0,
+          "inferred_fps": 5.05,
+          "location": {
+            "name": "Field A - plot 1"
+          },
+          "frames_sampled": 291,
+          "reconnects": 0,
+          "last_error": null,
+          "queue1_depth": 0
+        },
+        {
+          "stream_id": "CAM02",
+          "name": "AV2 rice leaf roller (YouTube-derived, looped)",
+          "source_type": "file_loop",
+          "source_mode": "mock",
+          "url_redacted": "file:///home/hello/project/master/MLOPS/Assignment_1/media/synthetic_av2.mp4",
+          "status": "online",
+          "last_capture_at": "2026-12-07T10:33:16.162391Z",
+          "last_inference_at": "2026-12-07T10:33:16.139180Z",
+          "frames_received": 875,
+          "frames_inferred": 291,
+          "frames_dropped": 0,
+          "inferred_fps": 5.05,
+          "location": {
+            "name": "Field A - plot 2"
+          },
+          "frames_sampled": 292,
+          "reconnects": 0,
+          "last_error": null,
+          "queue1_depth": 1
+        },
+        {
+          "stream_id": "CAM03",
+          "name": "AV3 rice blast/blight (YouTube-derived, looped)",
+          "source_type": "file_loop",
+          "source_mode": "mock",
+          "url_redacted": "file:///home/hello/project/master/MLOPS/Assignment_1/media/synthetic_av3.mp4",
+          "status": "online",
+          "last_capture_at": "2026-12-07T10:33:16.074362Z",
+          "last_inference_at": "2026-12-07T10:33:16.199693Z",
+          "frames_received": 69,
+          "frames_inferred": 291,
+          "frames_dropped": 0,
+          "inferred_fps": 5.08,
+          "location": {
+            "name": "Field B - plot 1"
+          },
+          "frames_sampled": 23,
+          "reconnects": 0,
+          "last_error": null,
+          "queue1_depth": 0
+        },
+        {
+          "stream_id": "CAM04",
+          "name": "AV4 phone camera 1 (WebRTC/WHIP) [SIMULATED phone]",
+          "source_type": "file_loop",
+          "source_mode": "mock",
+          "url_redacted": "file:///home/hello/project/master/MLOPS/Assignment_1/media/synthetic_av4.mp4",
+          "status": "online",
+          "last_capture_at": "2026-12-07T10:33:16.121572Z",
+          "last_inference_at": "2026-12-07T10:33:16.038969Z",
+          "frames_received": 874,
+          "frames_inferred": 290,
+          "frames_dropped": 0,
+          "inferred_fps": 5.03,
+          "location": {
+            "name": "Field B - plot 2"
+          },
+          "frames_sampled": 291,
+          "reconnects": 0,
+          "last_error": null,
+          "queue1_depth": 1
+        },
+        {
+          "stream_id": "CAM05",
+          "name": "AV5 phone camera 2 (WebRTC/WHIP) [SIMULATED phone]",
+          "source_type": "file_loop",
+          "source_mode": "mock",
+          "url_redacted": "file:///home/hello/project/master/MLOPS/Assignment_1/media/synthetic_av5.mp4",
+          "status": "online",
+          "last_capture_at": "2026-12-07T10:33:16.172916Z",
+          "last_inference_at": "2026-12-07T10:33:16.139180Z",
+          "frames_received": 874,
+          "frames_inferred": 290,
+          "frames_dropped": 0,
+          "inferred_fps": 5.05,
+          "location": {
+            "name": "Field C - plot 1"
+          },
+          "frames_sampled": 291,
+          "reconnects": 0,
+          "last_error": null,
+          "queue1_depth": 1
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "status_code": 200,
+    "body": {
+      "uptime_s": 56.9,
+      "batches": 607,
+      "batch_errors": 0,
+      "association_errors": 0,
+      "current_batch_size": 2,
+      "mean_batch_size": 2.331,
+      "batch_size_histogram": {
+        "1": 111,
+        "2": 225,
+        "3": 231,
+        "4": 39,
+        "5": 1
+      },
+      "model_latency_ms_p50": 28.27,
+      "model_latency_ms_p95": 44.43,
+      "e2e_latency_ms_p50": 153.53,
+      "e2e_latency_ms_p95": 201.96,
+      "render_ms_p50": 5.11,
+      "render_ms_p95": 8.03,
+      "inferred_fps_total": 25.25,
+      "streams": {
+        "CAM01": {
+          "frames_received": 283,
+          "frames_inferred": 283,
+          "frames_dropped": 0,
+          "dropped_overflow": 0,
+          "dropped_stale": 0,
+          "inference_errors": 0,
+          "frames_with_detections": 212,
+          "inferred_fps": 5.05,
+          "model_latency_ms_p50": 30.43,
+          "model_latency_ms_p95": 53.91,
+          "e2e_latency_ms_p50": 161.8,
+          "e2e_latency_ms_p95": 233.53,
+          "last_capture_at": "2026-12-07T10:33:14.405234Z",
+          "last_inference_at": "2026-12-07T10:33:14.535804Z"
+        },
+        "CAM02": {
+          "frames_received": 284,
+          "frames_inferred": 283,
+          "frames_dropped": 0,
+          "dropped_overflow": 0,
+          "dropped_stale": 0,
+          "inference_errors": 0,
+          "frames_with_detections": 208,
+          "inferred_fps": 5.05,
+          "model_latency_ms_p50": 35.3,
+          "model_latency_ms_p95": 57.56,
+          "e2e_latency_ms_p50": 170.04,
+          "e2e_latency_ms_p95": 232.22,
+          "last_capture_at": "2026-12-07T10:33:14.561762Z",
+          "last_inference_at": "2026-12-07T10:33:14.535804Z"
+        },
+        "CAM03": {
+          "frames_received": 283,
+          "frames_inferred": 283,
+          "frames_dropped": 0,
+          "dropped_overflow": 0,
+          "dropped_stale": 0,
+          "inference_errors": 0,
+          "frames_with_detections": 219,
+          "inferred_fps": 5.08,
+          "model_latency_ms_p50": 24.64,
+          "model_latency_ms_p95": 51.73,
+          "e2e_latency_ms_p50": 155.11,
+          "e2e_latency_ms_p95": 253.01,
+          "last_capture_at": "2026-12-07T10:33:14.471158Z",
+          "last_inference_at": "2026-12-07T10:33:14.594235Z"
+        },
+        "CAM04": {
+          "frames_received": 283,
+          "frames_inferred": 282,
+          "frames_dropped": 0,
+          "dropped_overflow": 0,
+          "dropped_stale": 0,
+          "inference_errors": 0,
+          "frames_with_detections": 211,
+          "inferred_fps": 5.02,
+          "model_latency_ms_p50": 29.15,
+          "model_latency_ms_p95": 57.56,
+          "e2e_latency_ms_p50": 158.01,
+          "e2e_latency_ms_p95": 245.9,
+          "last_capture_at": "2026-12-07T10:33:14.521591Z",
+          "last_inference_at": "2026-12-07T10:33:14.443316Z"
+        },
+        "CAM05": {
+          "frames_received": 283,
+          "frames_inferred": 282,
+          "frames_dropped": 0,
+          "dropped_overflow": 0,
+          "dropped_stale": 0,
+          "inference_errors": 0,
+          "frames_with_detections": 212,
+          "inferred_fps": 5.05,
+          "model_latency_ms_p50": 34.45,
+          "model_latency_ms_p95": 55.93,
+          "e2e_latency_ms_p50": 167.82,
+          "e2e_latency_ms_p95": 229.45,
+          "last_capture_at": "2026-12-07T10:33:14.571248Z",
+          "last_inference_at": "2026-12-07T10:33:14.535804Z"
+        }
+      },
+      "system": {
+        "cpu_percent": 41.2,
+        "ram_used_mb": 11974,
+        "ram_total_mb": 15768,
+        "ram_percent": 75.9,
+        "process_rss_mb": 518.4,
+        "gpu_util_percent": 0,
+        "vram_used_mb": 340,
+        "vram_total_mb": 4096
+      },
+      "queues": {
+        "queue1_total": 2,
+        "queue1_per_stream": {
+          "CAM02": 1,
+          "CAM01": 0,
+          "CAM03": 0,
+          "CAM04": 1,
+          "CAM05": 0
+        },
+        "queue1_per_stream_max": 2,
+        "queue2": 0,
+        "queue2_max": 20,
+        "queue2_dropped": 0,
+        "event_writer": 4,
+        "event_write_dropped": 0
+      },
+      "config": {
+        "max_batch": 5,
+        "batch_timeout_ms": 40.0,
+        "q1_max_age_s": 1.0,
+        "source_mode": "file"
+      },
+      "mode": "mock",
+      "model": {
+        "model_id": "mock-detector",
+        "model_version": "mock-1",
+        "runtime": "mock",
+        "is_mock": true,
+        "loaded": true
+      }
+    }
+  },
+  "detections_last5m_summary": {
+    "status_code": 200,
+    "count": 1000,
+    "schema_validation_errors": 0,
+    "source_modes": [
+      "mock"
+    ],
+    "sample": [
+      {
+        "schema_version": "1.0.0",
+        "event_id": "0a6106da-a65c-4612-ad25-011f5012a443",
+        "stream_id": "CAM02",
+        "frame_id": 261,
+        "captured_at": "2026-12-07T10:33:09.961936Z",
+        "inferred_at": "2026-12-07T10:33:10.082672Z",
+        "model_latency_ms": 28.50362300159759,
+        "e2e_latency_ms": 120.90517999968142,
+        "batch_size": 2,
+        "model_id": "mock-detector",
+        "model_version": "mock-1",
+        "runtime": "mock",
+        "image_width": 1280,
+        "image_height": 720,
+        "location": {
+          "name": "Field A - plot 2"
+        },
+        "source_mode": "mock",
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "mock_class_3",
+            "confidence": 0.6337000131607056,
+            "bbox_xyxy": [
+              481.3847961425781,
+              124.24248504638672,
+              660.5228881835938,
+              232.10633850097656
+            ],
+            "track_id": null
+          }
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "event_id": "7dd5ec93-d4da-4f0a-ba3e-d3c3198029bb",
+        "stream_id": "CAM04",
+        "frame_id": 260,
+        "captured_at": "2026-12-07T10:33:09.922884Z",
+        "inferred_at": "2026-12-07T10:33:10.082672Z",
+        "model_latency_ms": 28.50362300159759,
+        "e2e_latency_ms": 159.95952699813643,
+        "batch_size": 2,
+        "model_id": "mock-detector",
+        "model_version": "mock-1",
+        "runtime": "mock",
+        "image_width": 1280,
+        "image_height": 720,
+        "location": {
+          "name": "Field B - plot 2"
+        },
+        "source_mode": "mock",
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "mock_class_0",
+            "confidence": 0.8978000283241272,
+            "bbox_xyxy": [
+              303.32611083984375,
+              454.60418701171875,
+              454.8547058105469,
+              665.279541015625
+            ],
+            "track_id": null
+          },
+          {
+            "class_id": 3,
+            "class_name": "mock_class_3",
+            "confidence": 0.4571000039577484,
+            "bbox_xyxy": [
+              751.62255859375,
+              424.01983642578125,
+              1124.56884765625,
+              551.7088012695312
+            ],
+            "track_id": null
+          }
+        ]
+      }
+    ]
+  },
+  "pagination_check": {
+    "page1": [
+      "a7bf39a3-82f9-4904-b689-397f643e6372",
+      "86fce28b-8309-4f43-8d91-cdd035fb5cdd",
+      "5eff064c-511e-4e1c-be4a-28453b519811",
+      "9c75e350-18b4-4a67-983f-58bf3706434a",
+      "a183e4b7-dc7c-4204-bf34-3a7eb4486b42"
+    ],
+    "page2": [
+      "8318890e-4ec3-4f98-b88f-6042003e4d2d",
+      "a1f17922-8b1a-4b73-b845-9ae06e2e444a",
+      "766960e8-52e8-4166-9db8-7ecf4951f2b0",
+      "6b18ec76-8274-4af0-b19a-1571c55ff7e2",
+      "ac1a11e9-3422-4e54-bca2-a7be955e76ac"
+    ],
+    "overlap": 0
+  },
+  "aggregate": {
+    "status_code": 200,
+    "body": {
+      "window": {
+        "since": "2026-12-07T10:23:16.247915Z",
+        "until": "2026-12-07T10:33:16.247915Z"
+      },
+      "by_stream": {
+        "CAM01": {
+          "frames_inferred": 290,
+          "frames_with_detections": 217,
+          "boxes_total": 443,
+          "by_class": {
+            "mock_class_0": {
+              "boxes": 122,
+              "frames": 103,
+              "incidents": 1,
+              "mean_conf": 0.6108,
+              "max_conf": 0.9455
+            },
+            "mock_class_1": {
+              "boxes": 124,
+              "frames": 108,
+              "incidents": 1,
+              "mean_conf": 0.6001,
+              "max_conf": 0.9465
+            },
+            "mock_class_2": {
+              "boxes": 96,
+              "frames": 79,
+              "incidents": 1,
+              "mean_conf": 0.6092,
+              "max_conf": 0.946
+            },
+            "mock_class_3": {
+              "boxes": 101,
+              "frames": 89,
+              "incidents": 1,
+              "mean_conf": 0.6169,
+              "max_conf": 0.9499
+            }
+          }
+        },
+        "CAM02": {
+          "frames_inferred": 290,
+          "frames_with_detections": 213,
+          "boxes_total": 417,
+          "by_class": {
+            "mock_class_0": {
+              "boxes": 102,
+              "frames": 90,
+              "incidents": 1,
+              "mean_conf": 0.6414,
+              "max_conf": 0.9462
+            },
+            "mock_class_1": {
+              "boxes": 99,
+              "frames": 85,
+              "incidents": 1,
+              "mean_conf": 0.6099,
+              "max_conf": 0.9327
+            },
+            "mock_class_2": {
+              "boxes": 94,
+              "frames": 78,
+              "incidents": 1,
+              "mean_conf": 0.6279,
+              "max_conf": 0.9419
+            },
+            "mock_class_3": {
+              "boxes": 122,
+              "frames": 104,
+              "incidents": 1,
+              "mean_conf": 0.6466,
+              "max_conf": 0.9402
+            }
+          }
+        },
+        "CAM03": {
+          "frames_inferred": 290,
+          "frames_with_detections": 226,
+          "boxes_total": 451,
+          "by_class": {
+            "mock_class_0": {
+              "boxes": 109,
+              "frames": 97,
+              "incidents": 1,
+              "mean_conf": 0.6244,
+              "max_conf": 0.9469
+            },
+            "mock_class_1": {
+              "boxes": 110,
+              "frames": 100,
+              "incidents": 1,
+              "mean_conf": 0.5823,
+              "max_conf": 0.9401
+            },
+            "mock_class_2": {
+              "boxes": 130,
+              "frames": 107,
+              "incidents": 1,
+              "mean_conf": 0.6735,
+              "max_conf": 0.9439
+            },
+            "mock_class_3": {
+              "boxes": 102,
+              "frames": 89,
+              "incidents": 1,
+              "mean_conf": 0.6435,
+              "max_conf": 0.9448
+            }
+          }
+        },
+        "CAM04": {
+          "frames_inferred": 290,
+          "frames_with_detections": 215,
+          "boxes_total": 440,
+          "by_class": {
+            "mock_class_0": {
+              "boxes": 113,
+              "frames": 96,
+              "incidents": 1,
+              "mean_conf": 0.6214,
+              "max_conf": 0.946
+            },
+            "mock_class_1": {
+              "boxes": 111,
+              "frames": 98,
+              "incidents": 1,
+              "mean_conf": 0.5957,
+              "max_conf": 0.9386
+            },
+            "mock_class_2": {
+              "boxes": 99,
+              "frames": 85,
+              "incidents": 1,
+              "mean_conf": 0.6316,
+              "max_conf": 0.9477
+            },
+            "mock_class_3": {
+              "boxes": 117,
+              "frames": 96,
+              "incidents": 1,
+              "mean_conf": 0.5817,
+              "max_conf": 0.9464
+            }
+          }
+        },
+        "CAM05": {
+          "frames_inferred": 289,
+          "frames_with_detections": 216,
+          "boxes_total": 433,
+          "by_class": {
+            "mock_class_0": {
+              "boxes": 101,
+              "frames": 83,
+              "incidents": 1,
+              "mean_conf": 0.6259,
+              "max_conf": 0.9495
+            },
+            "mock_class_1": {
+              "boxes": 111,
+              "frames": 94,
+              "incidents": 1,
+              "mean_conf": 0.6264,
+              "max_conf": 0.949
+            },
+            "mock_class_2": {
+              "boxes": 103,
+              "frames": 82,
+              "incidents": 1,
+              "mean_conf": 0.6415,
+              "max_conf": 0.9497
+            },
+            "mock_class_3": {
+              "boxes": 118,
+              "frames": 97,
+              "incidents": 1,
+              "mean_conf": 0.6193,
+              "max_conf": 0.9482
+            }
+          }
+        }
+      },
+      "buckets": [
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_0",
+          "boxes": 91
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_1",
+          "boxes": 81
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_2",
+          "boxes": 67
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_3",
+          "boxes": 70
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_0",
+          "boxes": 73
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_1",
+          "boxes": 75
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_2",
+          "boxes": 69
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_3",
+          "boxes": 86
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_0",
+          "boxes": 77
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_1",
+          "boxes": 77
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_2",
+          "boxes": 92
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_3",
+          "boxes": 80
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_0",
+          "boxes": 79
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_1",
+          "boxes": 82
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_2",
+          "boxes": 71
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_3",
+          "boxes": 77
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_0",
+          "boxes": 66
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_1",
+          "boxes": 81
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_2",
+          "boxes": 77
+        },
+        {
+          "t": "2026-12-07T10:32:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_3",
+          "boxes": 74
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_0",
+          "boxes": 31
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_1",
+          "boxes": 43
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_2",
+          "boxes": 29
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM01",
+          "class_name": "mock_class_3",
+          "boxes": 31
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_0",
+          "boxes": 29
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_1",
+          "boxes": 24
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_2",
+          "boxes": 25
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM02",
+          "class_name": "mock_class_3",
+          "boxes": 36
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_0",
+          "boxes": 32
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_1",
+          "boxes": 33
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_2",
+          "boxes": 38
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM03",
+          "class_name": "mock_class_3",
+          "boxes": 22
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_0",
+          "boxes": 34
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_1",
+          "boxes": 29
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_2",
+          "boxes": 28
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM04",
+          "class_name": "mock_class_3",
+          "boxes": 40
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_0",
+          "boxes": 35
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_1",
+          "boxes": 30
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_2",
+          "boxes": 26
+        },
+        {
+          "t": "2026-12-07T10:33:00Z",
+          "stream_id": "CAM05",
+          "class_name": "mock_class_3",
+          "boxes": 44
+        }
+      ],
+      "definitions": {
+        "boxes": "frame detections: one box in one inferred frame (same pest in 50 frames = 50 boxes)",
+        "frames": "inferred frames containing >=1 box of the class",
+        "incidents": "runs of frames of the same (stream_id, class_name) whose consecutive gaps are <= 10.0s merged into one; NOT a verified unique pest count",
+        "bucket_seconds": 60,
+        "incident_gap_seconds": 10.0,
+        "note": "absence of boxes is not evidence that plants are healthy"
+      }
+    }
+  },
+  "error_format_check": {
+    "status_code": 400,
+    "body": {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "since: expected ISO-8601 UTC or relative like -30m, got 'garbage'"
+      }
+    }
+  },
+  "snapshot": {
+    "status_code": 200,
+    "content_type": "image/jpeg",
+    "bytes": 43348
+  },
+  "mjpeg": {
+    "status_code": 200,
+    "content_type": "multipart/x-mixed-replace; boundary=frame",
+    "parts_seen": 2
+  },
+  "reconnect_CAM03": {
+    "status_code": 200,
+    "body": {
+      "stream_id": "CAM03",
+      "reconnect": "requested"
+    },
+    "status_3s_later": "online"
+  },
+  "simulated_mode_refusal_exit_code": 2
+}

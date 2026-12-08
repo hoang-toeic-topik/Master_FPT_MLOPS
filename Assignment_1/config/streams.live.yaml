@@ -1,0 +1,41 @@
+# Full-flow config (Agent R): AV1-AV3 = user-provided YouTube MP4s via MediaMTX RTSP (looped, simulated);
+# AV4/AV5 = SIMULATED phones publishing held-out test-image slideshows. Publish with:
+#   PHONE1_MEDIA=media/heldout_av4.mp4 PHONE2_MEDIA=media/heldout_av5.mp4 nice -n 19 scripts/start_streams.sh --simulate-phones --copy
+# Run: run_a1.py --mode simulated --source-mode rtsp --simulate-phones --config config/streams.live.yaml
+# Five independent AV sources (copied from contracts/streams.example.yaml).
+# ${SERVER_HOST} / ${VAR:-default} in url are expanded from the environment by src/streaming/config.py.
+defaults:
+  infer_fps: 5          # frames sampled per stream per second for inference
+  resize_width: 1280    # ingestion resize (keeps aspect); 0 = no resize
+  reconnect_seconds: 3
+streams:
+  - stream_id: CAM01
+    name: "AV1 rice bug (YouTube-derived, looped)"
+    source_type: file_loop
+    url: rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av1
+    media_file: media/av1_rice_bug.mp4
+    location: {name: "Field A - plot 1"}
+  - stream_id: CAM02
+    name: "AV2 rice leaf roller (YouTube-derived, looped)"
+    source_type: file_loop
+    url: rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av2
+    media_file: media/av2_leaf_roller.mp4
+    location: {name: "Field A - plot 2"}
+  - stream_id: CAM03
+    name: "AV3 rice blast/blight (YouTube-derived, looped)"
+    source_type: file_loop
+    url: rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/av3
+    media_file: media/av3_rice_disease.mp4
+    location: {name: "Field B - plot 1"}
+  - stream_id: CAM04
+    name: "AV4 SIMULATED phone 1 = held-out test-image slideshow"
+    source_type: phone
+    url: rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/phone1
+    fallback_media_file: media/heldout_av4.mp4   # --simulate-phones: held-out TEST-IMAGE slideshow (not phone video)
+    location: {name: "Field B - plot 2"}
+  - stream_id: CAM05
+    name: "AV5 SIMULATED phone 2 = held-out test-image slideshow"
+    source_type: phone
+    url: rtsp://${MEDIAMTX_HOST:-127.0.0.1}:8554/phone2
+    fallback_media_file: media/heldout_av5.mp4   # --simulate-phones: held-out TEST-IMAGE slideshow
+    location: {name: "Field C - plot 1"}

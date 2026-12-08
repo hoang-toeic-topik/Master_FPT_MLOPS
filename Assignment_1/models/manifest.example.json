@@ -1,0 +1,54 @@
+{
+  "model_id": "agrivision-yolo26n",
+  "model_version": "2026-12-07-run1",
+  "architecture": "yolo26n",
+  "base_weights": "yolo26n.pt (Ultralytics official)",
+  "class_names": [
+    "<class_0 exact dataset spelling>",
+    "<class_1>",
+    "..."
+  ],
+  "input_size": 640,
+  "stride": 32,
+  "preprocessing": {
+    "letterbox": true,
+    "color": "RGB",
+    "scale": "1/255",
+    "layout": "NCHW",
+    "pad_value": 114
+  },
+  "output_format": {
+    "onnx_output": "output0",
+    "shape": [
+      "batch",
+      "4+nc",
+      "anchors"
+    ],
+    "box": "cxcywh letterbox px",
+    "nms_embedded": false,
+    "note": "default Ultralytics 8.4.229 export disables the YOLO26 one2one head unless nms=False is passed; server handles both (B,4+nc,A) and (B,300,6)"
+  },
+  "files": {
+    "best_pt": {
+      "path": "best.pt",
+      "sha256": "<sha256>",
+      "bytes": 0
+    },
+    "last_pt": {
+      "path": "last.pt",
+      "sha256": "<sha256>"
+    },
+    "best_onnx": {
+      "path": "best.onnx",
+      "sha256": "<sha256>"
+    }
+  },
+  "notes": "EXAMPLE ONLY",
+  "training": {
+    "epochs_requested": 0,
+    "epochs_completed": 0,
+    "imgsz": 640,
+    "batch": 0,
+    "seed": 0
+  }
+}

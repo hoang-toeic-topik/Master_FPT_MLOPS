@@ -1,0 +1,9 @@
+{
+  "model_id": "mock-detector",
+  "model_version": "mock-1",
+  "architecture": "mock",
+  "class_names": ["mock_class_0", "mock_class_1", "mock_class_2", "mock_class_3"],
+  "input_size": 640,
+  "files": {},
+  "notes": "Deterministic FAKE detector for contract tests and demo-mock. Class names are placeholders, not the rice dataset classes; override with --mock-manifest pointing to a real manifest to reuse its class names."
+}
