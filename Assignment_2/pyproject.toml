@@ -16,6 +16,7 @@ dependencies = [
   "jsonschema",
   "pyyaml",
   "python-dotenv",
+  "langchain-google-genai>=4.5.4",
 ]
 [dependency-groups]
 dev = ["pytest", "pytest-asyncio", "pytest-timeout", "respx"]

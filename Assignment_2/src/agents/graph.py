@@ -139,7 +139,19 @@ def _dominant(agg, cams, q):
 
 
 # ---------------- JSON repair for malformed LLM tool calls ----------------
+def text_of(content) -> str:
+    """Flatten message content: str, or a list of content blocks (Gemini/Anthropic) -> plain text."""
+    if isinstance(content, str): return content
+    if isinstance(content, list):
+        return "".join(b if isinstance(b, str) else (b.get("text") or "") if isinstance(b, dict) and b.get("type", "text") == "text" else ""
+                       for b in content)
+    return str(content or "")
+
+
 def repair_tool_calls(msg: AIMessage) -> AIMessage:
+    if (msg.tool_calls and not getattr(msg, "invalid_tool_calls", None)
+            and all(c["name"] in T.LLM_TOOLS for c in msg.tool_calls)):
+        return msg  # well-formed: keep the provider message intact (Gemini thought signatures must round-trip)
     calls = list(msg.tool_calls or [])
     for bad in getattr(msg, "invalid_tool_calls", None) or []:
         raw = (bad.get("args") or "").strip().strip("`")
@@ -159,7 +171,7 @@ def repair_tool_calls(msg: AIMessage) -> AIMessage:
         except Exception:
             pass
     calls = [c for c in calls if c["name"] in T.LLM_TOOLS]
-    return AIMessage(content=msg.content if not calls else "", tool_calls=calls)
+    return AIMessage(content=text_of(msg.content) if not calls else "", tool_calls=calls)
 
 
 def lc_tools():
@@ -192,12 +204,14 @@ def build_graph(client, llm=None, tracer=None):
             st["steps"] = st["steps"] + [f"orchestrator: LLM call {int((time.time()-t0)*1000)} ms"]
         budget = MAX_TOOL_CALLS - st["tool_calls_used"]
         calls = msg.tool_calls[:budget]
-        st["messages"] = st["messages"] + [AIMessage(content=msg.content, tool_calls=calls)]
+        keep = msg if len(calls) == len(msg.tool_calls) else msg.model_copy(update={"tool_calls": calls})
+        st["messages"] = st["messages"] + [keep]
         st["pending"] = calls
-        st["steps"] = st["steps"] + [f"orchestrator: {msg.content[:80] or 'plan'} -> " +
+        txt = text_of(msg.content)
+        st["steps"] = st["steps"] + [f"orchestrator: {txt[:80] or 'plan'} -> " +
                                      (", ".join(f"{c['name']}->{T.TOOL_OWNER[c['name']]}" for c in calls) or "no more tools")]
-        if not calls and bound is not None and msg.content:
-            st["answer"] = str(msg.content)
+        if not calls and bound is not None and txt:
+            st["answer"] = txt
         return st
 
     def make_specialist(role):
@@ -387,9 +401,22 @@ def compose_answer(st) -> str:
 
 
 def grounding_check(answer: str, st) -> dict:
+    """Every number in the answer must appear in tool evidence / question / window. Tolerates thousands separators
+    (1,491), rounding of evidence decimals (0.6225 -> 0.62/0.6) and the window length (e.g. '24' hours, '30' minutes)."""
     blob = json.dumps(st["evidence"], default=str) + " " + st["question"] + " " + json.dumps([st.get("since"), st.get("until")])
+    answer = re.sub(r"(?<=\d),(?=\d{3}\b)", "", answer)
     nums = set(re.findall(r"(?<![\w.:-])\d+(?:\.\d+)?(?![\w:-])", answer))
     have = set(re.findall(r"\d+(?:\.\d+)?", blob))
+    for h in list(have):
+        if "." in h:
+            for k in (1, 2, 3): have.add(f"{float(h):.{k}f}")
+    for w in re.findall(r'"window": \{"since": "([^"]+)", "until": "([^"]+)"', blob):
+        try:
+            from datetime import datetime
+            sec = (datetime.fromisoformat(w[1].replace("Z", "+00:00")) - datetime.fromisoformat(w[0].replace("Z", "+00:00"))).total_seconds()
+            have.update({str(round(sec / 60)), str(round(sec / 3600))})
+        except Exception:
+            pass
     bad = sorted(n for n in nums if n not in have and n not in {"0", "1", "2", "3", "4", "5", "6"} and not n.startswith("0.4") and n != "0.40" and n != "0.60")
     return {"grounded": not bad, "unsupported_numbers": bad, "checked_numbers": len(nums)}
 

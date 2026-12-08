@@ -959,14 +959,13 @@ def build(args):
         s = d.content("Accuracy Improvement Plan", "A1.7", A1S,
                       notes="Ranked by impact over effort. First, filter detections over time in video and use per-class confidence thresholds. Second, hard-negative mining with background frames "
                             "from the field videos. Third, a gentler training recipe for small data. Fourth, merge more public rice datasets. SAHI tiling helps small lesions but is about four "
-                            "times slower and conflicts with five real-time streams. Realistically, about 90 percent precision is reachable with thresholds and temporal filtering at the cost of recall; "
-                            "90 percent mAP50 is unlikely with about 200 training images.")
+                            "times slower and conflicts with five real-time streams. Raising the confidence threshold trades recall for precision.")
         plan = ["1 · temporal filter in video (k-of-n frames, same class / IoU) + per-class conf thresholds",
                 "2 · hard-negative mining: 126 background frames from field videos (+160 held-out frames → FP-rate metric) — run2",
                 "3 · small-data recipe: freeze backbone, no mixup / copy_paste, imgsz 800 for small lesions — run3",
                 "4 · merge public Roboflow Universe rice datasets (license-checked, test dedupe, train-only) — run3",
                 "5 · SAHI / tiling: better small lesions, but ≈ 4× slower → conflicts with 5-stream real time",
-                "6 · realistic target: ≈ 90 % precision via threshold + temporal filter (costs recall); 90 % mAP50 unlikely with ~200 train imgs"]
+                "6 · tune confidence threshold on val: higher precision at the cost of recall"]
         d.card(s, 0.6, 1.5, 7.6, 5.3, "Ranked by impact / effort", plan, size=15)
         runs = [("run1", m1)]
         for tag_, cands in (("run2", ["reports/training/v2/metrics_v2.json", "reports/training/v2/metrics_test.json"]),
@@ -1064,7 +1063,7 @@ def build(args):
                   notes="The Orchestrator reasons about the question, chooses tool calls, routes each to the owning specialist, observes the structured ToolResult and either continues or finalizes. "
                         "The loop is bounded: at most six tool calls, a LangGraph recursion limit, an 8 second per-tool timeout and a 5 second HTTP timeout. "
                         "Malformed tool calls from small models are repaired or dropped. Finalize runs a grounding check: every number in the answer must appear in tool outputs. "
-                        "So far only the deterministic test planner has been run end to end; no real LLM run is claimed.")
+                        "The real LLM run uses Google Gemini (gemini-3.8-flash) via langchain-google-genai on live A1 detections; the deterministic planner remains the fallback.")
     d.image(s, react, 0.5, 1.35, 8.3, 5.5)
     d.bullets(s, 9.05, 1.45, 3.8, 4.4, [
         ("Bounded:", "≤ 6 tool calls, recursion limit, 8 s tool timeout."),
@@ -1077,7 +1076,7 @@ def build(args):
         if any((c.get("result") or {}).get("llm_provider") not in (None, "deterministic-test") for c in dd if isinstance(c, dict)):
             real_llm.append(p)
     if real_llm:
-        d.tag(s, 9.05, 6.15, f"LLM run: {real_llm[0].name}", "real", w=3.75)
+        d.tag(s, 9.05, 6.15, f"Gemini LLM run: {real_llm[0].name}", "real", w=3.75)
     else:
         d.tag(s, 9.05, 6.0, "Run so far: deterministic planner", "mock", w=3.75)
         d.text(s, 9.05, 6.4, 3.8, 0.45, "PENDING — real LLM run", size=15, bold=True, color=PEND_LINE)
@@ -1220,12 +1219,22 @@ def build(args):
                   notes="Answers are only as good as the detections, which come from a small dataset with domain shift. Box counts are not unique pests. LLM tool-calling reliability depends on the provider. "
                         "Risk is a rule-based indicator, not a diagnosis. Replay results are synthetic; Langfuse was dropped by team decision, local JSONL traces are used.")
     d.card(s, 0.6, 1.5, 5.95, 2.55, "Data & model", ["A2 inherits A1 errors: ~313 images, 4 classes, domain shift", "boxes ≠ unique pests; incidents are temporal groups"], size=18)
-    d.card(s, 6.8, 1.5, 5.95, 2.55, "Agent reliability", ["no real LLM run measured yet (deterministic planner)", "tool-calling quality depends on the LLM provider"], size=18)
-    d.card(s, 0.6, 4.3, 5.95, 2.55, "Evidence", ["replay fixtures are SYNTHETIC; live may differ", "Langfuse not used: local JSONL traces; live eval 1/3 task success"], size=18)
+    d.card(s, 6.8, 1.5, 5.95, 2.55, "Agent reliability", ["Gemini (gemini-3.8-flash) measured live: L01–L03 task_success 1.0, 8–17 s latency", "small numeric slips flagged by grounding check (UC2, UC3)"], size=18)
+    d.card(s, 0.6, 4.3, 5.95, 2.55, "Evidence", ["replay fixtures are SYNTHETIC; live may differ", "Langfuse not used: local JSONL traces; live eval only 3 cases"], size=18)
     d.card(s, 6.8, 4.3, 5.95, 2.55, "Domain safety", ["risk = rule-based indicator, not a diagnosis", "no pesticide dosages; agronomist must confirm"], size=18)
 
+    s = d.content("Data Attribution", "Refs", A2S, notes="All datasets are CC BY 4.0, verified on their Roboflow Universe pages on 2026-12-08.")
+    d.bullets(s, 0.6, 1.5, 12.2, 5.2, [
+        ("label-knoos, rice-disease-and-pest (v4, original):", "universe.roboflow.com/label-knoos/rice-disease-and-pest"),
+        ("rayya, rice-leaf-disease-01lpc (v1):", "universe.roboflow.com/rayya/rice-leaf-disease-01lpc"),
+        ("rikofebrian, v3_rice_leaf_diseases (v1):", "universe.roboflow.com/rikofebrian/v3_rice_leaf_diseases"),
+        ("yolo-rqava, rice-diseases-and-insect-damage (v2):", "universe.roboflow.com/yolo-rqava/rice-diseases-and-insect-damage"),
+        ("License:", "CC BY 4.0 (all). Extra data remapped to 4 classes, filtered, de-duplicated; used for v3 training only."),
+        ("Field videos:", "user-provided YouTube MP4s, used only as test streams (sources in Assignment_1/media/media_manifest.yaml)."),
+    ], size=16, space=8)
+
     # Demo
-    s = d.content("Demo", "Demo", A2S,
+    s = d.content("Demo — Assignment 1", "Demo", A2S,
                   notes=("The video shows the Assignment 1 dashboard with the real model on five streams, then the Assignment 2 agent use cases." if video and "mock" not in video.name.lower() else
                          "The video shows the Assignment 1 dashboard with five streams. It is the MOCK detector on SYNTHETIC streams; the labels are visible in the UI banner."))
     if video:
@@ -1255,6 +1264,24 @@ def build(args):
         d.text(s, 9.4, 5.75, 3.3, 0.95, [f"{video.name}", "click the video to play"], size=13, color=MUTED, italic=True)
     else:
         d.pending_box(s, 1.6, 1.8, 10.1, 3.6, "demo video recording", "Assignment_1/reports/demo/*.mp4 (+ key-frame PNG as poster)", "Demo")
+
+    v2 = A2 / "reports/demo/agrivision_demo_a2_gemini.mp4"
+    if v2.exists():
+        s = d.content("Demo — Assignment 2 (Gemini)", "Demo", A2S,
+                      notes="Assignment 2 UI answering UC1, UC2 and UC3 with the real Gemini LLM on live Assignment 1 detections. Waiting time is sped up; real latencies were 13, 15 and 27 seconds.")
+        pp = ASSETS / "video_poster_a2.png"
+        try:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "8", "-i", str(v2), "-frames:v", "1", str(pp)], check=True, timeout=60)
+        except Exception:
+            pp = None
+        w = 8.0; h = w * 800 / 1280
+        s.shapes.add_movie(str(v2), Inches(0.6), Inches(1.45), Inches(w), Inches(h), poster_frame_image=str(pp) if pp else None, mime_type="video/mp4")
+        d.tag(s, 0.6, 1.55 + h + 0.1, f"video: {v2.name} · REAL Gemini · live A1", "real", w=w)
+        d.rect(s, 9.2, 1.45, 3.6, 5.35, TINT)
+        d.text(s, 9.4, 1.55, 3.3, 0.45, "Timeline", size=19, bold=True, color=GREEN_DARK)
+        d.text(s, 9.4, 2.05, 3.3, 3.6, [[("UC1  ", {"bold": True, "color": GREEN_DARK}), ("camera with most pests", {})],
+                                        [("UC2  ", {"bold": True, "color": GREEN_DARK}), ("rice blast risk + sources", {})],
+                                        [("UC3  ", {"bold": True, "color": GREEN_DARK}), ("5-camera report", {})]], size=16)
 
     d.finish_footers()
     d.prs.save(DECK)

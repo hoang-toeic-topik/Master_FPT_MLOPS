@@ -43,3 +43,11 @@ Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PE
 - 22:45 demo video + slide deck produced.
 - 23:15 switched Chrome control to the local Ubuntu browser (earlier session had been driving a different Windows browser); re-uploading notebook to Colab.
 - 2026-12-08 14:10 rice model results recorded (test mAP50 0.772); ONNX default switched to optimized/model_640.onnx (best.onnx nms=False one2one = mAP50 0.168 server path); model_640.onnx un-ignored. Demo video / A2 live in progress (Agent R).
+
+## Update 2026-12-08 (evening)
+- A1 v3 (YOLO26s, +public CC BY 4.0 Roboflow data verified on Universe pages, +126 hard negatives): test mAP50 0.747 / mAP50-95 0.497 (v1: 0.772 / 0.526); field FP on 160 held-out frames 4 vs v1 25. `models/current` stays v1; v3 in `models/v3`. Details: Assignment_1/reports/training/v3/RESULTS.md.
+- v2 abandoned (Colab runtime lost at epoch 109; one GPU session per account).
+- A2 real LLM: Google Gemini (gemini-3.8-flash) provider added; live eval L01–L03 task_success 1.0 (Gemini 8–17 s, deterministic <0.3 s). Use cases: reports/use_cases/live_gemini_latest.json.
+- A2 demo video with Gemini: Assignment_2/reports/demo/agrivision_demo_a2_gemini.mp4 (68.6 s). A1 demo video unchanged.
+- Scripts fixed: stop_streams.sh kills MediaMTX; model server defaults to optimized/model_640.onnx.
+- Slides: 31 slides, A2.3 now real-LLM evidence, attribution slide, two demo videos at the end. Remaining "pending": Langfuse screenshots (Langfuse not used by team decision).

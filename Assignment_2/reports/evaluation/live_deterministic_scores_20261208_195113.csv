@@ -1,0 +1,4 @@
+case_id,trace_id,llm_provider,latency_ms,error,expected_tool_use,numeric_correctness,source_grounding,schema_validity,graceful_handling,latency_budget,task_success
+L01_live_most_pests,d26a4f1ee2be48e2a9801ca39bb8da4d,deterministic-test,285,,1.0,1.0,,1.0,,1.0,1.0
+L02_live_stream_status,ba454d97c31a4fb3bda03cefee2c22b9,deterministic-test,184,,1.0,1.0,,1.0,,1.0,1.0
+L03_live_a1_offline,cc4e5661dcfb489cbfcb98229bf8dad1,deterministic-test,59,,,,,1.0,1.0,1.0,1.0

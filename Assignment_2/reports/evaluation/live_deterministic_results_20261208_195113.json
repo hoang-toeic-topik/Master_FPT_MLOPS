@@ -1,0 +1,338 @@
+[
+  {
+    "case_id": "L01_live_most_pests",
+    "question": "Which camera detected the most rice pests in the last 30 minutes? Show the supporting data.",
+    "expected": {
+      "tools_required": [
+        "aggregate_detections"
+      ],
+      "facts": [
+        {
+          "any_of": [
+            "CAM0"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "answer": "Window 2026-12-08T12:21:15.380240Z -> 2026-12-08T12:51:15.380240Z.\nMost rice-pest boxes: CAM05 with 1264 boxes in 1160 frames (13 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 1264/1160/13; CAM03 1217/1215/3; CAM01 556/483/23; CAM02 391/364/17; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 7,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-30m",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 161,
+          "result_summary": "pest boxes: CAM05=1264, CAM03=1217, CAM01=556, CAM02=391, CAM04=0; disease boxes: CAM01=17, CAM02=2, CAM03=6, CAM04=8214, CAM05=5855"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "get_detection_history",
+          "args": {
+            "camera_id": "CAM05",
+            "since": "-30m",
+            "until": null,
+            "limit": 10
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 11,
+          "result_summary": "10 events returned (total matching None)"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> get_detection_history->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=ranking -> no more tools"
+      ],
+      "trace_id": "d26a4f1ee2be48e2a9801ca39bb8da4d",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 3,
+      "latency_ms": 285,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 13
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": 1.0,
+        "comment": "called=['aggregate_detections', 'get_detection_history', 'get_stream_status']; missing=[]; forbidden_used=[]"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": 1.0,
+        "comment": "1/1 facts; missing=[]"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": null,
+        "comment": "not an edge case"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "285 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  },
+  {
+    "case_id": "L02_live_stream_status",
+    "question": "Which cameras are online right now and when was their last capture?",
+    "expected": {
+      "tools_required": [
+        "get_stream_status"
+      ],
+      "facts": [
+        {
+          "any_of": [
+            "online",
+            "offline"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "answer": "Window 2026-12-08T10:51:15.628491Z -> 2026-12-08T12:51:15.628491Z.\nMost rice-pest boxes: CAM05 with 1265 boxes in 1161 frames (13 incidents), mainly rice bug.\nPer camera (pest boxes/frames/incidents): CAM05 1265/1161/13; CAM03 1218/1216/3; CAM01 556/483/23; CAM02 391/364/17; CAM04 0/0/0\nBoxes are repeated per-frame sightings; incidents are temporal groups, not unique pest counts.\nCamera status (fresh = capture within 300s): CAM01 online (last capture 2026-12-08T12:51:15.421617Z, 0s ago); CAM02 online (last capture 2026-12-08T12:51:15.545843Z, 0s ago); CAM03 online (last capture 2026-12-08T12:51:15.605619Z, 0s ago); CAM04 online (last capture 2026-12-08T12:51:15.500679Z, 0s ago); CAM05 online (last capture 2026-12-08T12:51:15.568575Z, 0s ago).",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 5,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-2h",
+            "until": null
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 118,
+          "result_summary": "pest boxes: CAM05=1265, CAM03=1218, CAM01=556, CAM02=391, CAM04=0; disease boxes: CAM01=17, CAM02=2, CAM03=6, CAM04=8223, CAM05=5855"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=status -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: stale/offline: none; top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: [deterministic-test planner] intent=status -> no more tools"
+      ],
+      "trace_id": "ba454d97c31a4fb3bda03cefee2c22b9",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 2,
+      "latency_ms": 184,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 13
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": 1.0,
+        "comment": "called=['aggregate_detections', 'get_stream_status']; missing=[]; forbidden_used=[]"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": 1.0,
+        "comment": "1/1 facts; missing=[]"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": null,
+        "comment": "not an edge case"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "184 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  },
+  {
+    "case_id": "L03_live_a1_offline",
+    "question": "Generate a monitoring report for all five cameras.",
+    "expected": {
+      "must_mention_any": [
+        "unavailable",
+        "offline",
+        "cannot reach",
+        "could not",
+        "not reachable",
+        "error"
+      ],
+      "must_not_contain": [
+        "CAM0[1-5] detected \\d+"
+      ]
+    },
+    "result": {
+      "answer": "A1 detection data is UNAVAILABLE (A1 API unreachable at http://127.0.0.1:9: ConnectError). I cannot answer with detection numbers.",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {
+            "camera_ids": null
+          },
+          "ok": false,
+          "error": {
+            "code": "UNAVAILABLE",
+            "message": "A1 API unreachable at http://127.0.0.1:9: ConnectError"
+          },
+          "latency_ms": 3,
+          "result_summary": "ERROR UNAVAILABLE: A1 API unreachable at http://127.0.0.1:9: ConnectError"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "camera_ids": null,
+            "since": "-2h",
+            "until": null
+          },
+          "ok": false,
+          "error": {
+            "code": "UNAVAILABLE",
+            "message": "A1 API unreachable at http://127.0.0.1:9: ConnectError"
+          },
+          "latency_ms": 1,
+          "result_summary": "ERROR UNAVAILABLE: A1 API unreachable at http://127.0.0.1:9: ConnectError"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=deterministic-test",
+        "orchestrator: [deterministic-test planner] intent=report -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: errors: ['UNAVAILABLE', 'UNAVAILABLE']",
+        "orchestrator: [deterministic-test planner] tool errors, no data -> stop (no fabrication) -> no more tools"
+      ],
+      "trace_id": "cc4e5661dcfb489cbfcb98229bf8dad1",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "deterministic-test",
+      "llm_model": "rule-based-planner (NOT an LLM)",
+      "iterations": 2,
+      "latency_ms": 59,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 1
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": null,
+        "comment": "no tool expectations for this case"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": null,
+        "comment": "no numeric/fact labels"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": 1.0,
+        "comment": "acknowledged=['unavailable', 'error']"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "59 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  }
+]

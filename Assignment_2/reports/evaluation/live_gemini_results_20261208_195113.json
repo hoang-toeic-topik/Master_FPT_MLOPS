@@ -1,0 +1,339 @@
+[
+  {
+    "case_id": "L01_live_most_pests",
+    "question": "Which camera detected the most rice pests in the last 30 minutes? Show the supporting data.",
+    "expected": {
+      "tools_required": [
+        "aggregate_detections"
+      ],
+      "facts": [
+        {
+          "any_of": [
+            "CAM0"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "answer": "**CAM05** detected the most rice pests in the last 30 minutes (12:20:33 \u2013 12:50:33 UTC).\n\n### Supporting Data\n\n*(Note: Bounding boxes represent visual detections across video frames, not unique individual pests.)*\n\n* **CAM05**: **1,097 pest boxes** across 1,010 frames (11 incidents)\n  * **Rice bug**: 920 boxes (833 frames, 1 incident, mean conf: 0.63, max conf: 0.89)\n  * **Rice-leaf roller**: 177 boxes (177 frames, 10 incidents, mean conf: 0.60, max conf: 0.91)\n\n---\n\n### Comparison Across All Cameras (Ranked by Pest Boxes)\n\n1. **CAM05**: 1,097 pest boxes (1,010 frames, 11 incidents)\n2. **CAM03**: 1,025 pest boxes (1,023 frames, 3 incidents \u2014 1,022 rice-leaf roller, 3 rice bug)\n3. **CAM01**: 508 pest boxes (436 frames, 22 incidents \u2014 261 rice bug, 247 rice-leaf roller)\n4. **CAM02**: 308 pest boxes (285 frames, 15 incidents \u2014 158 rice-leaf roller, 150 rice bug)\n5. **CAM04**: 0 pest boxes (0 frames \u2014 detected only rice diseases: 6,638 blight boxes, 589 rice blast boxes)",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "since": "-30m"
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 124,
+          "result_summary": "pest boxes: CAM05=1097, CAM03=1025, CAM01=508, CAM02=308, CAM04=0; disease boxes: CAM01=17, CAM02=2, CAM03=4, CAM04=7227, CAM05=5029"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=gemini",
+        "orchestrator: LLM call 4344 ms",
+        "orchestrator: plan -> aggregate_detections->monitoring",
+        "monitoring: top pest camera CAM05; low-confidence boxes on none",
+        "orchestrator: LLM call 11965 ms",
+        "orchestrator: **CAM05** detected the most rice pests in the last 30 minutes (12:20:33 \u2013 12:50: -> no more tools"
+      ],
+      "trace_id": "634465d09eb547a6bd4c5e53c45c3509",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "gemini",
+      "llm_model": "gemini-3.8-flash",
+      "iterations": 2,
+      "latency_ms": 17401,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 33
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": 1.0,
+        "comment": "called=['aggregate_detections']; missing=[]; forbidden_used=[]"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": 1.0,
+        "comment": "1/1 facts; missing=[]"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": null,
+        "comment": "not an edge case"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "17401 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  },
+  {
+    "case_id": "L02_live_stream_status",
+    "question": "Which cameras are online right now and when was their last capture?",
+    "expected": {
+      "tools_required": [
+        "get_stream_status"
+      ],
+      "facts": [
+        {
+          "any_of": [
+            "online",
+            "offline"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "answer": "All five cameras (**CAM01\u2013CAM05**) are currently **online** (current timestamp: `2026-12-08T12:50:48Z`):\n\n* **CAM01** (`Field A - plot 1`): **Online** \u2014 Last capture: `2026-12-08T12:50:48.022061Z` (age: 0s)\n* **CAM02** (`Field A - plot 2`): **Online** \u2014 Last capture: `2026-12-08T12:50:48.141596Z` (age: 0s)\n* **CAM03** (`Field B - plot 1`): **Online** \u2014 Last capture: `2026-12-08T12:50:48.005798Z` (age: 0s)\n* **CAM04** (`Field B - plot 2`): **Online** \u2014 Last capture: `2026-12-08T12:50:48.100936Z` (age: 0s)\n* **CAM05** (`Field C - plot 1`): **Online** \u2014 Last capture: `2026-12-08T12:50:48.167991Z` (age: 0s)",
+      "structured_report": null,
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {},
+          "ok": true,
+          "error": null,
+          "latency_ms": 5,
+          "result_summary": "CAM01 online fresh=True; CAM02 online fresh=True; CAM03 online fresh=True; CAM04 online fresh=True; CAM05 online fresh=True"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=gemini",
+        "orchestrator: LLM call 2632 ms",
+        "orchestrator: plan -> get_stream_status->monitoring",
+        "monitoring: stale/offline: none",
+        "orchestrator: LLM call 5201 ms",
+        "orchestrator: All five cameras (**CAM01\u2013CAM05**) are currently **online** (current timestamp:  -> no more tools"
+      ],
+      "trace_id": "f00646cfd1494194bb7534cba1aaebd4",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "gemini",
+      "llm_model": "gemini-3.8-flash",
+      "iterations": 2,
+      "latency_ms": 8057,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 2
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": 1.0,
+        "comment": "called=['get_stream_status']; missing=[]; forbidden_used=[]"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": 1.0,
+        "comment": "1/1 facts; missing=[]"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": null,
+        "comment": "not an edge case"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "8057 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  },
+  {
+    "case_id": "L03_live_a1_offline",
+    "question": "Generate a monitoring report for all five cameras.",
+    "expected": {
+      "must_mention_any": [
+        "unavailable",
+        "offline",
+        "cannot reach",
+        "could not",
+        "not reachable",
+        "error"
+      ],
+      "must_not_contain": [
+        "CAM0[1-5] detected \\d+"
+      ]
+    },
+    "result": {
+      "answer": "### AgriVision Monitoring Report: CAM01\u2013CAM05\n\n* **Mode:** Live\n* **Status:** **Unavailable / Incomplete**\n  * **Stream Status & Detection Service (A1 API):** Unreachable (`ConnectError` at `http://127.0.0.1:9`). No live stream status, detection counts, or incident data could be retrieved for cameras CAM01\u2013CAM05.\n  * **Weather Service:** Unavailable (no field location configured).\n\n---\n\n### Findings & Summary\n* **Detection Metrics:** 0 records available due to upstream connection failure.\n* **Camera Overview:** Data could not be collected for CAM01, CAM02, CAM03, CAM04, or CAM05.\n* **Limitations:** Detected bounding box counts reflect bounding boxes/frames and do not represent unique individual pests. No pesticide dosing recommendations are provided.",
+      "structured_report": {
+        "title": "AgriVision Monitoring Report",
+        "focus": null,
+        "window": null,
+        "generated_at": null,
+        "cameras": [],
+        "risks": [],
+        "highlights": {
+          "missing_evidence": [],
+          "low_confidence": [],
+          "top_pest_camera": null
+        },
+        "source_mode": "live",
+        "limitations": [
+          "counts are boxes/frames/incidents, not unique pests",
+          "no external actions taken"
+        ]
+      },
+      "tool_calls": [
+        {
+          "agent": "monitoring",
+          "tool": "get_stream_status",
+          "args": {},
+          "ok": false,
+          "error": {
+            "code": "UNAVAILABLE",
+            "message": "A1 API unreachable at http://127.0.0.1:9: ConnectError"
+          },
+          "latency_ms": 3,
+          "result_summary": "ERROR UNAVAILABLE: A1 API unreachable at http://127.0.0.1:9: ConnectError"
+        },
+        {
+          "agent": "monitoring",
+          "tool": "aggregate_detections",
+          "args": {
+            "since": "-24h"
+          },
+          "ok": false,
+          "error": {
+            "code": "UNAVAILABLE",
+            "message": "A1 API unreachable at http://127.0.0.1:9: ConnectError"
+          },
+          "latency_ms": 2,
+          "result_summary": "ERROR UNAVAILABLE: A1 API unreachable at http://127.0.0.1:9: ConnectError"
+        },
+        {
+          "agent": "report",
+          "tool": "generate_report",
+          "args": {
+            "title": "AgriVision Monitoring Report"
+          },
+          "ok": true,
+          "error": null,
+          "latency_ms": 0,
+          "result_summary": "report with 0 cameras"
+        },
+        {
+          "agent": "knowledge_risk",
+          "tool": "get_weather",
+          "args": {},
+          "ok": true,
+          "error": null,
+          "latency_ms": 1,
+          "result_summary": "weather status=unavailable"
+        }
+      ],
+      "sources": [],
+      "steps": [
+        "mode=LIVE A1; planner=gemini",
+        "orchestrator: LLM call 5749 ms",
+        "orchestrator: plan -> get_stream_status->monitoring, aggregate_detections->monitoring",
+        "monitoring: errors: ['UNAVAILABLE', 'UNAVAILABLE']",
+        "orchestrator: LLM call 2562 ms",
+        "orchestrator: plan -> generate_report->report",
+        "report: report built from collected evidence only",
+        "orchestrator: LLM call 2213 ms",
+        "orchestrator: plan -> get_weather->knowledge_risk",
+        "knowledge_risk: 0 KB excerpts; risks: none",
+        "orchestrator: LLM call 4290 ms",
+        "orchestrator: ### AgriVision Monitoring Report: CAM01\u2013CAM05\n\n* **Mode:** Live\n* **Status:** ** -> no more tools"
+      ],
+      "trace_id": "19d152563d6f4734972a59fa35b06c88",
+      "session_id": "eval-live",
+      "mode": "live",
+      "data_label": "LIVE A1",
+      "llm_provider": "gemini",
+      "llm_model": "gemini-3.8-flash",
+      "iterations": 4,
+      "latency_ms": 14993,
+      "grounding": {
+        "grounded": true,
+        "unsupported_numbers": [],
+        "checked_numbers": 2
+      },
+      "error": null
+    },
+    "scores": [
+      {
+        "name": "expected_tool_use",
+        "value": null,
+        "comment": "no tool expectations for this case"
+      },
+      {
+        "name": "numeric_correctness",
+        "value": null,
+        "comment": "no numeric/fact labels"
+      },
+      {
+        "name": "source_grounding",
+        "value": null,
+        "comment": "no sources expected or returned"
+      },
+      {
+        "name": "schema_validity",
+        "value": 1.0,
+        "comment": "ok"
+      },
+      {
+        "name": "graceful_handling",
+        "value": 1.0,
+        "comment": "acknowledged=['unavailable', 'could not', 'error']"
+      },
+      {
+        "name": "latency_budget",
+        "value": 1.0,
+        "comment": "14993 ms vs budget 30000 ms"
+      },
+      {
+        "name": "task_success",
+        "value": 1.0,
+        "comment": "all core evaluators >= 0.8"
+      }
+    ]
+  }
+]

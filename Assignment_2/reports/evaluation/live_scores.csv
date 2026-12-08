@@ -1,4 +1,4 @@
 case_id,trace_id,llm_provider,latency_ms,error,expected_tool_use,numeric_correctness,source_grounding,schema_validity,graceful_handling,latency_budget,task_success
-L01_live_most_pests,5ec26245f09c407f97d4b268821dc78f,deterministic-test,173,,1.0,1.0,,1.0,,1.0,1.0
-L02_live_stream_status,4de14462b5e14b8da9cc776f31fef003,deterministic-test,138,,1.0,0.0,,1.0,,1.0,0.0
-L03_live_a1_offline,a516c2e44ced4e0d9fd2c12dfea662fd,deterministic-test,119,,,,,1.0,0.667,1.0,0.0
+L01_live_most_pests,634465d09eb547a6bd4c5e53c45c3509,gemini,17401,,1.0,1.0,,1.0,,1.0,1.0
+L02_live_stream_status,f00646cfd1494194bb7534cba1aaebd4,gemini,8057,,1.0,1.0,,1.0,,1.0,1.0
+L03_live_a1_offline,19d152563d6f4734972a59fa35b06c88,gemini,14993,,,,,1.0,1.0,1.0,1.0

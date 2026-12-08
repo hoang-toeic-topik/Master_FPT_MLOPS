@@ -15,6 +15,20 @@ Langfuse records traces and live evaluation scores when credentials are configur
 | `replay` | `fixtures/events/` (synthetic/recorded, labelled) | same, or deterministic test mode |
 | `mock` / deterministic test | fixtures | rule-based deterministic planner — **not** an LLM ReAct run |
 
+## LLM providers
+Set in `.env` (see `.env.example`); `src/agents/llm.py` builds the chat model, which is bound to the 7 pydantic tools in the LangGraph ReAct loop.
+| `LLM_PROVIDER` | Package | Key / endpoint | Default `LLM_MODEL` |
+|---|---|---|---|
+| `gemini` | `langchain-google-genai` | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | `gemini-3.8-flash` |
+| `anthropic` | `langchain-anthropic` | `LLM_API_KEY` / `ANTHROPIC_API_KEY` | (set `LLM_MODEL`) |
+| `openai_compatible` (e.g. Ollama) | `langchain-openai` | `LLM_BASE_URL`, `LLM_API_KEY` | `qwen2.5:1.5b` |
+| empty / `none` | – | – | deterministic test planner (labelled `deterministic-test`, NOT an LLM) |
+
+If the key is missing or the endpoint is unreachable, or an LLM call fails mid-run, the agent falls back to the deterministic planner and
+labels the result accordingly. Every result carries `llm_provider` and `llm_model`.
+Measured Gemini run (2026-12-08, live A1): `reports/use_cases/live_gemini_latest.json`, `reports/evaluation/live_gemini_*`,
+demo video `reports/demo/agrivision_demo_a2_gemini.mp4`.
+
 ## Architecture (summary)
 `UI/API → Orchestrator (ReAct loop, max iterations, tool timeouts) → specialist agents → tools
 (get_stream_status, get_detection_history, aggregate_detections, search_pest_knowledge, assess_risk,
@@ -57,6 +71,6 @@ Built with substantial assistance from **Claude Code** (Anthropic). Results are 
 ## Limitations
 - Answers are only as good as A1 detections (small dataset, domain shift, false positives/negatives).
 - Frame-level box counts ≠ unique pests; incidents use temporal gap merging and are not verified counts.
-- LLM tool-calling reliability depends on the configured provider; bounded loop + validation + deterministic fallback mitigate but do not remove this. No LLM run is claimed until measured.
+- LLM tool-calling reliability depends on the configured provider; bounded loop + validation + deterministic fallback mitigate but do not remove this. Measured with Gemini (`gemini-3.8-flash`) on live A1; other providers are not measured.
 - Risk assessments are rule-based indicators, not diagnoses; recommendations require agronomist confirmation.
 - Langfuse dashboard/trace evidence is BLOCKED until credentials are provided.
