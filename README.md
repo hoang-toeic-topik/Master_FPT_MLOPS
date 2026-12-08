@@ -67,20 +67,26 @@ Tracked in git: `Assignment_1/models/agrivision-yolo26n-2026-12-07-v4-run1/` wit
 > the ONNX backends use it by default.
 - A new Colab training bundle can be imported with `make import-model MODEL_DIR=/abs/path/to/bundle`.
 
-## Media (not included)
+## Media archive
 
-The YouTube field videos are third-party content and are **not** in the repository (`Assignment_1/media/*.mp4` is
-ignored). Details, licenses and usable time ranges are in
-[`Assignment_1/media/media_manifest.yaml`](Assignment_1/media/media_manifest.yaml). To reproduce the real-media demo,
-obtain an authorized copy and save it under the target filename:
+The media bundle is committed as four split ZIP parts so GitHub accepts each file below the 100 MB limit:
 
-| ID | Class | Source | Target file |
-|---|---|---|---|
-| AV1 | rice_bug | https://www.youtube.com/watch?v=x0LE_eqXCIQ (standard YouTube license) | `Assignment_1/media/av1_rice_bug.mp4` |
-| AV2 | rice_leaf_roller | https://www.youtube.com/watch?v=UB9Hxce0e6M (standard YouTube license) | `Assignment_1/media/av2_leaf_roller.mp4` |
-| AV3 | rice_blast | https://www.youtube.com/watch?v=spcboZhFnbo (CC BY) | `Assignment_1/media/av3_rice_disease.mp4` |
+- `Assignment_1/media_archives/media_bundle.zip.part-01`
+- `Assignment_1/media_archives/media_bundle.zip.part-02`
+- `Assignment_1/media_archives/media_bundle.zip.part-03`
+- `Assignment_1/media_archives/media_bundle.zip.part-04`
+- `Assignment_1/media_archives/SHA256SUMS`
 
-Synthetic, clearly labelled test streams can always be generated with `make media` in Assignment_1.
+The archive contains the three authorized YouTube/source videos and the five synthetic test streams plus the five held-out slideshow streams. After cloning, verify and restore the MP4 files with:
+
+```bash
+cd Assignment_1
+bash scripts/restore_media_archives.sh
+```
+
+The restore script checks SHA-256 checksums, joins and validates the split ZIP archive, then extracts it to `Assignment_1/media/*.mp4`. MP4 files are intentionally ignored after extraction and can be regenerated or restored again with the script.
+
+Details and source URLs are in [`Assignment_1/media/media_manifest.yaml`](Assignment_1/media/media_manifest.yaml). Synthetic streams can also be regenerated with `make media` in `Assignment_1`.
 
 ## Slides and demo video
 
