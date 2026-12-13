@@ -8,7 +8,7 @@ in the PPTX, not in the PDF. Speaker notes in Vietnamese: [`../giai_thich.md`](.
 ```bash
 cd slides
 uv venv && . .venv/bin/activate
-uv pip install python-pptx matplotlib defusedxml
+uv pip install -r requirements.txt
 python build_deck.py --pdf      # --pdf needs LibreOffice
 ```
 

@@ -14,9 +14,10 @@ Diagrams and a short explanation of both flows (Vietnamese): [`so_do_flow.md`](s
 ## Run everything
 
 ```bash
-./start_all.sh                  # A1 + A2 + Langfuse
+./start_all.sh                  # sets up what is missing, then starts A1 + A2 + Langfuse
 NO_LANGFUSE=1 ./start_all.sh    # without Langfuse (saves about 1.5 GB RAM)
 ./stop_all.sh                   # stops everything, keeps the Langfuse traces
+./clean_all.sh                  # frees disk space: deletes everything start_all.sh can create again
 ```
 
 | Service | Address |
@@ -36,24 +37,14 @@ Needs Linux, Python 3.12, [uv](https://docs.astral.sh/uv/), FFmpeg, Docker with 
 for `start_all.sh`. The assignments also run without a GPU, see their READMEs.
 
 ```bash
-# Assignment 1
-cd Assignment_1
-make setup                                   # Python env, gRPC stubs, MediaMTX, test media
-bash scripts/restore_media_archives.sh       # unpack the videos (see "Media archive")
-bash scripts/prepare_stream_media.sh         # one time: smooth 25 fps copies of the videos
-ln -sfn agrivision-yolo26n-2026-12-07-v4-run1 models/current   # select the model
-cd ..
-
-# Assignment 2
-cd Assignment_2
-make setup                                   # Python env, .env from .env.example
-#   then edit .env: LLM_PROVIDER=gemini and GEMINI_API_KEY=...   (never commit .env)
-cd ..
-
+cp Assignment_2/.env.example Assignment_2/.env   # then set LLM_PROVIDER=gemini and GEMINI_API_KEY=...   (never commit .env)
 ./start_all.sh
 ```
 
-The first start takes longer: TensorRT builds its engine for your GPU and Docker downloads the Langfuse images.
+The first start creates both Python environments, unpacks the videos, downloads MediaMTX and the Langfuse images and builds the
+TensorRT engine for your GPU. It needs the network and about 20 GB of free disk space, and can take a long time on a slow
+connection. `SETUP_ONLY=1 ./start_all.sh` prepares the environments and videos without starting anything. Later starts skip the setup.
+
 Without an LLM key, A2 still runs with a rule-based planner and says so in the UI.
 
 ## Results
@@ -71,7 +62,8 @@ assignment READMEs.
 ## Repository layout
 
 ```
-├── start_all.sh, stop_all.sh      run or stop the whole system
+├── start_all.sh, stop_all.sh      set up and run, or stop, the whole system
+├── clean_all.sh                   free disk space
 ├── so_do_flow.md                  flow diagrams (Vietnamese)
 ├── how_to_resolve.md              how each requirement was solved (Vietnamese)
 ├── giai_thich.md                  slide-by-slide speaker notes (Vietnamese)
