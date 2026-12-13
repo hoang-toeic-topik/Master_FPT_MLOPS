@@ -30,8 +30,8 @@ Sơ đồ dễ đọc: `so_do_flow.md`. Chi tiết: `Assignment_1/docs/ARCHITECT
 
 | ID | Yêu cầu | Cách làm | Bằng chứng | Kết quả thật | Trạng thái |
 |---|---|---|---|---|---|
-| A1.1 | Mô tả bài toán | Phát hiện sâu bệnh lúa realtime; phạm vi, người dùng, ràng buộc | `Assignment_1/README.md`, slides | Định tính | PARTIAL (theo progress.md) |
-| A1.2 | Giải pháp | Transfer learning YOLO26 + kiến trúc đa luồng | `Assignment_1/docs/ARCHITECTURE.md` | Định tính | PARTIAL (theo progress.md) |
+| A1.1 | Mô tả bài toán | Phát hiện sâu bệnh lúa realtime; phạm vi, người dùng, ràng buộc | `Assignment_1/README.md`, slides | Định tính | DONE |
+| A1.2 | Giải pháp | Transfer learning YOLO26 + kiến trúc đa luồng | `Assignment_1/docs/ARCHITECTURE.md` | Định tính | DONE |
 | A1.3 | Thu thập dữ liệu | Roboflow "rice-disease-and-pest" (CC BY 4.0), 4 lớp: blight, rice blast, rice bug, rice-leaf roller | `Assignment_1/reports/training/v3/RESULTS.md` (attribution), DATASETS.md | Test: 51 ảnh / 292 box | DONE |
 | A1.4 | Fine-tune YOLO26 | Notebook Colab `training/AgriVision_YOLO26_Training.ipynb`, đóng băng lớp đầu, yolo26n @640 (v1) | `Assignment_1/reports/training/metrics_test.json` | P 0.844, R 0.689, F1 0.759, mAP50 0.772, mAP50-95 0.526 | DONE |
 | A1.5 | Kiến trúc suy luận | Pipeline như sơ đồ trên, model server tách riêng, giao tiếp gRPC | `reports/pipeline/real_smoke_20261208_140831.json` | onnx-trt FP16, 5 luồng RTSP, khoảng 5.04 fps/luồng | DONE |
@@ -69,7 +69,7 @@ question -> orchestrator (LLM ReAct + bind_tools, hoặc deterministic planner �
 | A2.7 | Dashboard giám sát | Langfuse v4 tự host bằng Docker (`scripts/langfuse.sh up`, 127.0.0.1:3003) | `reports/langfuse/langfuse_dashboard.png` | 5 trace, 30 observation lúc chụp | DONE (ít trace) |
 | A2.8 | Trace | Mỗi câu hỏi là một trace Langfuse; vẫn giữ bản ghi JSONL cục bộ | `reports/langfuse/langfuse_trace.png`, `reports/runtime/traces.jsonl` | UC3: 3 lần gọi Gemini, 4 tool, 30.5 s, ~15k token | DONE |
 | A2.9 | Đánh giá live | 7 evaluator: expected_tool_use, numeric_correctness, source_grounding, schema_validity, graceful_handling, latency_budget, task_success | `reports/evaluation/live_gemini_summary_20261208_195113.json`, `live_deterministic_summary_...`, `replay_summary.json`, `evaluators.md`, `reports/langfuse/langfuse_scores.png` | Điểm `eval.*` gắn vào từng trace Langfuse. Live (3 case, Gemini và deterministic): tất cả metric có áp dụng đều 1.0 (source_grounding: 0 case áp dụng). Replay: 12 case, task_success 1.0 | DONE (cỡ mẫu nhỏ) |
-| A2.10 | Hạn chế | Xem mục 5 | docs, slides | — | PARTIAL |
+| A2.10 | Hạn chế | Xem mục 5 | docs, slides | — | DONE |
 
 Độ trễ: Gemini khoảng 8–17 s mỗi câu hỏi, deterministic dưới 0.3 s (progress.md).
 Video demo A2: `Assignment_2/reports/demo/agrivision_demo_a2_gemini.mp4` (UC1–UC3 với Gemini thật, rồi Langfuse).

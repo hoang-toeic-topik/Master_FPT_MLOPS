@@ -1,4 +1,6 @@
-# models/ (weights are git-ignored)
+# models/
+
+Only the two fine-tuned bundles (`agrivision-yolo26n-2026-12-07-v4-run1/`, `v3/`) are in git. All other weights are git-ignored.
 
 - `base/` — OFFICIAL Ultralytics `yolo26n.pt` (COCO, 80 classes) + `yolo26n.onnx` + `manifest.json` with
   `model_id: yolo26n-coco-base`. Used only to validate loading/export/benchmark paths. **Not the rice model.**
@@ -11,7 +13,7 @@ NMS-free YOLO26 head), `data.yaml`. Example: `manifest.example.json`.
 
 ```bash
 uv run python scripts/import_model.py --model-dir /abs/path/to/bundle
-uv run python scripts/export_optimize.py --model-dir models/current --formats onnx --e2e   # if best.onnx absent
+uv run python scripts/export_optimize.py --model-dir models/current --formats onnx   # writes optimized/model_640.onnx
 ```
 
 > **Do not serve the Colab `best.onnx`.** It was exported with `nms=False` (one2one head); on the server

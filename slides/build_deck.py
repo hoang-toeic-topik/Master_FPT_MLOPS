@@ -91,7 +91,7 @@ def load_json(p: Path):
 
 # ================================================================ evidence discovery
 def find_training_manifest():
-    for p in newest(["models/**/manifest.json", "training/**/manifest.json", "reports/training/**/manifest.json"], A1):
+    for p in [A1 / "models/current/manifest.json"] + newest(["models/**/manifest.json", "training/**/manifest.json", "reports/training/**/manifest.json"], A1):
         d = load_json(p)
         if d and isinstance(d.get("metrics_test"), dict) and d.get("training"):
             return p, d
@@ -453,14 +453,14 @@ def chart_pipeline(runs, path: Path, title: str):
 def chart_eval(summary: dict, path: Path, title: str):
     m = summary["metrics"]
     names = list(m)
-    vals = [m[k]["mean"] if m[k]["mean"] is not None else 0 for k in names]
+    vals = [m[k]["mean"] or 0 for k in names]
     ns = [m[k]["n_applicable"] for k in names]
     fig, ax = plt.subplots(figsize=(7.0, 4.6))
     import numpy as np
     y = np.arange(len(names))
     bars = ax.barh(y, vals, 0.55, color="#" + GREEN)
     for b, v, n in zip(bars, vals, ns):
-        ax.text(b.get_width() + 0.02, b.get_y() + b.get_height() / 2, f"{v:.2f}  (n={n})", va="center", fontsize=12, color="#" + INK)
+        ax.text(b.get_width() + 0.02, b.get_y() + b.get_height() / 2, f"{v:.2f}  (n={n})" if n else "n/a  (no applicable case)", va="center", fontsize=12, color="#" + INK)
     ax.set_yticks(y, names, fontsize=13); ax.invert_yaxis()
     ax.set_xlim(0, 1.35); ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlabel("mean score (0–1); n = applicable cases", fontsize=12)
@@ -992,7 +992,7 @@ def build(args):
 
     # A1.8 performance testing
     s = d.content("Performance Testing", "A1.8", A1S,
-                  notes="The benchmark script runs 1, 3 and 5 streams and a sustained five-stream run in which one stream is restarted through the API. "
+                  notes="The benchmark script runs 1, 3 and 5 streams and a sustained five-stream run in which one RTSP publisher is killed and must recover. "
                         "Metrics are per-stream inferred FPS, p50 and p95 model and end-to-end latency, drop rate, queue depth and CPU/GPU utilisation. "
                         + ("This is the real model, TensorRT FP16, with three looped RTSP videos and two simulated phone streams. Five streams sustain about 24.4 of the 25 FPS target with almost no drops; "
                            "end-to-end latency rises with load because batches fill up. During the restart of CAM03 the other streams kept running." if real_pipe else
@@ -1198,12 +1198,13 @@ def build(args):
     # A2.9 evaluations
     s = d.content("Live Evaluations with Langfuse", "A2.9", A2S,
                   notes="Seven deterministic evaluators score every request: expected tool use, numeric correctness, source grounding, schema validity, graceful handling, latency budget and task success. "
-                        "They are sent as eval-dot NUMERIC scores to the request's Langfuse trace, which is application-side live evaluation. An LLM-as-judge is implemented but disabled until an approved provider exists. "
-                        "The chart shows replay results on twelve labelled cases with the deterministic test planner, so perfect scores mainly confirm the plumbing and the rule-based planner, not an LLM's quality.")
+                        "They are sent as eval-dot NUMERIC scores to the request's Langfuse trace, which is application-side live evaluation. An LLM-as-judge is implemented but disabled. "
+                        + ("The chart shows three live cases answered by Gemini, recorded on 8 December in the local log. Three cases are too few to judge quality; source grounding did not apply to any of them. The twelve replay cases use the rule-based planner and mainly confirm the plumbing." if live_summary else
+                           "The chart shows replay results on twelve labelled cases with the deterministic test planner, so perfect scores mainly confirm the plumbing and the rule-based planner, not an LLM's quality."))
     d.table(s, 0.6, 1.45, 5.3, [["Evaluator", "Checks"], ["expected_tool_use", "required tools called"], ["numeric_correctness", "expected facts in answer"],
                                 ["source_grounding", "cited URLs were returned"], ["schema_validity", "AgentResult well-formed"], ["graceful_handling", "edge cases acknowledged"],
                                 ["latency_budget", "within budget"], ["task_success", "all core ≥ 0.8"]], [2.6, 2.7], size=14, row_h=0.47)
-    d.text(s, 0.6, 5.35, 5.3, 1.5, [[("Scores → Langfuse as ", {}), ("eval.<name>", {"bold": True}), (" on each trace. LLM-as-judge: implemented, disabled (no approved provider).", {})]],
+    d.text(s, 0.6, 5.35, 5.3, 1.5, [[("Scores → Langfuse as ", {}), ("eval.<name>", {"bold": True}), (" on each trace. LLM-as-judge: implemented, disabled.", {})]],
            size=15, color=INK)
     summ = live_summary or eval_summary
     if summ:

@@ -34,6 +34,7 @@ node_modules/
 web/dist/
 .pytest_cache/
 infra/certs/
+infra/auto.*
 !models/v3/
 models/v3/*
 !models/v3/best.pt

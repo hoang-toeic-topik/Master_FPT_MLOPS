@@ -95,7 +95,7 @@ Tài liệu cho người thuyết trình. Mọi số liệu dưới đây đều
 - Slide chuyển phần: agent ReAct biến detection của A1 thành câu trả lời giám sát, có trace và đánh giá.
 
 ## Slide 17 — Problem Description (A2.1)
-- A1 sinh hàng nghìn box mỗi frame, khó hành động. Cần trả lời: camera nào, xu hướng gì, kiểm tra gì tiếp — kèm độ bất định.
+- A1 sinh hàng nghìn box ở mức từng frame, khó hành động. Cần trả lời: camera nào, xu hướng gì, kiểm tra gì tiếp — kèm độ bất định.
 - Rủi ro: bịa số, khuyên quá tự tin, prompt injection qua text của tool.
 - Yêu cầu: mọi con số phải đến từ output của tool.
 - 3 use case: UC1 camera nhiều sâu nhất 30 phút; UC2 ý nghĩa rice blast ở CAM03; UC3 báo cáo 5 camera.
@@ -148,10 +148,11 @@ Tài liệu cho người thuyết trình. Mọi số liệu dưới đây đều
 - 7 evaluator tất định: expected_tool_use, numeric_correctness, source_grounding, schema_validity, graceful_handling, latency_budget, task_success (đạt khi mọi chỉ số chính ≥0.8).
 - Câu hỏi thật không có đáp án chuẩn, nên chỉ các điểm áp dụng được mới gửi lên Langfuse.
 - LLM-as-judge (dùng LLM chấm điểm) đã cài nhưng tắt.
-- Gợi ý: "Điểm tuyệt đối trên replay chủ yếu chứng minh hệ thống chạy đúng, không phải chất lượng LLM."
+- Biểu đồ là 3 câu hỏi live do Gemini trả lời (8/12). source_grounding ghi "n/a" vì không câu nào trong 3 câu áp dụng được.
+- Gợi ý: "3 câu là quá ít để kết luận chất lượng LLM. 12 câu replay dùng planner theo luật, chủ yếu chứng minh hệ thống chạy đúng."
 
 ## Slide 28 — Live Evaluations with Langfuse — Scores (A2.9)
-- Bảng điểm thật trong Langfuse: mỗi câu hỏi có eval.task_success, eval.latency_budget, eval.schema_validity, eval.source_grounding.
+- Bảng điểm thật trong Langfuse: mỗi câu hỏi có eval.task_success, eval.latency_budget, eval.schema_validity, và eval.source_grounding nếu áp dụng được.
 - Cột Comment giải thích cách tính, ví dụ thời gian thực tế so với ngân sách 30 giây.
 - Điểm không phải lúc nào cũng 1.0: câu trả lời chậm hơn ngân sách sẽ bị trừ điểm.
 

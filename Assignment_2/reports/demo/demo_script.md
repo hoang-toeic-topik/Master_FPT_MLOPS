@@ -1,16 +1,26 @@
-# A2 demo video — real Gemini LLM on live A1 detections
+# Assignment 2 demo video — Gemini on live A1 detections
 
-File: `agrivision_demo_a2_gemini.mp4` (68.6 s, 1280x800, recorded 2026-12-08).
+File: `agrivision_demo_a2_gemini.mp4` (H.264, 1600x900, 25 fps, no audio). Recorded 2026-12-13 with the new UI.
 
-Setup (all real, nothing mocked):
-1. A1: `start_streams.sh --simulate-phones --copy` (MediaMTX + 5 RTSP streams), gRPC model server
-   `--backend onnx-trt --device cuda --half --onnx-path models/current/optimized/model_640.onnx`,
-   `run_a1.py --mode simulated --source-mode rtsp --simulate-phones --config config/streams.live.yaml` (API :8001).
-2. A2: `LLM_PROVIDER=gemini LLM_MODEL=gemini-3.8-flash A2_MODE=live uv run python scripts/run_a2.py --mode live --port 8002`.
-3. Headless Chrome (CDP) clicks the UC1/UC2/UC3 buttons in the A2 UI; screenshots captioned with PIL, concatenated with ffmpeg.
+**What is real:** the answers come from Gemini (`gemini-3.8-flash`) calling tools on live Assignment 1 data, and every request is
+traced in a self-hosted Langfuse. The recorder stops if an answer does not come from Gemini.
 
-Timeline: title card (4 s) -> UC1 "most pests in last 30 min" (wall time 13 s) -> UC2 "rice blast on CAM03" (15 s)
--> UC3 "report for all five cameras" (27 s). For each: answer, sources, tool-call table (agent/tool/args/latency), decision steps.
-Waiting time is sped up (one 0.5 s frame per ~1.5 s of real time); answer/tool frames are held 6 s.
+**What is simulated:** the Assignment 1 camera inputs (looped videos and held-out test images).
 
-Keyframes: `a2_gemini_00_title.png`, `a2_gemini_uc{1,2,3}_answer.png`, `a2_gemini_uc{1,2,3}_tools.png`.
+## Content
+1. Title card.
+2. UC1: which camera saw the most pests in the last 30 minutes.
+3. UC2: what rice blast on CAM03 might mean and what to inspect next, with sources.
+4. UC3: report for all five cameras.
+5. Langfuse: the UC3 trace, the score table and the dashboard.
+
+Each use case shows the answer, then the tool calls and decision steps. Waiting time is sped up 6×; the caption gives the real time
+and the result of the number check against tool output.
+
+Key frames: `a2_gemini_00_title.png`, `a2_gemini_uc{1,2,3}_answer.png`, `a2_gemini_uc{1,2,3}_tools.png`.
+
+## Record it again
+```bash
+./start_all.sh        # A1, A2 and Langfuse; needs a Gemini key in Assignment_2/.env
+uv run --no-project --with websocket-client slides/record_demo.py a2
+```

@@ -132,7 +132,7 @@ sequenceDiagram
   R->>R: build report ONLY from collected evidence
   R->>LF: tool span
   R-->>O: structured_report (cameras, highlights, limitations)
-  O-->>U: report + highlights (missing: CAM05; low conf: CAM03, CAM04)
+  O-->>U: report + highlights (missing: CAM05, low conf: CAM03 and CAM04)
 ```
 
 ### Edge case - A1 offline (live mode)

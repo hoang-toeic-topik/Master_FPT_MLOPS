@@ -19,7 +19,7 @@ All numbers from executed Colab cells (metrics_v3.json) and local eval (negative
 v3 cuts field-video false positives ~6x (and removes the leaf-roller hallucination) but is lower on test mAP (0.747 vs 0.772 mAP50). Per the pre-set rule (switch only if better on BOTH), `models/current` stays v1; v3 is kept in `models/v3` as the field-video candidate.
 
 ## Caveats
-- v3 trained 58 epochs (early stop), 1439 train images (217 original + 126 hard negatives + extra Roboflow subsets, train only; test unchanged, hash-checked).
+- v3 trained 118 epochs (early stop, best epoch 88), 1439 train images (217 original + 126 hard negatives + extra Roboflow subsets, train only; test unchanged, hash-checked).
 - Extra-dataset licences: API returned null; all verified CC BY 4.0 on the Universe pages on 2026-12-08 (see DATASETS.md). plant-detection-he7em/rice-plant-object-detection has no versions and was not used. yolo-rqava v2 images are grayscale (305 of 1,096 extra images).
 - Hard negatives were uploaded to Colab resized to 512x288 (10 MB upload limit); the local FP comparison used the 640x360 originals of the same held-out frames.
 - v2 (yolo26s + mixup/copy_paste) was abandoned: runtime lost on network drop at epoch 109 (val mAP50-95 0.442 < v1 0.518), restart cancelled to run v3 (Colab allows one GPU session).
