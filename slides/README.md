@@ -1,33 +1,38 @@
-# Slides: AgriVision AI individual report (Assignment 1 + 2)
+# Slides
 
-Files:
-- `AgriVision_AI_Individual_Report.pptx` / `.pdf`: the deck.
-- `build_deck.py`: generates the deck (diagrams/charts via matplotlib, layout via python-pptx) from evidence files.
-- `assets/`: generated diagrams and charts (architecture, pipeline, batch histogram, ReAct flow, use-case sequences, eval).
+`AgriVision_AI_Individual_Report.pptx` (and `.pdf`) covers both assignments. The last two slides hold the demo videos; they play
+in the PPTX, not in the PDF. Speaker notes in Vietnamese: [`../giai_thich.md`](../giai_thich.md).
 
-## Rebuild
+## Rebuild the deck
 
 ```bash
 cd slides
 uv venv && . .venv/bin/activate
 uv pip install python-pptx matplotlib defusedxml
-python build_deck.py
+python build_deck.py --pdf      # --pdf needs LibreOffice
 ```
-The PDF is exported from the PPTX (e.g. `soffice --headless --convert-to pdf AgriVision_AI_Individual_Report.pptx`).
-`.venv/` and `qa/` (preview renders) are git-ignored. Slides whose evidence is missing are rendered as clearly marked PENDING boxes.
 
-## Evidence -> slide mapping
+`build_deck.py` reads the numbers, screenshots and videos from the `reports/` folders. If evidence is missing, the slide shows a
+marked PENDING box instead of a made-up value.
 
-Paths are relative to `../Assignment_1` (A1) or `../Assignment_2` (A2).
-
-| Evidence | Slides |
+| Slides | Evidence |
 |---|---|
-| A1 `models/**/manifest.json` (training metrics) | model / training |
-| A1 `reports/model/*.json` (real model, `is_base_coco == false`), `reports/model/base_*smoke*.json` | A1.6, A1.7 (CPU vs CUDA, FP32 vs FP16, ONNX/TensorRT) |
-| A1 `reports/benchmarks/pipeline_*.json` (`is_mock == false`) | A1.7, A1.8 (1/3/5 streams, sustained run) |
-| A1 `reports/pipeline/dashboard_*.png`, `reports/screenshots/dashboard_*.png` | dashboard |
-| A1/A2 `reports/tests/pytest_*.txt` | testing |
-| A2 `reports/use_cases/*.json` | A2.3 (ReAct runs) |
-| A2 `reports/langfuse/*.png` or `reports/screenshots/langfuse_*.png`, `reports/runtime/traces.jsonl` | A2.7, A2.8, A2.9 |
-| A2 `reports/evaluation/replay_summary.json`, `replay_scores.csv`, `live_summary.json` | A2.9 (evaluation) |
-| A1 `reports/demo/*.mp4` (+ PNG key frame as poster) | last slide: embedded demo video |
+| A1.3–A1.4 data and training | `Assignment_1/reports/training/`, model `manifest.json` |
+| A1.5 architecture and dashboard | `Assignment_1/reports/pipeline/dashboard_*.png` |
+| A1.6–A1.8 speed, compression, pipeline tests | `Assignment_1/reports/model/`, `Assignment_1/reports/benchmarks/` |
+| A2.3–A2.6 agent flow and use cases | `Assignment_2/reports/use_cases/`, `Assignment_2/docs/components/agents.md` |
+| A2.7–A2.9 Langfuse and evaluation | `Assignment_2/reports/langfuse/*.png`, `Assignment_2/reports/evaluation/` |
+| Demo | `Assignment_1/reports/demo/agrivision_demo_real.mp4`, `Assignment_2/reports/demo/agrivision_demo_a2_gemini.mp4` |
+
+## Record the demo videos again
+
+Start the system with `./start_all.sh`, then from the repository root:
+
+```bash
+uv run --no-project --with websocket-client slides/record_demo.py a1
+uv run --no-project --with websocket-client slides/record_demo.py a2
+```
+
+The script opens its own Chrome window and records only that window. It needs X11, `xwininfo`, FFmpeg and NVENC (or
+`ENCODER=libx264`). Do not minimise the window. `a2` calls Gemini and needs Langfuse running. While the agent is thinking, the
+video is sped up 6×, and the caption says so. Rebuild the deck afterwards.

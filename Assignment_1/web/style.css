@@ -1,19 +1,33 @@
-*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#111;color:#eee}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 16px;background:#1c1c1c}
-h1{font-size:18px;margin:0;flex:1}h1 small{font-weight:normal;color:#aaa}
-.mode{font-weight:bold;font-size:18px;padding:6px 14px;border-radius:6px;background:#555}
-.mode.mock{background:#ff8c00;color:#000}.mode.simulated{background:#0a84ff}.mode.real{background:#1aa34a}
-.phone{color:#9cf}.disclaimer{margin:6px 16px;color:#fc6;font-size:13px}
-.cards{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px}
-.card{background:#1e1e1e;border-radius:6px;padding:8px 12px;min-width:140px}.card b{display:block;font-size:18px}
-.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;padding:8px 16px}
-.panel{background:#1e1e1e;border-radius:6px;overflow:hidden}
-.panel img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;display:block}
-.panel .meta{padding:6px 8px;font-size:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.st{padding:1px 6px;border-radius:4px;background:#555}.st.online{background:#1aa34a}.st.reconnecting{background:#c80}
-.st.offline,.st.stopped{background:#a22}
-.hist-bars{display:flex;gap:4px;align-items:flex-end;height:40px}.hist-bars div{background:#0a84ff;width:14px}
-.history{padding:8px 16px}table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{border-bottom:1px solid #333;padding:4px;text-align:left}
-form{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-button,input,select{background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:4px 8px}
+/* AgriVision A1 dashboard – layout on top of Pico CSS v2 (vendor/pico.min.css). */
+:root{--pico-font-size:94%;--ok:#1f9d55;--warn:#d98e04;--bad:#c62828;--sim:#1565c0}
+body{min-height:100vh}
+.topbar{position:sticky;top:0;z-index:10;background:var(--pico-card-background-color);border-bottom:1px solid var(--pico-muted-border-color);box-shadow:var(--pico-card-box-shadow)}
+.topbar nav{padding:0 1rem}.brand{font-size:1.6rem}.muted{color:var(--pico-muted-color)}
+.mode{font-weight:700;letter-spacing:.02em;padding:.45rem .9rem;border-radius:999px;background:#666;color:#fff;font-size:.95rem}
+.mode.mock{background:#ff8c00;color:#000}.mode.simulated{background:var(--sim)}.mode.real{background:var(--ok)}
+.phone{padding:.4rem .8rem;font-size:.9rem}
+.disclaimer{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:6px;font-size:.88rem}
+h2.section{font-size:1.05rem;margin:1.2rem 0 .6rem;color:var(--pico-muted-color);text-transform:uppercase;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.75rem}
+.card{background:var(--pico-card-background-color);box-shadow:var(--pico-card-box-shadow);border-radius:var(--pico-border-radius);padding:.7rem .9rem;font-size:.8rem;color:var(--pico-muted-color)}
+.card b{display:block;font-size:1.25rem;color:var(--pico-color);margin-top:.15rem}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.panel{background:var(--pico-card-background-color);box-shadow:var(--pico-card-box-shadow);border-radius:var(--pico-border-radius);overflow:hidden;display:flex;flex-direction:column}
+.panel canvas{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;display:block}
+.panel .meta{padding:.6rem .8rem;font-size:.8rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.panel .meta b{font-size:1rem}.panel .fps{flex-basis:100%;color:var(--pico-muted-color);font-variant-numeric:tabular-nums}
+.panel .meta button{margin-left:auto;padding:.2rem .7rem;font-size:.78rem;width:auto;margin-bottom:0}
+.st{padding:.1rem .55rem;border-radius:999px;background:#777;color:#fff;font-weight:600;font-size:.72rem;text-transform:uppercase}
+.st.online{background:var(--ok)}.st.reconnecting,.st.stale{background:var(--warn)}.st.offline,.st.stopped{background:var(--bad)}
+.hist-bars{display:flex;gap:4px;align-items:flex-end;height:36px;margin-top:.3rem}.hist-bars div{background:var(--pico-primary-background);width:14px;border-radius:2px 2px 0 0}
+.history{margin-top:1.5rem}.history header h2{margin:0;font-size:1.1rem}
+#filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#filters>*{width:auto;margin-bottom:0}#filters select,#filters input:not([type=checkbox]){min-width:160px;padding:.4rem .7rem;height:auto}
+#filters button{padding:.4rem 1.1rem}
+table{font-size:.82rem;margin-top:1rem}td,th{padding:.4rem .6rem}td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.topbar nav{flex-wrap:wrap}.topbar nav ul{flex-wrap:wrap}
+.panels{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+@media (max-width:600px){.topbar nav>ul:last-child{width:100%;justify-content:flex-start}.mode{font-size:.8rem}}
+
+/* Wide screens: all five cameras on one row */
+@media (min-width: 1200px) { #panels { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

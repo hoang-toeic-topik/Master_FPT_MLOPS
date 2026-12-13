@@ -20,7 +20,7 @@ function buildPanels(items) {
   const sel = $("#f-stream");
   for (const s of items) {
     const p = document.createElement("div"); p.className = "panel"; p.id = "p-" + s.stream_id;
-    p.innerHTML = `<img alt="${esc(s.stream_id)} live" src="/api/v1/streams/${encodeURIComponent(s.stream_id)}/mjpeg">
+    p.innerHTML = `<canvas width="640" height="360" role="img" aria-label="${esc(s.stream_id)} live"></canvas>
       <div class="meta"><b>${esc(s.stream_id)}</b><span>${esc(s.name)}</span><span class="st"></span>
       <span class="fps"></span><button data-id="${esc(s.stream_id)}">Reconnect</button></div>`;
     p.querySelector("button").onclick = async (e) => {
@@ -28,12 +28,49 @@ function buildPanels(items) {
       e.target.textContent = r.error ? r.error.code : "requested";
       setTimeout(() => (e.target.textContent = "Reconnect"), 2000);
     };
-    p.querySelector("img").onerror = (e) => setTimeout(() => (e.target.src = e.target.src.split("?")[0] + "?t=" + Date.now()), 3000);
     root.appendChild(p);
     sel.insertAdjacentHTML("beforeend", `<option>${esc(s.stream_id)}</option>`);
   }
   panelsBuilt = true;
+  connectVideo();
 }
+
+// Live video: every camera over ONE WebSocket ([id length][id][jpeg]), drawn on canvases.
+// The socket is closed while the tab is hidden, so a background tab costs no CPU.
+let ws = null, retry = null;
+const busy = {}, latest = {};
+async function paint(id) {
+  if (busy[id]) return;           // still decoding: keep only the newest frame
+  busy[id] = true;
+  try {
+    while (latest[id]) {
+      const blob = latest[id]; latest[id] = null;
+      const bmp = await createImageBitmap(blob);
+      const c = document.querySelector(`#p-${CSS.escape(id)} canvas`);
+      if (c) {
+        if (c.width !== bmp.width || c.height !== bmp.height) { c.width = bmp.width; c.height = bmp.height; }
+        c.getContext("2d", { alpha: false }).drawImage(bmp, 0, 0);
+      }
+      bmp.close();
+    }
+  } catch { /* skip a broken frame */ } finally { busy[id] = false; }
+}
+function connectVideo() {
+  clearTimeout(retry);
+  if (!panelsBuilt || ws || document.hidden) return;
+  const sock = ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/v1/ws/frames`);
+  sock.binaryType = "arraybuffer";
+  sock.onmessage = ({ data }) => {
+    const n = new Uint8Array(data, 0, 1)[0];
+    const id = new TextDecoder().decode(new Uint8Array(data, 1, n));
+    latest[id] = new Blob([new Uint8Array(data, 1 + n)], { type: "image/jpeg" });
+    paint(id);
+  };
+  sock.onclose = () => { if (ws === sock) { ws = null; retry = setTimeout(connectVideo, 1500); } };
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { const s = ws; ws = null; clearTimeout(retry); if (s) s.close(); } else connectVideo();
+});
 
 async function refreshStreams() {
   const { items } = await j("/api/v1/streams");
@@ -44,7 +81,7 @@ async function refreshStreams() {
     const st = p.querySelector(".st"); st.textContent = `${s.status} · ${s.source_mode}`; st.className = "st " + s.status;
     const ms = (met.streams || {})[s.stream_id] || {};
     p.querySelector(".fps").textContent =
-      `inf ${fmt(s.inferred_fps)} fps · e2e p50 ${fmt(ms.e2e_latency_ms_p50, 0)} ms · rx ${s.frames_received} · inf ${s.frames_inferred} · drop ${s.frames_dropped}`;
+      `video ${fmt(s.display_fps)} fps · AI ${fmt(s.inferred_fps)} fps · e2e p50 ${fmt(ms.e2e_latency_ms_p50, 0)} ms · rx ${s.frames_received} · inf ${s.frames_inferred} · drop ${s.frames_dropped}`;
   }
   if (met.error) { $("#global").innerHTML = `<div class="card">metrics: ${esc(met.error.message)}</div>`; return; }
   const q = met.queues || {}, sys = met.system || {};
@@ -68,7 +105,7 @@ async function loadHistory(append = false) {
   const r = await j("/api/v1/detections?" + p);
   if (r.error) { $("#hist").innerHTML = `<tr><td colspan=6>${esc(r.error.message)}</td></tr>`; return; }
   const rows = r.items.map((e) => `<tr><td>${esc(e.captured_at)}</td><td>${esc(e.stream_id)}</td><td>${e.frame_id}</td>
-    <td>${esc(e.source_mode.toUpperCase())}</td>
+    <td><mark>${esc(e.source_mode.toUpperCase())}</mark></td>
     <td>${e.detections.length ? e.detections.map((d) => `${esc(d.class_name)} ${d.confidence.toFixed(2)}`).join(", ") : "<i>no boxes (not proof of healthy)</i>"}</td>
     <td>${fmt(e.e2e_latency_ms, 0)}</td></tr>`).join("");
   $("#hist").innerHTML = append ? $("#hist").innerHTML + rows : rows;
@@ -78,6 +115,7 @@ async function loadHistory(append = false) {
 $("#filters").onsubmit = (e) => { e.preventDefault(); loadHistory(); };
 $("#more").onclick = () => loadHistory(true);
 refreshHealth(); refreshStreams().catch(() => {}); loadHistory().catch(() => {});
-setInterval(refreshHealth, 5000);
-setInterval(() => refreshStreams().catch(() => {}), 2000);
-setInterval(() => loadHistory().catch(() => {}), 10000);
+const every = (ms, fn) => setInterval(() => { if (!document.hidden) fn(); }, ms);
+every(5000, refreshHealth);
+every(2000, () => refreshStreams().catch(() => {}));
+every(10000, () => loadHistory().catch(() => {}));

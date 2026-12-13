@@ -53,7 +53,11 @@ class Settings:
     # Renderer
     jpeg_quality: int = 75
     render_max_width: int = 960
-    mjpeg_max_fps: float = 10.0
+    mjpeg_max_fps: float = 25.0
+    # Live view (independent of inference rate). display_fps=0 => show only the inferred frames.
+    display_fps: float = 25.0
+    display_width: int = 640
+    display_delay_s: float = 0.45            # playout buffer: smooths jitter and aligns boxes with frames
     conf_threshold: float = 0.0              # 0 => model server default
     reconnect_allowed_hosts: tuple[str, ...] = field(default=("127.0.0.1", "::1", "localhost"))
 
@@ -78,7 +82,10 @@ class Settings:
             q2_max=_env_int("A1_Q2_MAX", 20),
             jpeg_quality=_env_int("A1_JPEG_QUALITY", 75),
             render_max_width=_env_int("A1_RENDER_MAX_WIDTH", 960),
-            mjpeg_max_fps=_env_float("A1_MJPEG_MAX_FPS", 10.0),
+            mjpeg_max_fps=_env_float("A1_MJPEG_MAX_FPS", 25.0),
+            display_fps=_env_float("A1_DISPLAY_FPS", 25.0),
+            display_width=_env_int("A1_DISPLAY_WIDTH", 640),
+            display_delay_s=_env_float("A1_DISPLAY_DELAY_S", 0.45),
             conf_threshold=_env_float("A1_CONF_THRESHOLD", 0.0),
         )
         if overrides:

@@ -9,6 +9,10 @@
   `tracer.langchain_callback(handle)` returns `langfuse.langchain.CallbackHandler(trace_context={trace_id, parent_span_id})` or None.
   `tracer.score_trace(trace_id, ...)`, `tracer.flush()`.
 - Recommended tags: `mode:replay|live`, `llm:<provider>`, `model:<name>`, `dataset:<fixture-set>`, `planner:deterministic|llm`.
+- Self-hosted Langfuse v4: `scripts/langfuse.sh up|down|status|logs` (UI at http://127.0.0.1:3003, local only). The first `up` creates random
+  secrets in `infra/langfuse/.env` and adds `LANGFUSE_*` to `.env`; both files are git-ignored. `down` keeps the traces.
+- Evidence: `reports/langfuse/langfuse_dashboard.png`, `langfuse_trace.png`, `langfuse_scores.png`.
+- LLM token counts are sent as `usage`, so Langfuse shows tokens per call.
 - Without keys, Langfuse is never initialised. Every trace, observation and score is appended to `reports/runtime/traces.jsonl`
   (`A2_TRACE_LOG`, "off" disables it). With keys, the same data is also sent to Langfuse.
 - Safety: all telemetry calls are wrapped, so failures log a warning and never raise. `redact()` masks secret-like keys, Langfuse/OpenAI-style

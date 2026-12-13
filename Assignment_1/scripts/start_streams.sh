@@ -5,6 +5,8 @@
 #   --simulate-phones  also publish fallback media to phone1/phone2 (labeled simulated)
 #   --lan              bind MediaMTX to 0.0.0.0 so phones on the LAN can publish (see infra/README_streaming.md)
 #   --copy             no re-encode: stream-copy the source H.264 (ignores --fps/--size; low CPU)
+#   --cached           publish the stream-friendly copies in media/stream_cache/ (built once by
+#                      scripts/prepare_stream_media.sh: 25 fps, no B-frames, 1 s GOP); implies --copy. Recommended.
 #   env PHONE1_MEDIA / PHONE2_MEDIA override the --simulate-phones fallback files
 #   --fps/--size       publish frame rate / resolution (default 15 / 1280x720, env STREAM_FPS / STREAM_SIZE;
 #                      --fps 0 / --size 0 keep source values).
@@ -12,12 +14,13 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$ROOT/logs/streaming"; mkdir -p "$LOG"
-LAN="${AGRI_STREAM_LAN:-0}"; SIMPH=0; SYN=0; COPY=0; FPS="${STREAM_FPS:-15}"; SIZE="${STREAM_SIZE:-1280x720}"
+LAN="${AGRI_STREAM_LAN:-0}"; SIMPH=0; SYN=0; COPY=0; CACHED=0; FPS="${STREAM_FPS:-15}"; SIZE="${STREAM_SIZE:-1280x720}"
 while [[ $# -gt 0 ]]; do case "$1" in
-  --lan) LAN=1;; --simulate-phones) SIMPH=1;; --synthetic) SYN=1;; --copy) COPY=1;;
+  --lan) LAN=1;; --simulate-phones) SIMPH=1;; --synthetic) SYN=1;; --copy) COPY=1;; --cached) CACHED=1; COPY=1;;
   --fps) FPS="$2"; shift;; --size) SIZE="$2"; shift;;
   *) echo "unknown arg $1" >&2; exit 2;; esac; shift; done
 
+[[ "$CACHED" == 1 && "$SYN" == 0 ]] && "$ROOT/scripts/prepare_stream_media.sh"
 MTX="$ROOT/infra/bin/mediamtx"
 [[ -x "$MTX" ]] || "$ROOT/scripts/setup_mediamtx.sh"
 [[ -s "$ROOT/infra/certs/server.crt" ]] || "$ROOT/scripts/gen_certs.sh"
@@ -40,6 +43,8 @@ fi
 
 publish() {  # name media_file
   local name="$1" file="$2"
+  if [[ "$CACHED" == 1 && -s "$ROOT/media/stream_cache/$(basename "$file")" ]]; then
+    file="$ROOT/media/stream_cache/$(basename "$file")"; fi
   if [[ ! -s "$file" ]]; then echo "[start_streams] SKIP $name: missing $file (see media/media_manifest.yaml)" >&2; return 0; fi
   if [[ -f "$LOG/pub_$name.pid" ]] && kill -0 "$(cat "$LOG/pub_$name.pid")" 2>/dev/null; then
     echo "[start_streams] $name already publishing"; return 0; fi

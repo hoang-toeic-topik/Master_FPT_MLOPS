@@ -1,8 +1,8 @@
 # AgriVision AI — progress
 
-Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PENDING / BLOCKED. Mock/synthetic/replay evidence is never presented as real-model results.
+Last updated: 2026-12-13 (see the last section; older sections are kept as a log). Status values: DONE / PARTIAL / PENDING / BLOCKED. Mock/synthetic/replay evidence is never presented as real-model results.
 
-**User decision 2026-12-07:** Langfuse is NOT required. A2.7–A2.9 evidence = local trace log (`Assignment_2/reports/runtime/traces.jsonl`) + application-side live evaluation scores (`Assignment_2/reports/evaluation/`), documented here instead of Langfuse screenshots.
+**Superseded 2026-12-13: Langfuse is now self-hosted and in use.** Earlier decision (2026-12-07): Langfuse is NOT required. A2.7–A2.9 evidence = local trace log (`Assignment_2/reports/runtime/traces.jsonl`) + application-side live evaluation scores (`Assignment_2/reports/evaluation/`), documented here instead of Langfuse screenshots.
 
 ## Deliverables
 | Item | Status | Path |
@@ -26,9 +26,9 @@ Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PE
 | A1.8 | Performance testing | DONE | real TRT FP16 `reports/benchmarks/pipeline_real_trt_fp16_20261208_140914.csv`: 1/3/5 streams 4.98/14.30/22.47 fps, sustained 5 streams 150 s 24.45 fps, drop 0.21%, e2e p50/p95 303/538 ms, VRAM 594 MB |
 | A2.1–A2.5 | Problem … Tool calling | PARTIAL; A2 live run in progress (Agent R) | replay + deterministic planner; no real LLM configured |
 | A2.6 | Sequence diagrams | DONE | `Assignment_2/docs/components/agents.md` |
-| A2.7 | Monitoring (Dashboard) | PARTIAL (no Langfuse by decision) | local trace log + eval summary |
-| A2.8 | Monitoring (Traces) | PARTIAL (no Langfuse by decision) | `reports/runtime/traces.jsonl` |
-| A2.9 | Live evaluations | PARTIAL | 7 evaluators, 12 replay cases `reports/evaluation/replay_summary.json` |
+| A2.7 | Monitoring (Dashboard) | DONE | self-hosted Langfuse v4, `Assignment_2/reports/langfuse/langfuse_dashboard.png` |
+| A2.8 | Monitoring (Traces) | DONE | `Assignment_2/reports/langfuse/langfuse_trace.png`, `reports/runtime/traces.jsonl` |
+| A2.9 | Live evaluations | DONE (small sample) | 7 evaluators, 12 replay cases, 3 live cases; scores on Langfuse traces `Assignment_2/reports/langfuse/langfuse_scores.png` |
 | A2.10 | Limitations | PARTIAL | docs |
 
 ## Open blockers
@@ -51,3 +51,12 @@ Last updated: 2026-12-07 23:15 (coordinator). Status values: DONE / PARTIAL / PE
 - A2 demo video with Gemini: Assignment_2/reports/demo/agrivision_demo_a2_gemini.mp4 (68.6 s). A1 demo video unchanged.
 - Scripts fixed: stop_streams.sh kills MediaMTX; model server defaults to optimized/model_640.onnx.
 - Slides: 31 slides, A2.3 now real-LLM evidence, attribution slide, two demo videos at the end. Remaining "pending": Langfuse screenshots (Langfuse not used by team decision).
+
+## Update 2026-12-13
+- A1 live view: video now plays at 25 fps, separate from inference (5 fps per camera), over one WebSocket (`src/pipeline/display.py`). 60 s run: 24.8–25 fps per camera, 25.25 inferred fps, e2e p50/p95 128/182 ms (`Assignment_1/reports/pipeline/live_view_ws_20261213.json`). Before the change the dashboard showed about 5 fps.
+- JPEG encoding, decoding and preprocessing run in parallel; model input is bit-identical, so accuracy is unchanged.
+- A1 and A2 have a new UI (Pico CSS, vendored).
+- A2: self-hosted Langfuse v4 (`Assignment_2/scripts/langfuse.sh`, 127.0.0.1:3003) receives traces, token counts and `eval.*` scores.
+- A2 fixes: the five-camera report was cut off by the LLM token limit and a truncated tool result; the number check now treats 0.301 and 0.3010 as equal.
+- Tests: A1 50 passed, A2 46 passed.
+- Both demo videos re-recorded with the new UI (`slides/record_demo.py`). Deck: 32 slides. Flow diagrams: `so_do_flow.md`.

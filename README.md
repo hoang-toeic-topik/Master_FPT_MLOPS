@@ -1,114 +1,114 @@
 # Master_FPT_MLOPS
 
-Monorepo for the FPT Master's MLOps course. Each assignment is a self-contained project in its own folder
-(own `README.md`, `Makefile`, `pyproject.toml`/`uv.lock`, and `.venv` created by `uv`). New assignments
-(`Assignment_3`, `Assignment_4`, ...) are added as sibling folders.
+Two assignments of the FPT Master's MLOps course, built as one system: **AgriVision AI** finds rice pests and diseases
+in live video, and an AI agent answers questions about what the cameras saw.
 
-## Assignments
+| Folder | What it is |
+|---|---|
+| [`Assignment_1/`](Assignment_1/README.md) | Five RTSP video streams → fine-tuned YOLO26n on a separate gRPC model server → live dashboard and detection API |
+| [`Assignment_2/`](Assignment_2/README.md) | ReAct agent (LangGraph, Gemini) that reads the Assignment 1 detections; every request is traced and scored in Langfuse |
+| [`slides/`](slides/README.md) | Report deck for both assignments (PPTX, PDF) with the demo videos |
 
-| Folder | Topic | Docs |
-|---|---|---|
-| [`Assignment_1/`](Assignment_1/README.md) | **AgriVision AI**: real-time multi-stream (up to 5 RTSP streams) YOLO26n rice pest/disease inference, gRPC model server (ONNX / ONNX Runtime TensorRT / PyTorch), dashboard, benchmarks | [README](Assignment_1/README.md), [Makefile](Assignment_1/Makefile) |
-| [`Assignment_2/`](Assignment_2/README.md) | ReAct agents (with Langfuse tracing) that read and reason over Assignment 1 detections: 3 use cases, labelled evaluation, replay and live-A1 modes | [README](Assignment_2/README.md), [Makefile](Assignment_2/Makefile) |
-| [`slides/`](slides/README.md) | Individual report deck covering A1 + A2 (PPTX + PDF, demo video embedded) | [README](slides/README.md) |
+Diagrams and a short explanation of both flows (Vietnamese): [`so_do_flow.md`](so_do_flow.md).
 
-## Quick start
+## Run everything
 
-Prerequisites: Linux, Python 3.12, [uv](https://docs.astral.sh/uv/), FFmpeg; NVIDIA GPU + CUDA optional (CPU works).
-Run `make help` inside any assignment for the full target list.
-
-### Assignment 1
 ```bash
+./start_all.sh                  # A1 + A2 + Langfuse
+NO_LANGFUSE=1 ./start_all.sh    # without Langfuse (saves about 1.5 GB RAM)
+./stop_all.sh                   # stops everything, keeps the Langfuse traces
+```
+
+| Service | Address |
+|---|---|
+| A1 dashboard and API | http://127.0.0.1:8001 |
+| A2 agent UI and API | http://127.0.0.1:8002 |
+| Langfuse | http://127.0.0.1:3003 |
+| Model server (gRPC) | 127.0.0.1:50051 |
+| MediaMTX (RTSP) | 127.0.0.1:8554 |
+
+Logs are in `logs/run/`. The Langfuse login is in `Assignment_2/infra/langfuse/.env`, which is created on the first start
+and never committed.
+
+## First-time setup
+
+Needs Linux, Python 3.12, [uv](https://docs.astral.sh/uv/), FFmpeg, Docker with Compose (for Langfuse) and an NVIDIA GPU
+for `start_all.sh`. The assignments also run without a GPU, see their READMEs.
+
+```bash
+# Assignment 1
 cd Assignment_1
-make setup        # uv sync, gRPC stubs, config/.env, MediaMTX, synthetic media
-make test         # unit/contract tests -> reports/tests/
-make demo-mock    # MOCK detector, no weights needed (labelled as mock in the UI)
-make demo         # real model server + MediaMTX streams + pipeline (needs the tracked model, see below)
-make benchmark    # model + pipeline benchmarks and charts -> reports/
-make stop
+make setup                                   # Python env, gRPC stubs, MediaMTX, test media
+bash scripts/restore_media_archives.sh       # unpack the videos (see "Media archive")
+bash scripts/prepare_stream_media.sh         # one time: smooth 25 fps copies of the videos
+ln -sfn agrivision-yolo26n-2026-12-07-v4-run1 models/current   # select the model
+cd ..
+
+# Assignment 2
+cd Assignment_2
+make setup                                   # Python env, .env from .env.example
+#   then edit .env: LLM_PROVIDER=gemini and GEMINI_API_KEY=...   (never commit .env)
+cd ..
+
+./start_all.sh
 ```
 
-### Assignment 2
-```bash
-cd Assignment_2
-make setup        # uv sync, .env from .env.example (add LLM / Langfuse keys there, never commit .env)
-make test
-make demo-replay  # no A1 required; uses SYNTHETIC fixtures (labelled REPLAY)
-make demo         # live mode: start A1 first (cd ../Assignment_1 && make demo or make demo-mock)
-make evaluate     # labelled evaluation cases -> reports/evaluation/
-make stop
-```
+The first start takes longer: TensorRT builds its engine for your GPU and Docker downloads the Langfuse images.
+Without an LLM key, A2 still runs with a rule-based planner and says so in the UI.
+
+## Results
+
+| What | Result | Evidence |
+|---|---|---|
+| Model on the test set (51 images, 292 boxes) | mAP50 0.772, mAP50-95 0.526 | `Assignment_1/reports/training/metrics_test.json` |
+| Live view, 5 cameras | 25 fps video per camera | `Assignment_1/reports/pipeline/live_view_ws_20261213.json` |
+| Inference, 5 cameras | 25.3 frames/s in total (target 25), end-to-end latency p50 128 ms, p95 182 ms | same file |
+
+Measured on a laptop with an i7-11800H and an RTX 3050 4 GB. The inputs are simulated streams: three looped videos and two
+streams of held-out test images. On real field video the model still makes false detections; see the limitations in the
+assignment READMEs.
 
 ## Repository layout
+
 ```
-Master_FPT_MLOPS/
-├── README.md, .gitignore
-├── Assignment_1/      # src/, config/, contracts/ (proto), infra/, scripts/, training/, tests/, web/,
-│                      # models/, media/, docs/, reports/ (benchmarks, model, demo, figures, env, tests)
-├── Assignment_2/      # src/, contracts/, fixtures/, knowledge/, infra/, scripts/, tests/, web/, docs/, reports/
-└── slides/            # AgriVision_AI_Individual_Report.{pptx,pdf}, build_deck.py, assets/
+├── start_all.sh, stop_all.sh      run or stop the whole system
+├── so_do_flow.md                  flow diagrams (Vietnamese)
+├── how_to_resolve.md              how each requirement was solved (Vietnamese)
+├── giai_thich.md                  slide-by-slide speaker notes (Vietnamese)
+├── progress.md                    status per requirement
+├── Assignment_1/                  src/ scripts/ config/ contracts/ web/ tests/ models/ media/ training/ docs/ reports/
+├── Assignment_2/                  src/ scripts/ contracts/ fixtures/ knowledge/ infra/ web/ tests/ docs/ reports/
+└── slides/                        deck, build_deck.py, record_demo.py
 ```
 
-## Getting the model
+Each assignment is self-contained: its own `Makefile` (`make help`), `pyproject.toml` and `.venv`. Assignment 2 talks to
+Assignment 1 only through its HTTP API.
 
-Tracked in git: `Assignment_1/models/agrivision-yolo26n-2026-12-07-v4-run1/` with
-`best.pt`, `best.onnx`, `manifest.json`, `data.yaml`. Everything else in that folder (`last.pt`,
-`optimized/`, `trt_cache/`, `test_subset/`) is local-only.
+## Model files
 
-- **TensorRT engines are not committed** (`*.engine`, `*.plan`, `trt_cache/` are ignored): they are specific to the
-  GPU, driver and TensorRT version. They are rebuilt locally on first run of the model server with
-  `MODEL_BACKEND=onnx-trt` (e.g. `make model-server MODEL_BACKEND=onnx-trt MODEL_DEVICE=cuda MODEL_HALF=1`);
-  optimized ONNX variants come from `make export-optimize`. See [Assignment_1/models/README.md](Assignment_1/models/README.md).
+`Assignment_1/models/agrivision-yolo26n-2026-12-07-v4-run1/` is the model in use. `models/v3/` is a second candidate with
+fewer false detections on field video but a lower test score. TensorRT engines are not committed; they are built on each
+machine.
 
-> **Serve `optimized/model_640.onnx`, not `best.onnx`.** The Colab `best.onnx` was exported with `nms=False`
-> (one2one head) and scores mAP50 0.168 on the server-path eval vs 0.609 for `optimized/model_640.onnx`
-> (one2many + NMS), see `Assignment_1/reports/model/rice_yolo26n_eval_server_paths.json` and
-> `rice_yolo26n_val_precision.json` (torch test-subset mAP50 0.772). `optimized/model_640.onnx` is tracked in git;
-> the ONNX backends use it by default.
-- A new Colab training bundle can be imported with `make import-model MODEL_DIR=/abs/path/to/bundle`.
+> Serve `optimized/model_640.onnx`, not `best.onnx`. The Colab export `best.onnx` uses the wrong detection head for this
+> server and scores mAP50 0.168 there, against 0.609 for `model_640.onnx`
+> (`Assignment_1/reports/model/rice_yolo26n_eval_server_paths.json`).
 
 ## Media archive
 
-The media bundle is committed as four split ZIP parts so GitHub accepts each file below the 100 MB limit:
-
-- `Assignment_1/media_archives/media_bundle.zip.part-01`
-- `Assignment_1/media_archives/media_bundle.zip.part-02`
-- `Assignment_1/media_archives/media_bundle.zip.part-03`
-- `Assignment_1/media_archives/media_bundle.zip.part-04`
-- `Assignment_1/media_archives/SHA256SUMS`
-
-The archive contains the three authorized YouTube/source videos and the five synthetic test streams plus the five held-out slideshow streams. After cloning, verify and restore the MP4 files with:
+The videos are stored as a ZIP in four parts, because GitHub limits each file to 100 MB:
+`Assignment_1/media_archives/media_bundle.zip.part-01` to `part-04`, with checksums in `SHA256SUMS`. It holds the three
+source videos, five synthetic streams and five streams of held-out test images.
 
 ```bash
-cd Assignment_1
-bash scripts/restore_media_archives.sh
+cd Assignment_1 && bash scripts/restore_media_archives.sh   # checks SHA-256, then writes media/*.mp4
 ```
 
-The restore script checks SHA-256 checksums, joins and validates the split ZIP archive, then extracts it to `Assignment_1/media/*.mp4`. MP4 files are intentionally ignored after extraction and can be regenerated or restored again with the script.
-
-Details and source URLs are in [`Assignment_1/media/media_manifest.yaml`](Assignment_1/media/media_manifest.yaml). Synthetic streams can also be regenerated with `make media` in `Assignment_1`.
-
-## Slides and demo video
-
-- Deck: [`slides/AgriVision_AI_Individual_Report.pptx`](slides/AgriVision_AI_Individual_Report.pptx) and
-  [`.pdf`](slides/AgriVision_AI_Individual_Report.pdf); rebuild instructions in [`slides/README.md`](slides/README.md).
-- Demo video: `Assignment_1/reports/demo/*.mp4` (embedded on the last slide), with script and key frames in the same folder.
-
-## Adding a new assignment (`Assignment_N`)
-
-1. Create `Assignment_N/` at the repo root; keep it self-contained (no imports from other assignments; integrate
-   via documented APIs/contracts, as A2 does with A1).
-2. Include `README.md` (goal, quick start, results), a `Makefile` with at least `help`, `setup`, `test`, `demo`, `stop`,
-   and `pyproject.toml` + `uv.lock`; `make setup` creates the assignment's own `.venv` via `uv sync`.
-3. Use `docs/` for design notes, `reports/` for generated evidence (benchmarks, test logs, screenshots), and
-   `slides/` for its presentation (or extend the root `slides/`).
-4. Add an `Assignment_N/.gitignore` for large or local-only artifacts (weights, media, runtime state, `.env`) and add a
-   row to the table above.
+The extracted MP4 files are git-ignored. Sources and licence status are in
+[`media_manifest.yaml`](Assignment_1/media/media_manifest.yaml).
 
 ## Attribution
 
-- **Dataset**: "rice disease and pest" by label-knoos, Roboflow Universe
-  (https://universe.roboflow.com/label-knoos/rice-disease-and-pest), version 4, licensed CC BY 4.0 per the project page.
-- **Field video AV3**: "Giải pháp quản lý đạo ôn sụp mặt hiệu quả" by NÔNG NGHIỆP HAI LÚA VÀNG, YouTube, CC BY (not redistributed here).
-- **AI assistance**: code, documentation and slides were developed with the help of Claude Code (Anthropic) as an AI
-  coding assistant; all results were reviewed and run by the author, and measured numbers come from the evidence files in `reports/`.
+- **Dataset:** "rice disease and pest" by label-knoos, [Roboflow Universe](https://universe.roboflow.com/label-knoos/rice-disease-and-pest), version 4, CC BY 4.0. The extra datasets used only for v3 are also CC BY 4.0 and are listed in the deck.
+- **Videos:** AgriJapan, Abid Ali Agrarian and NÔNG NGHIỆP HAI LÚA VÀNG on YouTube; links and permissions are in `media_manifest.yaml`.
+- **AI assistance:** code, documentation and slides were developed with the help of Claude Code (Anthropic). Measured numbers come from the evidence files in `reports/`.

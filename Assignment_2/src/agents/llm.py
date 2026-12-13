@@ -42,10 +42,10 @@ def build_llm():
         from langchain_anthropic import ChatAnthropic
         m = ChatAnthropic(model=cfg["model"], api_key=os.getenv("LLM_API_KEY") or os.getenv("ANTHROPIC_API_KEY"),
                           max_tokens=cfg["max_tokens"], timeout=cfg["timeout"], max_retries=1, temperature=0)
-    elif cfg["provider"] == "gemini":
+    elif cfg["provider"] == "gemini":  # the output limit includes thinking tokens: 2048 cut the 5-camera report short
         from langchain_google_genai import ChatGoogleGenerativeAI
         m = ChatGoogleGenerativeAI(model=cfg["model"], google_api_key=gemini_key(), temperature=0,
-                                   max_output_tokens=max(cfg["max_tokens"], 2048), timeout=cfg["timeout"], max_retries=3)
+                                   max_output_tokens=max(cfg["max_tokens"], 8192), timeout=cfg["timeout"], max_retries=3)
     else:
         from langchain_openai import ChatOpenAI
         m = ChatOpenAI(model=cfg["model"], base_url=cfg["base_url"], api_key=cfg["api_key"], max_tokens=cfg["max_tokens"],

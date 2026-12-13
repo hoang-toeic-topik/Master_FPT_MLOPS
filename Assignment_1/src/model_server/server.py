@@ -27,10 +27,15 @@ from .preprocess import reverse_boxes
 log = logging.getLogger("model_server")
 
 
+def _decode_jpeg(data: bytes):
+    return cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR) if data else None
+
+
 class InferenceServicer(pbg.InferenceServiceServicer):
     def __init__(self, backend: Backend, max_batch: int = 5, conf: float = 0.25, iou: float = 0.7):
         self.b, self.max_batch, self.conf, self.iou = backend, max_batch, conf, iou
         self.lock = threading.Lock()  # single model worker: serialize forwards
+        self.pool = futures.ThreadPoolExecutor(max_batch, thread_name_prefix="jpeg-dec")  # cv2 releases the GIL
 
     def PredictBatch(self, req, ctx):
         n = len(req.frames)
@@ -40,8 +45,8 @@ class InferenceServicer(pbg.InferenceServiceServicer):
         iou = req.iou_threshold or self.iou
         t0 = time.perf_counter()
         images, sizes = [], []
-        for i, f in enumerate(req.frames):
-            im = cv2.imdecode(np.frombuffer(f.image_jpeg, np.uint8), cv2.IMREAD_COLOR) if f.image_jpeg else None
+        decoded = self.pool.map(_decode_jpeg, [f.image_jpeg for f in req.frames])
+        for i, (f, im) in enumerate(zip(req.frames, decoded)):
             if im is None:
                 ctx.abort(grpc.StatusCode.INVALID_ARGUMENT, f"frame {i} ({f.stream_id}/{f.frame_id}): undecodable image")
             images.append(im)

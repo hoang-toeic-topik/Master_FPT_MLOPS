@@ -40,3 +40,4 @@ models/v3/*
 !models/v3/best.onnx
 !models/v3/manifest.json
 !models/v3/data.yaml
+media/stream_cache/

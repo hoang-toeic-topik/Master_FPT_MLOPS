@@ -172,6 +172,7 @@ def _aggregate(a: AggregateArgs, client):
                     "pest_boxes": sum(v["boxes"] for v in pest.values()), "pest_frames": sum(v["frames"] for v in pest.values()),
                     "pest_incidents": sum(v["incidents"] for v in pest.values()),
                     "disease_boxes": sum(v["boxes"] for k, v in bc.items() if k in DISEASES),
+                    "disease_incidents": sum(v["incidents"] for k, v in bc.items() if k in DISEASES),
                     "low_conf_boxes": sum(v.get("low_conf_boxes", 0) for v in bc.values()),
                     "boxes_total": sum(v["boxes"] for v in bc.values()),
                     "stream_status": known[cid].get("status"), "last_capture_at": known[cid].get("last_capture_at")}
@@ -290,7 +291,7 @@ def build_report(args: ReportArgs, evidence: dict) -> dict:
             if v["mean_conf"] < 0.6: lowc.append(f"{k}: mean conf {v['mean_conf']}, {v.get('low_conf_boxes', 0)} boxes < {LOW_CONF}")
         cams.append({"camera_id": cid, "status": st.get("status") or p.get("stream_status"), "fresh": st.get("fresh"),
                      "frames_inferred": p["frames_inferred"], "pest_boxes": p["pest_boxes"], "pest_incidents": p["pest_incidents"],
-                     "disease_boxes": p["disease_boxes"],
+                     "disease_boxes": p["disease_boxes"], "disease_incidents": p["disease_incidents"],
                      "classes": {k: {x: v[x] for x in ("boxes", "frames", "incidents", "mean_conf", "max_conf")} for k, v in p["by_class"].items()},
                      "missing_evidence": missing, "low_confidence": lowc})
     risks = [{k: r[k] for k in ("camera_id", "class_name", "risk_level", "indicators")} for r in evidence.get("assess_risk_list", [])]

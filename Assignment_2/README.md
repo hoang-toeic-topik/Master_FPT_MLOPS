@@ -1,76 +1,95 @@
-# AgriVision AI — Assignment 2: ReAct Agricultural Monitoring Agents with Langfuse
+# Assignment 2 — AI agent for rice field monitoring
 
-Status: work in progress. Live rubric status: `docs/REQUIREMENTS.md`. Nothing here is a measured result unless it links an evidence file.
+Assignment 1 produces thousands of detection boxes. This agent turns them into answers: which camera saw the most pests,
+what a detection might mean, what to inspect next. It gets its numbers from tools, cites its sources, and says when the
+evidence is weak.
 
-## Overview
-Turns raw frame-level detections from Assignment 1 into evidence-grounded monitoring insights. A bounded ReAct
-workflow (LangGraph) with an Orchestrator and specialist agents (Monitoring, Knowledge & Risk, Report) calls typed,
-read-only tools against the A1 HTTP API (or replay fixtures) and a curated, cited rice pest/disease knowledge base.
-Langfuse records traces and live evaluation scores when credentials are configured.
+## How it works
 
-## Modes (always shown in UI/API responses)
-| Mode | Data | LLM |
-|---|---|---|
-| `live A1` | A1 API at `A1_BASE_URL` (default `http://127.0.0.1:8001`) | configured LLM provider (env), if approved |
-| `replay` | `fixtures/events/` (synthetic/recorded, labelled) | same, or deterministic test mode |
-| `mock` / deterministic test | fixtures | rule-based deterministic planner — **not** an LLM ReAct run |
-
-## LLM providers
-Set in `.env` (see `.env.example`); `src/agents/llm.py` builds the chat model, which is bound to the 7 pydantic tools in the LangGraph ReAct loop.
-| `LLM_PROVIDER` | Package | Key / endpoint | Default `LLM_MODEL` |
-|---|---|---|---|
-| `gemini` | `langchain-google-genai` | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | `gemini-3.8-flash` |
-| `anthropic` | `langchain-anthropic` | `LLM_API_KEY` / `ANTHROPIC_API_KEY` | (set `LLM_MODEL`) |
-| `openai_compatible` (e.g. Ollama) | `langchain-openai` | `LLM_BASE_URL`, `LLM_API_KEY` | `qwen2.5:1.5b` |
-| empty / `none` | – | – | deterministic test planner (labelled `deterministic-test`, NOT an LLM) |
-
-If the key is missing or the endpoint is unreachable, or an LLM call fails mid-run, the agent falls back to the deterministic planner and
-labels the result accordingly. Every result carries `llm_provider` and `llm_model`.
-Measured Gemini run (2026-12-08, live A1): `reports/use_cases/live_gemini_latest.json`, `reports/evaluation/live_gemini_*`,
-demo video `reports/demo/agrivision_demo_a2_gemini.mp4`.
-
-## Architecture (summary)
-`UI/API → Orchestrator (ReAct loop, max iterations, tool timeouts) → specialist agents → tools
-(get_stream_status, get_detection_history, aggregate_detections, search_pest_knowledge, assess_risk,
-generate_report, optional get_weather) → A1 API / knowledge base`, all spans traced to Langfuse.
-Details: `docs/ARCHITECTURE.md`; sequence diagrams: `docs/components/agents.md`.
-
-## Environments
-| Host | Evidence |
-|---|---|
-| Ubuntu laptop: i7-11800H, 15 GB RAM, RTX 3050 4 GB (reserved for A1; A2 does not use the GPU), Python 3.12.3, uv 0.12 | `../Assignment_1/reports/env/env_devlaptop_*.txt` |
-
-## Installation and commands
-```bash
-cd Assignment_2
-make setup          # uv sync, .env from .env.example
-make test           # log -> reports/tests/pytest_<timestamp>.txt
-make demo-replay    # no A1 required (REPLAY label)
-make demo           # live A1 (start A1 first)
-make evaluate       # labelled eval cases -> reports/eval/
-make health | make logs | make stop
 ```
-LLM/Langfuse settings: see `.env.example` (Agent E). No credentials are configured by default → deterministic test mode.
+Question → Orchestrator (Gemini): think → call a tool → read the result → repeat, at most 6 tool calls
+             ├─ Monitoring agent:       camera status, detection history, totals        → Assignment 1 API
+             ├─ Knowledge & Risk agent: rice pest notes with sources, risk rules, weather
+             └─ Report agent:           report built only from the collected results
+         → number check → answer with sources        (every step is traced in Langfuse)
+```
+
+After the answer is written, a check compares every number in it with the tool results. If a number is missing there, the UI
+shows a warning and adds a summary built directly from the data.
+
+Diagrams: [`../so_do_flow.md`](../so_do_flow.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Agents, tools and sequence diagrams:
+[`docs/components/agents.md`](docs/components/agents.md).
+
+## Run
+
+The easiest way is [`./start_all.sh`](../README.md#run-everything) in the repository root; it starts Assignment 1, this agent and
+Langfuse. The UI is at http://127.0.0.1:8002 and has a button for each of the three use cases.
+
+To run this assignment alone:
+
+| Command | What it does |
+|---|---|
+| `make setup` | Python env, `.env` from `.env.example` |
+| `make demo-replay` | demo on synthetic example data, Assignment 1 not needed (labelled REPLAY) |
+| `make demo` | demo on live detections; start Assignment 1 first |
+| `make test` | tests, log saved in `reports/tests/` |
+| `make evaluate` | labelled evaluation cases, results in `reports/evaluation/` |
+| `make check-langfuse` | check the Langfuse connection without printing keys |
+| `make health`, `make logs`, `make stop` | check, read logs, stop |
+
+## LLM
+
+Set these in `.env`, which is git-ignored:
+
+| `LLM_PROVIDER` | Key | Default model |
+|---|---|---|
+| `gemini` (used in the demo) | `GEMINI_API_KEY` | `gemini-3.8-flash` |
+| `anthropic` | `LLM_API_KEY` or `ANTHROPIC_API_KEY` | set `LLM_MODEL` |
+| `openai_compatible`, e.g. Ollama | `LLM_BASE_URL`, `LLM_API_KEY` | `qwen2.5:1.5b` |
+| empty | – | rule-based planner, **not** an LLM |
+
+If the key is missing or a call fails, the agent falls back to the rule-based planner. The UI and the API always show which
+planner and which data (live, replay or mock) produced an answer.
+
+## Langfuse
+
+Langfuse runs on this machine in Docker:
+
+```bash
+scripts/langfuse.sh up        # also: down, status, logs
+```
+
+The first start creates the login and the API keys and connects the agent to them. Open http://127.0.0.1:3003 and sign in with
+`LANGFUSE_INIT_USER_EMAIL` and `LANGFUSE_INIT_USER_PASSWORD` from `infra/langfuse/.env` (git-ignored). Each question is one trace
+with the time and tokens of every LLM and tool call, plus `eval.*` scores. Without Langfuse the same data still goes to
+`reports/runtime/traces.jsonl`. More: [`infra/langfuse/README.md`](infra/langfuse/README.md).
 
 ## Ports
-| Service | Default | Env var |
+
+| Service | Port | Variable |
 |---|---|---|
-| A2 API (+ UI) | 8002 | `A2_API_PORT` |
-| A2 dashboard (dev) | 3002 | `A2_WEB_PORT` |
-| A1 API (consumed) | 8001 | `A1_BASE_URL` |
-| Langfuse (if self-hosted) | 3003 | `LANGFUSE_HOST` |
+| Agent UI and API | 8002 | `A2_API_PORT` |
+| Assignment 1 API | 8001 | `A1_BASE_URL` |
+| Langfuse | 3003 | `LANGFUSE_HOST` |
 
-## Sources and licences
-- Detections come from Assignment 1 (model trained on Roboflow Universe "rice-disease-and-pest" by label-knoos, CC BY 4.0; no peer-reviewed paper verified).
-- Knowledge notes in `knowledge/` are brief original summaries with source URL and access date (e.g. IRRI Rice Knowledge Bank); no pesticide dosages are prescribed.
-- Software: LangGraph/LangChain (MIT), Langfuse SDK (MIT), FastAPI (MIT).
+## Evidence
 
-## AI assistance disclosure
-Built with substantial assistance from **Claude Code** (Anthropic). Results are reported only with evidence files.
+- Demo video with Gemini on live detections: `reports/demo/agrivision_demo_a2_gemini.mp4`
+- Langfuse screenshots: `reports/langfuse/`
+- Live evaluation with Gemini, 3 of 3 cases passed (2026-12-08): `reports/evaluation/live_gemini_summary_20261208_195113.json`
+- Recorded use cases: `reports/use_cases/live_gemini_latest.json`
 
 ## Limitations
-- Answers are only as good as A1 detections (small dataset, domain shift, false positives/negatives).
-- Frame-level box counts ≠ unique pests; incidents use temporal gap merging and are not verified counts.
-- LLM tool-calling reliability depends on the configured provider; bounded loop + validation + deterministic fallback mitigate but do not remove this. Measured with Gemini (`gemini-3.8-flash`) on live A1; other providers are not measured.
-- Risk assessments are rule-based indicators, not diagnoses; recommendations require agronomist confirmation.
-- Langfuse dashboard/trace evidence is BLOCKED until credentials are provided.
+
+- Answers are only as good as the Assignment 1 detections, which include false ones.
+- Boxes are not insects: the same pest is counted in every frame. An "incident" groups nearby frames and is not a verified count either.
+- The live evaluation has only three cases. Scores on the replay data mainly show that the system works, not how good the LLM is.
+- The number check proves that a number exists in the tool results, not that the sentence around it is right.
+- Risk levels come from simple rules and are not a diagnosis. The agent never gives pesticide doses; an agronomist must confirm.
+
+## Sources and AI assistance
+
+- Detections: model trained on ["rice-disease-and-pest"](https://universe.roboflow.com/label-knoos/rice-disease-and-pest) by label-knoos, CC BY 4.0.
+- `knowledge/`: short original summaries with source links and access dates, for example from the IRRI Rice Knowledge Bank.
+- Software: LangGraph and LangChain (MIT), Langfuse (MIT), FastAPI (MIT); web assets in [`web/THIRD_PARTY.md`](web/THIRD_PARTY.md).
+- Built with substantial help from Claude Code (Anthropic).

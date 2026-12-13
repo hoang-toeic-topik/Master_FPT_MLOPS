@@ -44,13 +44,14 @@ def _summ(r: T.ToolResult, args: dict | None = None) -> str:
 
 
 def _compact(r: T.ToolResult) -> str:
-    """Compact JSON observation for the LLM (small context for 1.5B models)."""
+    """Compact JSON observation for the LLM (short for small local models, enough for 5 cameras on hosted ones)."""
+    limit = 16000 if os.getenv("LLM_PROVIDER", "").strip().lower() in ("gemini", "anthropic") else 3500
     d = r.model_dump()
     if r.ok and r.tool == "get_detection_history": d["data"]["items"] = d["data"]["items"][:5]
     if r.ok and r.tool == "aggregate_detections": d["data"].pop("definitions", None)
     if r.ok and r.tool == "search_pest_knowledge":
         for x in d["data"]["results"]: x["excerpt"] = x["excerpt"][:350]
-    return json.dumps(d, default=str)[:3500]
+    return json.dumps(d, default=str)[:limit]
 
 
 # ---------------- deterministic test planner (NOT an LLM) ----------------
@@ -195,9 +196,11 @@ def build_graph(client, llm=None, tracer=None):
             try:
                 with _gen(tracer, st) as g:
                     raw = bound.invoke(st["messages"])
-                    g.end(output=str(raw.content)[:500], metadata={"tool_calls": [c["name"] for c in raw.tool_calls or []],
-                                                                   "usage": getattr(raw, "usage_metadata", None)})
+                    g.end(output=str(raw.content)[:500], metadata={"tool_calls": [c["name"] for c in raw.tool_calls or []]},
+                          usage=getattr(raw, "usage_metadata", None))
                 msg = repair_tool_calls(raw)
+                if str((getattr(raw, "response_metadata", None) or {}).get("finish_reason", "")).upper() in ("MAX_TOKENS", "LENGTH"):
+                    st["steps"] = st["steps"] + ["orchestrator: WARNING LLM output hit the token limit (answer may be cut short)"]
             except Exception as e:
                 st["steps"] = st["steps"] + [f"orchestrator: LLM error {type(e).__name__}; degrading to deterministic planner"]
                 msg = deterministic_plan(st)
@@ -228,7 +231,7 @@ def build_graph(client, llm=None, tracer=None):
                     sp.end(output=_summ(r, args))
                 lat = int((time.time() - t0) * 1000)
                 if lat > TOOL_TIMEOUT_S * 1000: steps.append(f"{role}: {c['name']} exceeded soft timeout ({lat} ms)")
-                if r.ok: ev[c["name"]] = r.data
+                if r.ok: _remember(ev, c["name"], r.data)
                 else: ev.setdefault("_errors", []).append({"tool": c["name"], **r.error})
                 log.append({"agent": role, "tool": c["name"], "args": args, "ok": r.ok, "error": r.error, "latency_ms": lat,
                             "result_summary": _summ(r, args)})
@@ -277,6 +280,18 @@ def build_graph(client, llm=None, tracer=None):
             g.add_conditional_edges(n, route, targets)
     g.add_edge("finalize", END)
     return g.compile()
+
+
+def _remember(ev: dict, name: str, data: Any) -> None:
+    """Keep the newest result per tool, without losing earlier ones the LLM may already be quoting:
+    knowledge excerpts are merged, other results move to `_earlier` (still searched by the grounding check)."""
+    old = ev.get(name)
+    if old is not None and name == "search_pest_knowledge":
+        new = data.get("results", [])
+        data = {**data, "results": new + [r for r in old.get("results", []) if r not in new]}
+    elif old is not None:
+        ev.setdefault("_earlier", []).append({name: old})
+    ev[name] = data
 
 
 def _execute(role, name, args, client, ev, st, log, steps) -> T.ToolResult:
@@ -400,16 +415,30 @@ def compose_answer(st) -> str:
     return "\n".join(L)
 
 
+VIETNAMESE_RE = re.compile(r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
+
+
+def _readings(tok: str, vi: bool) -> list[list[str]]:
+    """Ways to read a number: '29,327' -> 29327; in Vietnamese text also '29.327' -> 29327 and '0,417' -> 0.417."""
+    grouped = lambda sep, dec: re.fullmatch(rf"[1-9]\d{{0,2}}(?:{re.escape(sep)}\d{{3}})+(?:{re.escape(dec)}\d+)?", tok)
+    out = []
+    if grouped(",", "."): out.append([tok.replace(",", "")])
+    elif "," not in tok and tok.count(".") <= 1: out.append([tok])
+    if vi and grouped(".", ","): out.append([tok.replace(".", "").replace(",", ".")])
+    elif vi and "." not in tok and tok.count(",") == 1: out.append([tok.replace(",", ".")])
+    return out or [re.split(r"[.,]", tok)]
+
+
 def grounding_check(answer: str, st) -> dict:
     """Every number in the answer must appear in tool evidence / question / window. Tolerates thousands separators
     (1,491), rounding of evidence decimals (0.6225 -> 0.62/0.6) and the window length (e.g. '24' hours, '30' minutes)."""
     blob = json.dumps(st["evidence"], default=str) + " " + st["question"] + " " + json.dumps([st.get("since"), st.get("until")])
-    answer = re.sub(r"(?<=\d),(?=\d{3}\b)", "", answer)
-    nums = set(re.findall(r"(?<![\w.:-])\d+(?:\.\d+)?(?![\w:-])", answer))
+    vi = bool(VIETNAMESE_RE.search(answer))
+    toks = set(re.findall(r"(?<![\w.,:-])(\d+(?:[.,]\d+)*)(?![\w:-])\s*(%?)", answer))
     have = set(re.findall(r"\d+(?:\.\d+)?", blob))
     for h in list(have):
         if "." in h:
-            for k in (1, 2, 3): have.add(f"{float(h):.{k}f}")
+            for k in (1, 2, 3, 4): have.add(f"{float(h):.{k}f}")  # also trailing zeros: 0.301 == 0.3010
     for w in re.findall(r'"window": \{"since": "([^"]+)", "until": "([^"]+)"', blob):
         try:
             from datetime import datetime
@@ -417,8 +446,18 @@ def grounding_check(answer: str, st) -> dict:
             have.update({str(round(sec / 60)), str(round(sec / 3600))})
         except Exception:
             pass
-    bad = sorted(n for n in nums if n not in have and n not in {"0", "1", "2", "3", "4", "5", "6"} and not n.startswith("0.4") and n != "0.40" and n != "0.60")
-    return {"grounded": not bad, "unsupported_numbers": bad, "checked_numbers": len(nums)}
+    fractions = [float(h) for h in have if "." in h and float(h) <= 1]
+
+    def known(n: str, pct: str) -> bool:
+        if n in have or n in {"0", "1", "2", "3", "4", "5", "6"} or n.startswith("0.4") or n == "0.60":
+            return True
+        if pct:  # 38.5% is evidence 0.385, at the precision written in the answer
+            tol = 0.5 * 10 ** -len(n.partition(".")[2]) + 1e-9
+            return any(abs(h * 100 - float(n)) <= tol for h in fractions)
+        return False
+
+    bad = sorted({t for t, pct in toks if not any(all(known(n, pct) for n in reading) for reading in _readings(t, vi))})
+    return {"grounded": not bad, "unsupported_numbers": bad, "checked_numbers": len(toks)}
 
 
 def _span(tracer, name, inp):

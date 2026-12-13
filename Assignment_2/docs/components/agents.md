@@ -29,7 +29,7 @@ All tools return `ToolResult {tool, ok, data|null, error{code,message}|null, sou
 |---|---|---|
 | `get_stream_status` | `camera_ids: list[CAMxx]?` | `streams[{camera_id,status,last_capture_at,age_seconds,fresh,location}]`, `stale_after_seconds=300` |
 | `get_detection_history` | `camera_id?, class_name?, since="-2h", until?, min_confidence? [0,1], limit 1..200` | `items[{event_id,camera_id,captured_at,source_mode,detections[{class_name,confidence}]}]`, `total_matching` |
-| `aggregate_detections` | `camera_ids?, class_names?, since="-2h", until?` | `per_camera{frames_inferred, by_class{boxes,frames,incidents,mean_conf,max_conf,low_conf_boxes}, pest_boxes, pest_incidents, disease_boxes}`, `ranking_by_pest_boxes`, `definitions` |
+| `aggregate_detections` | `camera_ids?, class_names?, since="-2h", until?` | `per_camera{frames_inferred, by_class{boxes,frames,incidents,mean_conf,max_conf,low_conf_boxes}, pest_boxes, pest_incidents, disease_boxes, disease_incidents}`, `ranking_by_pest_boxes`, `definitions` |
 | `search_pest_knowledge` | `query (2..300 chars), class_name?, top_k 1..5` | `results[{doc,title,section,excerpt,score,sources[{title,url}],accessed}]` (BM25 over `knowledge/*.md`) |
 | `assess_risk` | `camera_id, class_name, since` (evidence is injected by the specialist) | `risk_level ∈ {unknown,low,moderate,elevated}`, `indicators`, `caveats`, `rules`, `disclaimer` |
 | `generate_report` | `title, focus?` | `cameras[{status,fresh,pest_boxes,classes,missing_evidence,low_confidence}]`, `risks`, `highlights`, `limitations` |

@@ -14,11 +14,12 @@ flowchart LR
   MTX --> I["Ingestion: 1 receiver thread per stream<br/>decode, sample infer_fps, resize, reconnect"]
   I --> Q1["Queue 1: bounded per-stream buffers<br/>drop-oldest / stale frames, fair scheduler"]
   Q1 --> P["Prediction worker<br/>micro-batch ≤5, batch timeout"]
-  P -->|"PredictBatch (gRPC, N frames → N results, same order)"| M["Model server — separate process :50051<br/>PyTorch CUDA FP16/FP32 / ORT CUDA / CPU baseline"]
+  P -->|"PredictBatch (gRPC, N frames → N results, same order)"| M["Model server — separate process :50051<br/>ONNX Runtime TensorRT FP16 (also PyTorch / ORT CUDA / CPU)"]
   M -->|predictions in original-frame pixels| P
   P --> Q2[Queue 2: bounded]
-  Q2 --> R["Renderer thread<br/>boxes + labels → MJPEG"]
-  R --> UI["Web UI: 5 panels, FPS, latency, queues, mode badge"]
+  Q2 -->|predictions| R["DisplayHub: 25 fps playout per stream<br/>draws the nearest prediction on each frame"]
+  I -->|"every decoded frame"| R
+  R -->|"one WebSocket /api/v1/ws/frames (MJPEG also available)"| UI["Web UI: 5 panels, FPS, latency, queues, mode badge"]
   P --> DB[(SQLite event store<br/>retention 7 d / 2M events)]
   DB --> API["FastAPI :8001<br/>/health /api/v1/streams /detections /aggregate /metrics"]
   API --> UI
@@ -29,6 +30,8 @@ flowchart LR
 - `stream_id`, `frame_id`, `captured_at` travel with every `FramePacket` (`src/common/frames.py`) through Queue 1,
   the gRPC request (`contracts/inference.proto`) and back; the server must return results in request order and echo ids.
 - One gRPC call = one real batched forward pass. Letterbox reversal maps boxes to original-frame pixels.
+- The live view is separate from inference: the model sees 5 frames per second per stream, the video plays at 25 fps with a 0.45 s
+  playout buffer, so boxes are drawn on (nearly) the frame they were computed from. Details: `docs/components/pipeline_api_ui.md`.
 - Per-stream bounded buffers prevent one stalled stream from blocking others; stale frames are dropped and counted.
 - Mock mode (`--backend mock`) is deterministic and labelled `source_mode=mock`; real/demo mode fails if weights are missing.
 - Component details by owners: `docs/components/*.md` (S streaming, M model server, U pipeline/API/web).

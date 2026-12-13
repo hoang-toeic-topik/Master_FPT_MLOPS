@@ -1,0 +1,54 @@
+{
+ "transport": "ws",
+ "seconds": 60.0,
+ "streams": {
+  "CAM01": {
+   "display_fps": 25.0,
+   "gap_ms_p50": 40.0,
+   "gap_ms_p95": 43.6,
+   "gap_ms_max": 73.2,
+   "kb_per_frame": 53.1
+  },
+  "CAM02": {
+   "display_fps": 25.0,
+   "gap_ms_p50": 39.9,
+   "gap_ms_p95": 44.5,
+   "gap_ms_max": 75.3,
+   "kb_per_frame": 58.0
+  },
+  "CAM03": {
+   "display_fps": 24.88,
+   "gap_ms_p50": 40.0,
+   "gap_ms_p95": 44.3,
+   "gap_ms_max": 63.7,
+   "kb_per_frame": 55.4
+  },
+  "CAM04": {
+   "display_fps": 24.82,
+   "gap_ms_p50": 40.0,
+   "gap_ms_p95": 44.6,
+   "gap_ms_max": 85.4,
+   "kb_per_frame": 22.2
+  },
+  "CAM05": {
+   "display_fps": 25.0,
+   "gap_ms_p50": 40.0,
+   "gap_ms_p95": 43.7,
+   "gap_ms_max": 79.4,
+   "kb_per_frame": 23.4
+  }
+ },
+ "system": {
+  "cpu_percent_mean": 48.8,
+  "cpu_percent_max": 73.6,
+  "gpu_util_mean": 7.5
+ },
+ "pipeline": {
+  "inferred_fps_total": 25.25,
+  "mean_batch_size": 2.616,
+  "model_latency_ms_p50": 60.93,
+  "model_latency_ms_p95": 88.61,
+  "e2e_latency_ms_p50": 128.24,
+  "e2e_latency_ms_p95": 182.33
+ }
+}

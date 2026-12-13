@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import grpc
@@ -24,6 +25,7 @@ class InferenceClient:
         self.channel = grpc.insecure_channel(target, options=[("grpc.max_send_message_length", 64 << 20),
                                                               ("grpc.max_receive_message_length", 64 << 20)])
         self.stub = pbg.InferenceServiceStub(self.channel)
+        self._pool = ThreadPoolExecutor(5, thread_name_prefix="jpeg-enc")  # cv2 releases the GIL
 
     def _call(self, fn, req, timeout=None):
         last = None
@@ -39,8 +41,8 @@ class InferenceClient:
 
     def predict_batch(self, packets: list[FramePacket], conf: float = 0.0, iou: float = 0.0):
         frames = []
-        for p in packets:
-            ok, buf = cv2.imencode(".jpg", p.image, [cv2.IMWRITE_JPEG_QUALITY, self.q])
+        encoded = self._pool.map(lambda p: cv2.imencode(".jpg", p.image, [cv2.IMWRITE_JPEG_QUALITY, self.q]), packets)
+        for p, (ok, buf) in zip(packets, encoded):
             if not ok:
                 raise ValueError(f"JPEG encode failed for {p.stream_id}/{p.frame_id}")
             h, w = p.image.shape[:2]
@@ -80,4 +82,5 @@ class InferenceClient:
         return {"ok": r.ok, "status": r.status}
 
     def close(self):
+        self._pool.shutdown(wait=False)
         self.channel.close()

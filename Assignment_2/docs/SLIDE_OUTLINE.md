@@ -27,17 +27,17 @@ Paths marked *(pending)* do not exist yet. Live status: `docs/REQUIREMENTS.md`.
 - Notes: Most-detections camera, rice blast interpretation on CAM03, five-camera monitoring report.
 
 ## A2.7 Monitoring with LangFuse (Dashboard)
-- Evidence: `reports/screenshots/langfuse_dashboard_*.png` *(BLOCKED: no credentials)*.
+- Evidence: `reports/langfuse/langfuse_dashboard.png` (self-hosted Langfuse v4).
 - Notes: Show only genuine, annotated screenshots.
 
 ## A2.8 Monitoring with LangFuse (Traces)
-- Evidence: `reports/screenshots/langfuse_trace_*.png` *(BLOCKED)*.
+- Evidence: `reports/langfuse/langfuse_trace.png` (UC3, Gemini, live A1).
 - Notes: One trace per request; spans per agent, tool and LLM call, with latency and errors.
 
 ## A2.9 Live Evaluations with LangFuse
-- Evidence: `reports/eval/*.json|csv`, scored trace screenshot *(pending/BLOCKED)*.
+- Evidence: `reports/evaluation/*.json|csv`, `reports/langfuse/langfuse_scores.png`.
 - Notes: Deterministic evaluators (tool selection, numeric correctness, grounding, graceful failure, latency) on labelled cases; report sample counts and per-case results.
 
 ## A2.10 Limitations
 - Evidence: `README.md` (Limitations).
-- Notes: Upstream detector errors and small dataset, box counts versus incidents, LLM reliability, replay versus live differences, missing Langfuse evidence if still blocked.
+- Notes: Upstream detector errors and small dataset, box counts versus incidents, LLM reliability, replay versus live differences, few Langfuse traces so far.

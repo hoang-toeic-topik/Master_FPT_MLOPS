@@ -1,6 +1,6 @@
 # Assignment 2 — Requirements traceability (live status)
 
-Owner: Agent Q. Last update: 2026-12-07 22:25 (local). Status values: `PASS` (evidence file exists and was checked),
+Owner: Agent Q. Last update: 2026-12-13 (A2.7–A2.9; other rows 2026-12-07). Status values: `PASS` (evidence file exists and was checked),
 `PARTIAL`, `BLOCKED`, `NOT RUN`. Replay/deterministic-test results are never reported as a true LLM ReAct run or as
 live A1 results.
 
@@ -17,9 +17,9 @@ planner ("rule-based-planner (NOT an LLM)").
 | A2.4 | Agents Description | `src/agents/` (Orchestrator, Monitoring, Knowledge & Risk, Report) | `docs/components/agents.md` | PARTIAL | Roles and routing documented and exercised in replay. |
 | A2.5 | Tool Calling Description | `src/tools/tools.py` (7 tools, typed args, structured results) | tool calls in `reports/use_cases/replay_*.json`; `tests/test_integration_live_a1.py` (live tools vs A1 MOCK instance) | PARTIAL | Executed in replay and live-against-A1-MOCK. Live against real-model A1 pending. |
 | A2.6 | Use Case Flows (Sequence Diagram) | `docs/components/agents.md` | `docs/components/agents.md` (4 Mermaid `sequenceDiagram` blocks) | PASS | Diagrams exist for the use cases; rendering checked only as Mermaid source. |
-| A2.7 | Monitoring with LangFuse (Dashboard) | `src/observability/tracing.py` | `reports/screenshots/langfuse_dashboard_*.png` (none) | BLOCKED | No Langfuse credentials/workspace. Local JSONL trace fallback only (`reports/runtime/traces.jsonl`) — not Langfuse evidence. |
-| A2.8 | Monitoring with LangFuse (Traces) | `src/observability/tracing.py` | `reports/screenshots/langfuse_trace_*.png` (none) | BLOCKED | Same as A2.7. |
-| A2.9 | Live Evaluations with LangFuse | `src/evaluation/`, `scripts/evaluate.py`, `fixtures/eval_cases/cases.yaml` | `reports/evaluation/replay_summary.json`, `replay_results.json`, `replay_scores.csv`, `evaluators.md` | PARTIAL | 12 replay cases, deterministic evaluators all 1.0 (deterministic planner on synthetic fixtures — expected, not a quality claim). Sending scores to Langfuse BLOCKED (credentials); no live-A1 evaluation yet. |
+| A2.7 | Monitoring with LangFuse (Dashboard) | `src/observability/tracing.py` | `reports/langfuse/langfuse_dashboard.png` | PASS | Self-hosted Langfuse v4 (`infra/langfuse/`, `scripts/langfuse.sh`), checked 2026-12-13. Few traces so far. |
+| A2.8 | Monitoring with LangFuse (Traces) | `src/observability/tracing.py` | `reports/langfuse/langfuse_trace.png` | PASS | UC3 with Gemini on live A1: agent, LLM and tool observations with time and tokens. Local JSONL copy in `reports/runtime/traces.jsonl`. |
+| A2.9 | Live Evaluations with LangFuse | `src/evaluation/`, `scripts/evaluate.py`, `fixtures/eval_cases/cases.yaml` | `reports/evaluation/replay_summary.json`, `replay_results.json`, `replay_scores.csv`, `live_gemini_summary_*.json`, `evaluators.md`, `reports/langfuse/langfuse_scores.png` | PASS | 12 replay cases, deterministic evaluators all 1.0 (deterministic planner on synthetic fixtures — expected, not a quality claim). Live: 3 labelled cases with Gemini; `eval.*` scores are attached to each Langfuse trace. Small sample. |
 | A2.10 | Limitations | `README.md` (Limitations), `docs/SLIDE_OUTLINE.md` §A2.10 | `README.md` | PARTIAL | Finalise with measured results. |
 
 ## Integration requirements

@@ -27,7 +27,13 @@ Draws boxes in original-frame coordinates scaled to the display size, the origin
 ## Metrics (`GET /api/v1/metrics`)
 - Per stream: received, sampled, inferred, dropped (overflow / stale / errors, plus receiver sink drops), inferred FPS (10 s window), model and e2e latency p50/p95.
 - Global: batches, current and mean batch size, `batch_size_histogram`, latency p50/p95, render ms, queue depths (Q1 per stream, Q2, event writer), and system stats (CPU, RAM, process RSS via psutil; GPU utilisation and VRAM via pynvml, shown as `unavailable` if there is no NVIDIA GPU).
-- Definitions: *received* = frames decoded by the receiver; *sampled* = frames passed to the pipeline at `infer_fps`; *inferred* = frames with a model result; e2e latency = model-result time minus capture time. Video display FPS in MJPEG is capped by `A1_MJPEG_MAX_FPS` and only shows inferred frames.
+- Definitions: *received* = frames decoded by the receiver; *sampled* = frames passed to the pipeline at `infer_fps`; *inferred* = frames with a model result; e2e latency = model-result time minus capture time. `display_fps` in `/api/v1/streams` is the live-view rate, which is separate from the inferred FPS (see *Live view*).
+
+## Live view (`src/pipeline/display.py`)
+The model sees `infer_fps` frames per stream (5), but the dashboard plays the video at the source rate, up to `A1_DISPLAY_FPS` (25).
+Receivers pass every decoded frame to `DisplayHub`; each stream has a playout buffer of `A1_DISPLAY_DELAY_S` (0.45 s) and a paced clock, and each frame gets the prediction nearest in time (within 0.6 s), so between two inferred frames the boxes are held, not tracked.
+Frames are resized to `A1_DISPLAY_WIDTH` (640). With no viewer the hub drops to 1 fps. `A1_DISPLAY_FPS=0` shows only inferred frames (old behaviour).
+Measure it with `scripts/measure_smoothness.py --seconds 60 --transport ws`.
 
 ## Event store
 - SQLite WAL at `A1_DB_PATH` (default `data/a1_events.db`). Table `events` holds the full event JSON and is indexed on `(stream_id, captured_us)` and `captured_us`. Table `dets` holds one row per box and is indexed on `(class_name, captured_us)` and `(stream_id, captured_us)`.
@@ -41,7 +47,8 @@ Draws boxes in original-frame coordinates scaled to the display size, the origin
 | GET | `/api/v1/detections` | filters `stream_id, class_name, since, until, min_confidence, only_with_detections`, `limit` ≤ 1000, opaque `cursor`; DESC by `captured_at`. `count` = items in this page. With `class_name`/`min_confidence`, only events with ≥1 matching box are returned and their `detections` are trimmed to matching boxes. |
 | GET | `/api/v1/detections/aggregate` | `since` (default −1 h), `until` (default now), `stream_id`, `bucket_seconds`, `incident_gap_seconds`; boxes / frames / incidents / mean / max confidence per stream and class, plus time buckets and definitions |
 | GET | `/api/v1/metrics` | 503 UNAVAILABLE in `--api-only` mode |
-| GET | `/api/v1/streams/{id}/mjpeg` | `multipart/x-mixed-replace` |
+| WS | `/api/v1/ws/frames` | all streams on one socket; message = `[1 byte id length][stream_id][JPEG]`; slow clients skip to the newest frame; cross-origin pages are refused (1008) |
+| GET | `/api/v1/streams/{id}/mjpeg` | `multipart/x-mixed-replace`, capped by `A1_MJPEG_MAX_FPS` |
 | GET | `/api/v1/streams/{id}/snapshot.jpg` | 503 until the first rendered frame |
 | POST | `/api/v1/streams/{id}/reconnect` | localhost only (403 `PERMISSION_DENIED` otherwise); stops the receiver and starts a fresh one with the same config (frame_id restarts) |
 
@@ -49,7 +56,7 @@ Times are ISO-8601 UTC or relative (`-30s`, `-30m`, `-2h`, `-7d`). Errors use `{
 **Incident** = consecutive frames of the same `(stream_id, class_name)` with gaps ≤ `incident_gap_seconds`. It is not a verified count of unique pests.
 
 ## Dashboard (`web/`, served at `/`)
-Plain HTML/CSS/JS with no build step. It shows a prominent mode banner, 5 MJPEG panels with status, source mode, FPS, latency, rx/inferred/dropped counts and a reconnect button, global cards (FPS, latency, Q1/Q2 depths, current/mean batch size plus a histogram, CPU/RAM, GPU/VRAM), and a detection history table filtered by stream, class and time with cursor "load more". It links to the phone page `web/phone/` (Agent S). A disclaimer states that no box is not evidence of healthy plants.
+Plain HTML/CSS/JS with no build step. It shows a prominent mode banner, 5 live canvas panels (one WebSocket, closed while the tab is hidden) with status, source mode, FPS, latency, rx/inferred/dropped counts and a reconnect button, global cards (FPS, latency, Q1/Q2 depths, current/mean batch size plus a histogram, CPU/RAM, GPU/VRAM), and a detection history table filtered by stream, class and time with cursor "load more". It links to the phone page `web/phone/` (Agent S). A disclaimer states that no box is not evidence of healthy plants.
 
 ## Running
 ```bash

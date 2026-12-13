@@ -23,6 +23,7 @@ import yaml
 
 from src.common.frames import Detection, FramePacket, PredictedFrame, iso, utcnow
 from src.common.settings import REPO_ROOT, Settings
+from src.pipeline.display import DisplayHub
 from src.pipeline.metrics import PipelineMetrics
 from src.pipeline.queues import DropOldestQueue, StreamBuffers
 from src.pipeline.store import EventStore
@@ -233,7 +234,7 @@ class PipelineApp:
         self.manual_reconnects: dict[str, int] = {}
         self.last_reconnect_at: dict[str, str] = {}
         self.model = ModelState()
-        self.worker = self.renderer = None
+        self.worker = self.renderer = self.display = None
         self.started = False
 
     def sink(self, pkt: FramePacket) -> bool:
@@ -259,16 +260,27 @@ class PipelineApp:
         self.worker = PredictionWorker(self.q1, self.q2, self.client, self.metrics, max_batch=s.max_batch,
                                        batch_timeout_s=s.batch_timeout_ms / 1000, model_is_mock=self.model.is_mock,
                                        event_sink=self.store.submit, locations=locations)
-        self.renderer = RendererWorker(self.q2, self.frames, self.metrics, s.jpeg_quality, s.render_max_width)
+        # Full-rate display needs receivers that expose every decoded frame (S's StreamReceiver does).
+        rx = {_cget(c, "stream_id"): self.receiver_factory(c, self.sink) for c in self.streams_cfg}
+        if s.display_fps > 0 and rx and all(hasattr(r, "on_frame") for r in rx.values()):
+            self.display = DisplayHub(self.frames, fps=s.display_fps, width=s.display_width,
+                                      delay_s=s.display_delay_s, jpeg_quality=s.jpeg_quality,
+                                      on_render=self.metrics.on_render)
+        self.renderer = RendererWorker(self.q2, self.frames, self.metrics, s.jpeg_quality, s.render_max_width,
+                                       display=self.display)
         self.worker.start()
         self.renderer.start()
-        for c in self.streams_cfg:
-            r = self.receiver_factory(c, self.sink)
-            self.receivers[_cget(c, "stream_id")] = r
-            r.start()
+        for sid, r in rx.items():
+            self._start_receiver(sid, r)
         self.started = True
         log.info("pipeline started: mode=%s model=%s mock=%s source=%s streams=%s", s.mode, self.model.model_id,
                  self.model.is_mock, self.source_mode, list(self.receivers))
+
+    def _start_receiver(self, sid: str, r) -> None:
+        if self.display is not None:
+            r.on_frame = self.display.on_frame
+        self.receivers[sid] = r
+        r.start()
 
     @staticmethod
     def _signal_stop(r) -> None:
@@ -291,6 +303,8 @@ class PipelineApp:
         if self.renderer:
             self.renderer.stop()
             self.renderer.join(timeout)
+        if self.display:
+            self.display.stop()
         for r in list(self.receivers.values()):
             j = getattr(r, "join", None)
             if j and getattr(r, "is_alive", lambda: False)():
@@ -318,9 +332,7 @@ class PipelineApp:
                     fn()
                     return True
                 self._signal_stop(old)
-            r = self.receiver_factory(c, self.sink)
-            self.receivers[stream_id] = r
-            r.start()
+            self._start_receiver(stream_id, self.receiver_factory(c, self.sink))
         log.info("reconnect requested for %s", stream_id)
         return True
 
@@ -348,7 +360,7 @@ class PipelineApp:
                 "frames_received": st.get("frames_received", m["frames_received"]),
                 "frames_inferred": m["frames_inferred"],
                 "frames_dropped": m["frames_dropped"] + int(st.get("frames_dropped", 0) or 0),
-                "inferred_fps": m["inferred_fps"], "location": _cget(c, "location"),
+                "inferred_fps": m["inferred_fps"], "display_fps": self.frames.fps(sid), "location": _cget(c, "location"),
                 # extras (not in the minimal contract shape)
                 "frames_sampled": st.get("frames_sampled", m["frames_received"]),
                 # receiver-internal auto reconnects + manual API reconnects (new receiver resets its own counters)

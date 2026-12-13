@@ -2,35 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>AgriVision A1 – Live monitoring</title>
+<link rel="stylesheet" href="vendor/pico.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>AgriVision AI <small>multi-stream rice pest &amp; disease monitor</small></h1>
-  <div id="mode" class="mode">MODE: …</div>
-  <a href="phone/" class="phone">Phone publishing page</a>
+<header class="topbar">
+  <nav class="container-fluid">
+    <ul><li><span class="brand">🌾</span></li>
+      <li><div><strong>AgriVision AI</strong><br><small class="muted">Multi-stream rice pest &amp; disease monitor · A1</small></div></li></ul>
+    <ul>
+      <li><div id="mode" class="mode">MODE: …</div></li>
+      <li><a href="phone/" class="phone" role="button" data-variant="outline">Phone publishing page</a></li>
+    </ul>
+  </nav>
 </header>
-<p class="disclaimer">Boxes are model predictions. No box / low confidence is <b>not</b> proof that plants are healthy.
-  MOCK = deterministic fake model; SIMULATED = looped media + real model; REAL = live camera + real model.</p>
+<main class="container-fluid">
+  <p class="disclaimer">Boxes are model predictions. No box / low confidence is <b>not</b> proof that plants are healthy.
+    MOCK = deterministic fake model; SIMULATED = looped media + real model; REAL = live camera + real model.</p>
 
-<section id="global" class="cards"></section>
-<section id="panels" class="panels"></section>
+  <h2 class="section">System metrics</h2>
+  <section id="global" class="cards"></section>
 
-<section class="history">
-  <h2>Detection history</h2>
-  <form id="filters">
-    <select id="f-stream"><option value="">all streams</option></select>
-    <input id="f-class" placeholder="class name">
-    <select id="f-since"><option value="-5m">last 5 min</option><option value="-30m" selected>last 30 min</option>
-      <option value="-2h">last 2 h</option><option value="-24h">last 24 h</option><option value="-7d">last 7 days</option></select>
-    <label><input type="checkbox" id="f-only" checked> only with detections</label>
-    <button type="submit">Apply</button>
-  </form>
-  <table><thead><tr><th>captured_at (UTC)</th><th>stream</th><th>frame</th><th>mode</th><th>detections</th><th>e2e ms</th></tr></thead>
-    <tbody id="hist"></tbody></table>
-  <button id="more" hidden>Load more</button>
-</section>
+  <h2 class="section">Camera streams</h2>
+  <section id="panels" class="panels"></section>
+
+  <article class="history">
+    <header><h2>Detection history</h2></header>
+    <form id="filters">
+      <select id="f-stream" aria-label="stream"><option value="">all streams</option></select>
+      <input id="f-class" placeholder="class name" aria-label="class name">
+      <select id="f-since" aria-label="time range"><option value="-5m">last 5 min</option><option value="-30m" selected>last 30 min</option>
+        <option value="-2h">last 2 h</option><option value="-24h">last 24 h</option><option value="-7d">last 7 days</option></select>
+      <label class="only"><input type="checkbox" role="switch" id="f-only" checked> only with detections</label>
+      <button type="submit">Apply</button>
+    </form>
+    <div class="overflow-auto">
+      <table class="striped"><thead><tr><th>captured_at (UTC)</th><th>stream</th><th>frame</th><th>mode</th><th>detections</th><th>e2e ms</th></tr></thead>
+        <tbody id="hist"></tbody></table>
+    </div>
+    <button id="more" class="secondary" hidden>Load more</button>
+  </article>
+</main>
 <script src="app.js"></script>
 </body>
 </html>

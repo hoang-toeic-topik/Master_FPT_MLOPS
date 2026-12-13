@@ -43,7 +43,9 @@ def main() -> int:
     if a.db: ov["db_path"] = Path(a.db)
     s = Settings.from_env(**ov)
 
+    import cv2
     import uvicorn
+    cv2.setNumThreads(2)  # many small images in parallel threads: a pool per call only adds contention
     from src.api.main import create_app
     from src.pipeline.app import PipelineApp, StartupError
     from src.pipeline.store import EventStore
@@ -65,7 +67,9 @@ def main() -> int:
     if s.api_host not in ("127.0.0.1", "localhost", "::1"):
         logging.warning("API bound to %s (non-localhost). Put it behind a reverse proxy/firewall.", s.api_host)
     try:
-        uvicorn.run(app, host=s.api_host, port=s.api_port, log_level="warning")
+        uvicorn.run(app, host=s.api_host, port=s.api_port, log_level="warning",
+                    ws_per_message_deflate=False,  # frames are JPEG already; deflate only burns CPU
+                    timeout_graceful_shutdown=3)   # live MJPEG/WebSocket viewers never finish by themselves
     finally:
         if runtime:
             runtime.stop()

@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Optional
+from urllib.parse import urlparse
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -145,17 +147,65 @@ def create_app(store: EventStore, runtime=None, settings: Settings | None = None
         period = 1.0 / max(0.5, settings.mjpeg_max_fps)
 
         async def gen():
-            last = -1
-            while not await request.is_disconnected():
-                f = fs.get(stream_id)
-                if f and f[0] != last:
-                    last = f[0]
-                    yield (b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: "
-                           + str(len(f[1])).encode() + b"\r\n\r\n" + f[1] + b"\r\n")
-                await asyncio.sleep(period)
+            last, due = -1, 0.0
+            with fs.viewer():
+                while not await request.is_disconnected():
+                    f = fs.get(stream_id)
+                    now = time.perf_counter()
+                    if f and f[0] != last and now >= due:
+                        last, due = f[0], now + period * 0.8  # 0.8: do not alias with the source rate
+                        yield (b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: "
+                               + str(len(f[1])).encode() + b"\r\n\r\n" + f[1] + b"\r\n")
+                    await asyncio.sleep(0.01)
 
         return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame",
                                  headers={"Cache-Control": "no-store"})
+
+    @app.websocket("/api/v1/ws/frames")
+    async def ws_frames(ws: WebSocket):
+        """All streams on one socket. Message = [1 byte id length][stream_id][JPEG].
+        One connection instead of one per camera (browsers allow only 6 HTTP/1.1 connections per host).
+        A slow client skips to the newest frame instead of building up delay."""
+        origin = ws.headers.get("origin")
+        fs = getattr(runtime, "frames", None)
+        if fs is None or (origin and urlparse(origin).netloc != ws.headers.get("host")):
+            await ws.close(code=1008)  # browsers do not apply CORS to WebSockets: refuse other sites
+            return
+        await ws.accept()
+        loop, wake, dirty = asyncio.get_running_loop(), asyncio.Event(), {}
+
+        def mark(sid):
+            dirty[sid] = True
+            wake.set()
+
+        def on_change(sid):  # display thread -> event loop
+            if not loop.is_closed():
+                loop.call_soon_threadsafe(mark, sid)
+
+        async def send():
+            while True:
+                await wake.wait()
+                wake.clear()
+                while dirty:
+                    sid = next(iter(dirty))  # oldest first, so a slow client cannot starve a camera
+                    del dirty[sid]
+                    f, key = fs.get(sid), sid.encode()
+                    await ws.send_bytes(bytes([len(key)]) + key + f[1])
+
+        async def until_closed():
+            while True:
+                await ws.receive_text()
+
+        with fs.viewer(on_change):
+            tasks = [asyncio.create_task(send()), asyncio.create_task(until_closed())]
+            try:
+                done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                for t in done:
+                    if t.exception() and not isinstance(t.exception(), (WebSocketDisconnect, RuntimeError)):
+                        raise t.exception()
+            finally:
+                for t in tasks:
+                    t.cancel()
 
     @app.post("/api/v1/streams/{stream_id}/reconnect")
     def reconnect(stream_id: str, request: Request):

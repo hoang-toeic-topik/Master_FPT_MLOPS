@@ -225,8 +225,10 @@ def diagram_a1(path: Path):
         _arrow(ax, (x0, cy), (x1, cy))
     # middle row (right -> left)
     _box(ax, 11.5, my, 2.5, mh, "Queue 2\nbounded, drop oldest", fc=Af, ec=A, fs=15)
-    _box(ax, 8.55, my, 2.5, mh, "Renderer\nboxes → MJPEG", fs=15)
-    _box(ax, 5.4, my, 2.7, mh, "Web UI\n5 panels · FPS · latency", fs=15)
+    _box(ax, 8.55, my, 2.5, mh, "Display\nboxes on 25 fps video", fs=15)
+    _box(ax, 5.4, my, 2.7, mh, "Web UI\n5 panels · WebSocket", fs=15)
+    _poly(ax, [(7.6, ty), (7.6, 4.0), (9.2, 4.0), (9.2, my + mh)], color=Gy, ls="--")
+    ax.text(5.35, 3.88, "every frame (25 fps)", fontsize=13, color=Gy)
     _arrow(ax, (12.75, ty), (12.75, my + mh))
     _arrow(ax, (11.5, my + mh / 2), (11.05, my + mh / 2))
     _arrow(ax, (8.55, my + mh / 2), (8.1, my + mh / 2))
@@ -235,7 +237,7 @@ def diagram_a1(path: Path):
     _box(ax, 0.1, by, 2.5, bh, "SQLite event store\nWAL · 7 d / 2 M events", fc=Gyf, ec=Gy, fs=14)
     _box(ax, 3.05, by, 3.0, bh, "FastAPI :8001\n/streams /detections\n/aggregate /metrics", fs=14)
     _box(ax, 6.5, by, 3.0, bh, "Assignment 2\nagents (read-only)", fc=Bf, ec=B, fs=14)
-    _box(ax, 10.3, by, 4.4, bh, "Model server (separate process)\ngRPC :50051 · YOLO26n\nCUDA FP32/FP16 · CPU baseline", fc=Bf, ec=B, fs=14)
+    _box(ax, 10.3, by, 4.4, bh, "Model server (separate process)\ngRPC :50051 · YOLO26n\nONNX Runtime · TensorRT FP16", fc=Bf, ec=B, fs=14)
     # gRPC request / response
     _poly(ax, [(14.0, cy + 0.45), (14.5, cy + 0.45), (14.5, by + bh)], color=B)
     _poly(ax, [(14.2, by + bh), (14.2, cy - 0.45), (14.0, cy - 0.45)], color=B, ls="--")
@@ -816,7 +818,7 @@ def build(args):
     s = d.content("Inference System Architecture", "A1.5", A1S,
                   notes="Five sources publish through MediaMTX. One receiver thread per stream decodes, samples at five frames per second and resizes into a per-stream bounded Queue 1 that drops the oldest or stale frames. "
                         "The prediction worker takes up to five frames round-robin, waiting at most 40 ms, and sends them in one PredictBatch gRPC call to the separate model-server process, which runs one batched forward pass and returns results in the same order with stream and frame ids echoed. "
-                        "Results go through Queue 2 to the renderer and the dashboard, and are written asynchronously to the SQLite event store behind a read-only API that Assignment 2 consumes.")
+                        "Results go through Queue 2 to the display stage, which plays every decoded frame at 25 fps and draws the nearest result on it, so the video is smooth although the model sees only five frames per second per camera. Results are also written asynchronously to the SQLite event store behind a read-only API that Assignment 2 consumes.")
     d.image(s, arch, 0.5, 1.35, 12.3, 5.55)
 
     s = d.content("Inference System Architecture — Running System", "A1.5", A1S,
@@ -830,6 +832,7 @@ def build(args):
         d.tag(s, 8.45, 1.45, "REAL model · 3 RTSP videos + 2 SIMULATED phones" if dash_real else "MOCK detector + SYNTHETIC streams", "real" if dash_real else "mock", w=4.3)
     d.bullets(s, 8.4, 2.05, 4.45, 4.8, [
         ("Ids travel end-to-end:", "stream_id, frame_id, captured_at in every packet and gRPC result."),
+        ("Smooth view:", "video 25 fps, model 5 fps per camera; one WebSocket for all panels."),
         ("Isolation:", "per-stream buffers; one stalled stream cannot block the others."),
         ("Failure handling:", "RPC timeout → drop batch, count error, back off."),
         ("Tests:", last_line(tests_a1[0]) if tests_a1 else "n/a"),
@@ -1048,7 +1051,7 @@ def build(args):
 
     s = d.content("Solutions", "A2.2", A2S,
                   notes="A LangGraph workflow with an Orchestrator and three specialist agents calls typed, read-only tools against the A1 HTTP API or replay fixtures and a curated, cited knowledge base. "
-                        "Langfuse records traces and live evaluation scores when credentials are configured. Modes are always shown: live A1, replay, or deterministic test.")
+                        "A self-hosted Langfuse records traces and live evaluation scores. Modes are always shown: live A1, replay, or deterministic test.")
     cols = [("Agents", ["LangGraph bounded ReAct loop", "Orchestrator + 3 specialists", "LLM via bind_tools, or a rule-based planner"]),
             ("Tools & data", ["7 typed read-only tools", "A1 HTTP API or replay fixtures", "cited knowledge base (BM25)"]),
             ("Observability", ["Langfuse: 1 trace per request", "tool spans + LLM generations", "eval.* scores per trace"])]
@@ -1129,12 +1132,12 @@ def build(args):
 
     # A2.7 dashboard
     s = d.content("Monitoring with Langfuse (Dashboard)", "A2.7", A2S,
-                  notes="This slide shows a genuine Langfuse dashboard screenshot once a Langfuse project and keys are available. No screenshot is fabricated. "
-                        "Until then telemetry is written to a local JSONL log with the same structure.")
+                  notes="Real screenshot of our self-hosted Langfuse (Docker, port 3003, local only) right after the demo recording: five traces and thirty observations. "
+                        "Four traces are agent questions answered by Gemini on live Assignment 1 data, one is the connectivity check. The same data is also kept in a local JSONL log.")
     if lf_dash:
         d.image(s, lf_dash[0], 0.5, 1.4, 8.6, 5.4)
         d.tag(s, 9.4, 1.5, f"Langfuse: {lf_dash[0].name}", "real", w=3.4)
-        d.bullets(s, 9.4, 2.1, 3.4, 4.5, ["traces per mode / provider", "latency distribution", "eval.* score averages", "errors per tool"], size=16)
+        d.bullets(s, 9.4, 2.1, 3.4, 4.5, ["self-hosted Langfuse v4 (Docker, localhost only)", "5 traces: 4 agent requests + 1 connectivity check", "30 observations: agent, LLM and tool calls", "time range filter and trace names"], size=16)
     else:
         d.pending_box(s, 0.6, 1.5, 7.6, 2.6, "Langfuse not used (team decision) — local JSONL traces + progress.md instead",
                       "Assignment_2/reports/langfuse/*dashboard*.png or reports/screenshots/langfuse_dashboard_*.png", "A2.7")
@@ -1155,11 +1158,12 @@ def build(args):
     # A2.8 traces
     s = d.content("Monitoring with Langfuse (Traces)", "A2.8", A2S,
                   notes="One trace per request, named agrivision-ask, tagged with mode and planner. Each tool call is a span of type tool with arguments, latency and ok or error; LLM calls are generations. "
-                        "The right-hand tree is the local JSONL record of the UC1 replay run, not a Langfuse screenshot.")
+                        + ("The screenshot is UC3, the five-camera report: three Gemini calls and four tool calls, 30.5 seconds and about 15 thousand tokens. Most of the time is the last LLM call, 22 seconds, which writes the report." if lf_trace else
+                           "The right-hand tree is the local JSONL record of the UC1 replay run, not a Langfuse screenshot."))
     if lf_trace:
         d.image(s, lf_trace[0], 0.5, 1.4, 8.6, 5.4)
         d.tag(s, 9.4, 1.5, f"Langfuse: {lf_trace[0].name}", "real", w=3.4)
-        d.bullets(s, 9.4, 2.1, 3.4, 4.5, ["root agent observation", "tool spans with args + latency", "generation with tokens", "eval.* scores attached"], size=16)
+        d.bullets(s, 9.4, 2.1, 3.4, 4.5, ["UC3 report: 30.5 s, ~15k tokens", "3 LLM calls, 4 tool calls", "last LLM call = 22 s, the bottleneck", "eval.* scores attached to the trace"], size=16)
     else:
         d.pending_box(s, 0.6, 1.5, 6.0, 2.6, "Langfuse not used (team decision) — see local JSONL trace on the right",
                       "Assignment_2/reports/langfuse/*trace*.png or reports/screenshots/langfuse_trace_*.png", "A2.8")
@@ -1211,16 +1215,16 @@ def build(args):
     if not lf_score:
         d.text(s, 6.3, 6.25, 6.45, 0.6, "Live eval run: Assignment_2/reports/evaluation/live_*.json (Langfuse not used)", size=15, bold=True, color=PEND_LINE)
     else:
-        s2 = d.content("Live Evaluations with Langfuse — Scores", "A2.9", A2S, notes="Langfuse view of the eval scores.")
+        s2 = d.content("Live Evaluations with Langfuse — Scores", "A2.9", A2S, notes="Langfuse score table. Each request gets eval-dot scores for task success, latency budget, schema validity and source grounding, with a short comment on how the value was computed.")
         d.image(s2, lf_score[0], 0.5, 1.4, 12.3, 5.4)
 
     # A2.10 limitations
     s = d.content("Limitations", "A2.10", A2S,
                   notes="Answers are only as good as the detections, which come from a small dataset with domain shift. Box counts are not unique pests. LLM tool-calling reliability depends on the provider. "
-                        "Risk is a rule-based indicator, not a diagnosis. Replay results are synthetic; Langfuse was dropped by team decision, local JSONL traces are used.")
+                        "Risk is a rule-based indicator, not a diagnosis. Replay results are synthetic. Langfuse runs on the same laptop, so it holds only a few traces so far.")
     d.card(s, 0.6, 1.5, 5.95, 2.55, "Data & model", ["A2 inherits A1 errors: ~313 images, 4 classes, domain shift", "boxes ≠ unique pests; incidents are temporal groups"], size=18)
-    d.card(s, 6.8, 1.5, 5.95, 2.55, "Agent reliability", ["Gemini (gemini-3.8-flash) measured live: L01–L03 task_success 1.0, 8–17 s latency", "small numeric slips flagged by grounding check (UC2, UC3)"], size=18)
-    d.card(s, 0.6, 4.3, 5.95, 2.55, "Evidence", ["replay fixtures are SYNTHETIC; live may differ", "Langfuse not used: local JSONL traces; live eval only 3 cases"], size=18)
+    d.card(s, 6.8, 1.5, 5.95, 2.55, "Agent reliability", ["Gemini (gemini-3.8-flash) measured live: L01–L03 task_success 1.0, 8–17 s latency", "grounding check flags numbers missing from tool output"], size=18)
+    d.card(s, 0.6, 4.3, 5.95, 2.55, "Evidence", ["replay fixtures are SYNTHETIC; live may differ", "Langfuse is local with few traces so far; live eval only 3 cases"], size=18)
     d.card(s, 6.8, 4.3, 5.95, 2.55, "Domain safety", ["risk = rule-based indicator, not a diagnosis", "no pesticide dosages; agronomist must confirm"], size=18)
 
     s = d.content("Data Attribution", "Refs", A2S, notes="All datasets are CC BY 4.0, verified on their Roboflow Universe pages on 2026-12-08.")
@@ -1235,7 +1239,7 @@ def build(args):
 
     # Demo
     s = d.content("Demo — Assignment 1", "Demo", A2S,
-                  notes=("The video shows the Assignment 1 dashboard with the real model on five streams, then the Assignment 2 agent use cases." if video and "mock" not in video.name.lower() else
+                  notes=("Screen recording of the Assignment 1 dashboard with the real model on five streams: live view, metrics, reconnecting one camera, detection history. Latency in the video is a little higher than in the benchmark because the screen recorder shares the CPU." if video and "mock" not in video.name.lower() else
                          "The video shows the Assignment 1 dashboard with five streams. It is the MOCK detector on SYNTHETIC streams; the labels are visible in the UI banner."))
     if video:
         if not poster:
@@ -1254,7 +1258,8 @@ def build(args):
         mock = "mock" in video.name.lower()
         d.tag(s, x, 1.55 + h + 0.1, ("A1: MOCK detector + SYNTHETIC streams · A2: REPLAY, deterministic planner" if mock else f"video: {video.name}"),
               "mock" if mock else "real", w=w)
-        segs = [] if not mock else [("0:06", "A1 dashboard, 5 panels"), ("0:19", "CAM03 reconnect test"), ("0:31", "detection history + filter"),
+        segs = [("0:04", "5 live cameras, new UI"), ("0:22", "system metrics"), ("0:31", "CAM03 reconnect test"), ("0:45", "detection history"),
+                ("0:52", "filter by camera and class"), ("0:58", "measured results")] if not mock else [("0:06", "A1 dashboard, 5 panels"), ("0:19", "CAM03 reconnect test"), ("0:31", "detection history + filter"),
                 ("0:52", "A2 UC1 — top pest camera"), ("1:06", "A2 UC2 — rice blast + sources"), ("1:17", "A2 UC3 — 5-camera report")]
         d.rect(s, 9.2, 1.45, 3.6, 5.35, TINT)
         d.text(s, 9.4, 1.55, 3.3, 0.45, "Timeline", size=19, bold=True, color=GREEN_DARK)
@@ -1268,20 +1273,22 @@ def build(args):
     v2 = A2 / "reports/demo/agrivision_demo_a2_gemini.mp4"
     if v2.exists():
         s = d.content("Demo — Assignment 2 (Gemini)", "Demo", A2S,
-                      notes="Assignment 2 UI answering UC1, UC2 and UC3 with the real Gemini LLM on live Assignment 1 detections. Waiting time is sped up; real latencies were 13, 15 and 27 seconds.")
+                      notes="Assignment 2 UI answering UC1, UC2 and UC3 with the real Gemini LLM on live Assignment 1 detections. Waiting time is sped up six times; the caption shows the real time. The last part opens the same request in Langfuse.")
         pp = ASSETS / "video_poster_a2.png"
         try:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "8", "-i", str(v2), "-frames:v", "1", str(pp)], check=True, timeout=60)
         except Exception:
             pp = None
-        w = 8.0; h = w * 800 / 1280
+        with Image.open(pp) as im:
+            w = 8.0; h = w * im.height / im.width
         s.shapes.add_movie(str(v2), Inches(0.6), Inches(1.45), Inches(w), Inches(h), poster_frame_image=str(pp) if pp else None, mime_type="video/mp4")
         d.tag(s, 0.6, 1.55 + h + 0.1, f"video: {v2.name} · REAL Gemini · live A1", "real", w=w)
         d.rect(s, 9.2, 1.45, 3.6, 5.35, TINT)
         d.text(s, 9.4, 1.55, 3.3, 0.45, "Timeline", size=19, bold=True, color=GREEN_DARK)
         d.text(s, 9.4, 2.05, 3.3, 3.6, [[("UC1  ", {"bold": True, "color": GREEN_DARK}), ("camera with most pests", {})],
                                         [("UC2  ", {"bold": True, "color": GREEN_DARK}), ("rice blast risk + sources", {})],
-                                        [("UC3  ", {"bold": True, "color": GREEN_DARK}), ("5-camera report", {})]], size=16)
+                                        [("UC3  ", {"bold": True, "color": GREEN_DARK}), ("5-camera report", {})],
+                                        [("Langfuse  ", {"bold": True, "color": GREEN_DARK}), ("trace, scores, dashboard", {})]], size=16)
 
     d.finish_footers()
     d.prs.save(DECK)

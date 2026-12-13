@@ -1,30 +1,40 @@
-# Langfuse for AgriVision A2: hosting options
+# Local Langfuse
 
-Default: **Langfuse Cloud free tier**. Create a project at https://cloud.langfuse.com (EU) or https://us.cloud.langfuse.com (US),
-create API keys, then put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` in `Assignment_2/.env` (git-ignored).
-Verify: `uv run python scripts/check_langfuse.py --send-test-trace`. Only minimal, redacted demo data is sent
-(see `src/observability/tracing.py::redact`). No video, images or credentials are sent.
-
-## Optional: local self-host (only on a machine with enough resources)
-Uses the official Docker Compose setup (https://langfuse.com/self-hosting/docker-compose). It runs
-langfuse-web, langfuse-worker, Postgres, ClickHouse, Redis and MinIO.
-
-Requirements (official guidance plus our caveats): at least **4 cores and 16 GiB RAM** for comfortable use, and 20+ GB of disk
-for ClickHouse, Postgres and MinIO volumes. ClickHouse alone takes several GB of RAM. Docker plus Compose v2 are required. The laptop
-(~5 GB free RAM) is **not** suitable. Do not run it during the A1 GPU benchmarks.
+Langfuse v4 on this machine, used to trace and score the agent. `docker-compose.yml` is a reduced copy of the
+[official file](https://langfuse.com/self-hosting/docker-compose): no AI gateway, memory limits for a laptop, no start at boot,
+usage telemetry off. Only the web UI is published, at `127.0.0.1:3003`.
 
 ```bash
-git clone https://github.com/langfuse/langfuse.git && cd langfuse
-# EDIT every secret marked "# CHANGEME" in docker-compose.yml (NEXTAUTH_SECRET, SALT, ENCRYPTION_KEY,
-# Postgres/ClickHouse/Redis/MinIO passwords) before the first start.
-# Publish the web UI on port 3003 bound to localhost (the compose default is 3000):
-#   services.langfuse-web.ports: ["127.0.0.1:3003:3000"]   and set NEXTAUTH_URL=http://localhost:3003
-docker compose up -d
-docker compose ps        # wait until langfuse-web logs "Ready"
-# open http://localhost:3003 
-# sign up, create org and project, then API keys -> .env: LANGFUSE_HOST=http://127.0.0.1:3003
-docker compose down      # stop (add -v ONLY if you want to delete all trace data)
+cd Assignment_2
+scripts/langfuse.sh up        # start and wait until it is ready
+scripts/langfuse.sh status
+scripts/langfuse.sh logs
+scripts/langfuse.sh down      # stop; the traces are kept
+make check-langfuse           # check the keys without printing them
 ```
-Do not expose port 3003 publicly. Use an SSH tunnel or a reverse proxy with TLS and auth.
-Native "LLM-as-a-judge" online evaluators in the Langfuse UI need an LLM connection. This project
-instead uses **application-side live evaluation** (`src/evaluation/live.py`), which works on Cloud and self-host alike.
+
+`./start_all.sh` and `./stop_all.sh` in the repository root also start and stop it.
+
+## Login and keys
+
+The first `up` creates random secrets in `infra/langfuse/.env`. Sign in with `LANGFUSE_INIT_USER_EMAIL` and
+`LANGFUSE_INIT_USER_PASSWORD` from that file. It also adds `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` to
+`Assignment_2/.env` if they are not set yet; restart the agent to use them. Both files are git-ignored. Sign-up is disabled.
+
+Keep `infra/langfuse/.env`: the database volumes are tied to the passwords in it.
+
+## Resources
+
+Six containers (web, worker, Postgres, ClickHouse, Redis, MinIO) used about 1.5 GB RAM right after start. Skip them with
+`NO_LANGFUSE=1 ./start_all.sh`; the agent then writes only to `reports/runtime/traces.jsonl`.
+
+To delete all traces, remove the volumes. This cannot be undone:
+
+```bash
+docker compose -f infra/langfuse/docker-compose.yml --env-file infra/langfuse/.env down -v
+```
+
+## Langfuse Cloud instead
+
+Create a project on https://cloud.langfuse.com, put its keys and host in `Assignment_2/.env`, and start with `NO_LANGFUSE=1`.
+Inputs and outputs are redacted before they are sent (`src/observability/tracing.py`), but questions and answers do leave the machine.

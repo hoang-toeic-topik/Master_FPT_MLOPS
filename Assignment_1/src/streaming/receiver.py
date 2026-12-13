@@ -33,13 +33,16 @@ def _local_path(url: str) -> str:
 
 class StreamReceiver(threading.Thread):
     def __init__(self, cfg: StreamConfig, sink: Sink, *, max_backoff: float = 30.0,
-                 open_timeout_ms: int = 5000, read_timeout_ms: int = 5000):
+                 open_timeout_ms: int = 5000, read_timeout_ms: int = 5000, decode_threads: int = 2):
         super().__init__(name=f"recv-{cfg.stream_id}", daemon=True)
         self.cfg = cfg
         self.sink = sink
         self.max_backoff = max_backoff
         self.open_timeout_ms = open_timeout_ms
         self.read_timeout_ms = read_timeout_ms
+        self.decode_threads = decode_threads  # FFmpeg defaults to one per core: 80+ threads for 5 streams
+        # optional: called as (stream_id, frame, perf_counter_ts, source_fps, index) for EVERY decoded frame
+        self.on_frame: Callable | None = None
         self._stop_evt = threading.Event()
         self._lock = threading.Lock()
         self._frame_id = 0
@@ -79,6 +82,8 @@ class StreamReceiver(threading.Thread):
         src = _local_path(self.cfg.url) if self.cfg.is_local_file else self.cfg.url
         params = [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, self.open_timeout_ms,
                   cv2.CAP_PROP_READ_TIMEOUT_MSEC, self.read_timeout_ms]
+        if self.decode_threads:
+            params += [cv2.CAP_PROP_N_THREADS, self.decode_threads]
         cap = cv2.VideoCapture(src, cv2.CAP_FFMPEG, params)
         if not cap.isOpened():
             cap.release()
@@ -129,7 +134,7 @@ class StreamReceiver(threading.Thread):
         interval = 1.0 / self.cfg.infer_fps if self.cfg.infer_fps > 0 else 0.0
         next_sample = time.perf_counter()
         t_start = time.perf_counter()
-        n_local = 0
+        n_local = n_frames = 0
         while not self._stop_evt.is_set():
             ok, frame = cap.read()
             if not ok or frame is None:
@@ -146,6 +151,13 @@ class StreamReceiver(threading.Thread):
                 delay = t_start + n_local * frame_period - now
                 if delay > 0:
                     self._stop_evt.wait(delay)
+                now = time.perf_counter()
+            if self.on_frame is not None:
+                try:
+                    self.on_frame(self.cfg.stream_id, frame, now, src_fps, n_frames)
+                except Exception as e:  # the live view must never break ingestion
+                    log.warning("[%s] display sink: %s", self.cfg.stream_id, e)
+            n_frames += 1
             if interval and now < next_sample:
                 continue
             next_sample = max(next_sample + interval, now) if interval else now

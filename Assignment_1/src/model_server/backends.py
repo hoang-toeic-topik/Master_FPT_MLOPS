@@ -8,12 +8,16 @@ import hashlib
 import json
 import random
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 from .manifest import ModelBundleError, load_manifest, resolve_file, sha256_file
 from .preprocess import decode_onnx_output, letterbox, to_chw_batch
+
+
+_PRE_POOL = ThreadPoolExecutor(5, thread_name_prefix="preprocess")  # cv2 releases the GIL
 
 
 class Backend:
@@ -27,12 +31,14 @@ class Backend:
     half = False
 
     def preprocess(self, images):
-        lbs, metas = [], []
-        for im in images:
-            lb, r, pad = letterbox(im, self.input_size)
-            lbs.append(lb)
-            metas.append((r, pad))
-        return to_chw_batch(lbs, half=self.half), metas
+        batch = np.empty((len(images), 3, self.input_size, self.input_size), np.float16 if self.half else np.float32)
+
+        def one(i):
+            lb, r, pad = letterbox(images[i], self.input_size)
+            batch[i] = to_chw_batch([lb], half=self.half)[0]
+            return r, pad
+
+        return batch, list(_PRE_POOL.map(one, range(len(images))))
 
     def forward(self, batch: np.ndarray) -> tuple[np.ndarray, float]:
         raise NotImplementedError
