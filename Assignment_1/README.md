@@ -1,8 +1,8 @@
-# Assignment 1 — AgriVision AI: rice pest and disease detection on five live streams
+# Lab 1 — AgriVision AI: rice pest and disease detection on five live streams
 
 A YOLO26n detector, fine-tuned on a small public rice dataset (4 classes: blight, rice blast, rice bug, rice-leaf roller),
 watches five video streams at the same time. A web dashboard shows the live video with boxes, and an HTTP API serves the
-detection history to Assignment 2.
+detection history to Lab 2.
 
 ## How it works
 

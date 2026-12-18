@@ -1,13 +1,15 @@
 # Master_FPT_MLOPS
 
-Two assignments of the FPT Master's MLOps course, built as one system: **AgriVision AI** finds rice pests and diseases
+Two labs of the FPT Master's MLOps course, built as one system: **AgriVision AI** finds rice pests and diseases
 in live video, and an AI agent answers questions about what the cameras saw.
+
+Lab 1 is in the folder `Assignment_1/` and Lab 2 in `Assignment_2/` (the folder names are kept so that existing paths keep working).
 
 | Folder | What it is |
 |---|---|
 | [`Assignment_1/`](Assignment_1/README.md) | Five RTSP video streams → fine-tuned YOLO26n on a separate gRPC model server → live dashboard and detection API |
-| [`Assignment_2/`](Assignment_2/README.md) | ReAct agent (LangGraph, Gemini) that reads the Assignment 1 detections; every request is traced and scored in Langfuse |
-| [`slides/`](slides/README.md) | Report deck for both assignments (PPTX, PDF) with the demo videos |
+| [`Assignment_2/`](Assignment_2/README.md) | ReAct agent (LangGraph, Gemini) that reads the Lab 1 detections; every request is traced and scored in Langfuse |
+| [`slides/`](slides/README.md) | Report deck for both labs (PPTX, PDF) with the demo videos |
 
 Diagrams and a short explanation of both flows (Vietnamese): [`so_do_flow.md`](so_do_flow.md).
 
@@ -34,7 +36,7 @@ and never committed.
 ## First-time setup
 
 Needs Linux, Python 3.12, [uv](https://docs.astral.sh/uv/), FFmpeg, Docker with Compose (for Langfuse) and an NVIDIA GPU
-for `start_all.sh`. The assignments also run without a GPU, see their READMEs.
+for `start_all.sh`. The labs also run without a GPU, see their READMEs.
 
 ```bash
 cp Assignment_2/.env.example Assignment_2/.env   # then set LLM_PROVIDER=gemini and GEMINI_API_KEY=...   (never commit .env)
@@ -73,8 +75,8 @@ assignment READMEs.
 └── slides/                        deck, build_deck.py, record_demo.py
 ```
 
-Each assignment is self-contained: its own `Makefile` (`make help`), `pyproject.toml` and `.venv`. Assignment 2 talks to
-Assignment 1 only through its HTTP API.
+Each lab is self-contained: its own `Makefile` (`make help`), `pyproject.toml` and `.venv`. Lab 2 talks to
+Lab 1 only through its HTTP API.
 
 ## Model files
 

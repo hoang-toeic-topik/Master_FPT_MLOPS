@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Record the demo videos from the running stack (./start_all.sh): real screen recording of one Chrome window.
 
-  uv run --no-project --with websocket-client slides/record_demo.py a1   # Assignment 1 dashboard
-  uv run --no-project --with websocket-client slides/record_demo.py a2   # Assignment 2 agent, UC1-UC3
+  uv run --no-project --with websocket-client slides/record_demo.py a1   # Lab 1 dashboard
+  uv run --no-project --with websocket-client slides/record_demo.py a2   # Lab 2 agent, UC1-UC3
 
 A separate Chrome window with an empty profile is opened and driven over CDP; ffmpeg x11grab captures that window only
 (by window id), so other windows, tabs and notifications never get into the video. Needs X11, xwininfo and NVENC (or
@@ -213,7 +213,7 @@ def a1():
     keys = demo / "real_keyframes"
     r = Recorder()
     r.start()
-    r.card("AgriVision AI — Assignment 1",
+    r.card("AgriVision AI — Lab 1",
            ["Fine-tuned YOLO26n · 5 RTSP streams · micro-batching · gRPC model server (TensorRT FP16)",
             "Real model. SIMULATED inputs: CAM01–03 are looped YouTube videos, CAM04–05 play held-out test images.",
             "Laptop: RTX 3050 4 GB"], 5)
@@ -237,7 +237,7 @@ def a1():
     r.caption("Detection history: one event per inferred frame, stored in SQLite and served by the read-only API")
     time.sleep(6)
     r.js("document.querySelector('#f-stream').value='CAM05';document.querySelector('#f-class').value='rice bug';document.querySelector('#filters').requestSubmit()")
-    r.caption("Filter: CAM05, class “rice bug”. Assignment 2 reads the same data")
+    r.caption("Filter: CAM05, class “rice bug”. Lab 2 reads the same data")
     time.sleep(6)
     r.shot(keys / "04_a1_history_filter.png")
     ev = json.loads((ROOT / "Assignment_1/reports/pipeline/live_view_ws_20261213.json").read_text())
@@ -257,11 +257,11 @@ def a2():
     base = langfuse_login(r)  # before the recording starts
     r.goto("about:blank", "document.body")
     r.start(fps=12)  # mostly still pages
-    r.card("AgriVision AI — Assignment 2",
+    r.card("AgriVision AI — Lab 2",
            ["ReAct agent (LangGraph): reason → call a tool → observe → answer with evidence",
-            "Real Gemini LLM on live Assignment 1 detections",
+            "Real Gemini LLM on live Lab 1 detections",
             "Every request is traced and scored in a self-hosted Langfuse",
-            "<small style='opacity:.8'>Assignment 1 inputs are SIMULATED streams. Waiting time is sped up 6×.</small>"], 5)
+            "<small style='opacity:.8'>Lab 1 inputs are SIMULATED streams. Waiting time is sped up 6×.</small>"], 5)
     r.shot(demo / "a2_gemini_00_title.png")
     r.goto(A2_URL, "document.querySelector('#llm').textContent.includes('gemini')")
     walls = {}

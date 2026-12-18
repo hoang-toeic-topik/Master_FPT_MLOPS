@@ -7,12 +7,12 @@ Last updated: 2026-12-13 (see the last section; older sections are kept as a log
 ## Deliverables
 | Item | Status | Path |
 |---|---|---|
-| Assignment 1 repo (git, local) | DONE — 50/50 tests (`Assignment_1/reports/tests/pytest_20261213_150419.txt`) | `Assignment_1/` (commits 734354b, 0eea90e, c7ecf7c) |
-| Assignment 2 repo (git, local) | DONE — 46/46 tests (`Assignment_2/reports/tests/pytest_20261213_150434.txt`) | `Assignment_2/` (commits b9e981a, 05f1710) |
+| Lab 1 repo (git, local) | DONE — 50/50 tests (`Assignment_1/reports/tests/pytest_20261213_150419.txt`) | `Assignment_1/` (commits 734354b, 0eea90e, c7ecf7c) |
+| Lab 2 repo (git, local) | DONE — 46/46 tests (`Assignment_2/reports/tests/pytest_20261213_150434.txt`) | `Assignment_2/` (commits b9e981a, 05f1710) |
 | Demo video A1 (real model, SIMULATED streams) | DONE | `Assignment_1/reports/demo/agrivision_demo_real.mp4` |
 | Demo video A2 (Gemini + Langfuse) | DONE | `Assignment_2/reports/demo/agrivision_demo_a2_gemini.mp4` |
 | Older demo video (MOCK + SYNTHETIC, 93 s) | kept for reference | `Assignment_1/reports/demo/agrivision_demo_mock.mp4` |
-| Slide deck (32 slides, both demo videos at the end) | DONE | `slides/AgriVision_AI_Individual_Report.pptx` (+ .pdf); rebuild: `nice -n 19 slides/.venv/bin/python slides/build_deck.py --pdf` |
+| Slide deck (33 slides: system overview on slide 2, both demo videos at the end) | DONE | `slides/AgriVision_AI_Individual_Report.pptx` (+ .pdf); rebuild: `nice -n 19 slides/.venv/bin/python slides/build_deck.py --pdf` |
 | Colab training notebook | DONE — executed on Colab (model v1) | `Assignment_1/training/AgriVision_YOLO26_Training.ipynb` |
 
 ## Rubric
@@ -60,3 +60,8 @@ Last updated: 2026-12-13 (see the last section; older sections are kept as a log
 - A2 fixes: the five-camera report was cut off by the LLM token limit and a truncated tool result; the number check now treats 0.301 and 0.3010 as equal.
 - Tests: A1 50 passed, A2 46 passed.
 - Both demo videos re-recorded with the new UI (`slides/record_demo.py`). Deck: 32 slides. Flow diagrams: `so_do_flow.md`.
+
+## Update 2026-12-18
+- Renamed Assignment 1 / 2 to Lab 1 / 2 in the slides, videos and docs. Folder names (`Assignment_1/`, `Assignment_2/`) are unchanged.
+- Deck: 33 slides; new slide 2 shows the whole system (Lab 1, Lab 2, self-hosted Langfuse).
+- Demo videos: only the title cards and one caption were replaced (text "Lab" instead of "Assignment"); the recorded content is unchanged.

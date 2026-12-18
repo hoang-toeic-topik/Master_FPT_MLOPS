@@ -67,10 +67,10 @@ Risk rules (transparent, in `src/tools/tools.py::_risk`):
 ```mermaid
 sequenceDiagram
   actor U as User / Web UI
-  participant API as A2 API (/api/v1/ask)
+  participant API as Lab 2 API (/api/v1/ask)
   participant O as Orchestrator (LLM or deterministic-test)
   participant M as Monitoring Agent
-  participant A1 as A1 API (live) / Replay fixtures
+  participant A1 as Lab 1 API (live) / Replay fixtures
   participant LF as Langfuse (via tracing.py)
   U->>API: POST question, mode, camera/time
   API->>LF: start_trace(session, tags=[mode, provider])
@@ -97,7 +97,7 @@ sequenceDiagram
   participant O as Orchestrator
   participant M as Monitoring Agent
   participant K as Knowledge & Risk Agent
-  participant A1 as A1 API / Replay
+  participant A1 as Lab 1 API / Replay
   participant KB as knowledge/*.md (BM25)
   participant LF as Langfuse
   U->>O: question (CAM03, rice blast)
@@ -121,7 +121,7 @@ sequenceDiagram
   participant O as Orchestrator
   participant M as Monitoring Agent
   participant R as Report Agent
-  participant A1 as A1 API / Replay
+  participant A1 as Lab 1 API / Replay
   participant LF as Langfuse
   U->>O: report request
   O->>M: get_stream_status(all), aggregate_detections(all, -2h)
@@ -141,7 +141,7 @@ sequenceDiagram
   actor U as User / Web UI
   participant O as Orchestrator
   participant M as Monitoring Agent
-  participant A1 as A1 API (127.0.0.1:8001, down)
+  participant A1 as Lab 1 API (127.0.0.1:8001, down)
   participant LF as Langfuse
   U->>O: question (mode=live)
   O->>M: aggregate_detections

@@ -1,11 +1,11 @@
-# Assignment 2 demo video — Gemini on live A1 detections
+# Lab 2 demo video — Gemini on live A1 detections
 
 File: `agrivision_demo_a2_gemini.mp4` (H.264, 1600x900, 25 fps, no audio). Recorded 2026-12-13 with the new UI.
 
-**What is real:** the answers come from Gemini (`gemini-3.8-flash`) calling tools on live Assignment 1 data, and every request is
+**What is real:** the answers come from Gemini (`gemini-3.8-flash`) calling tools on live Lab 1 data, and every request is
 traced in a self-hosted Langfuse. The recorder stops if an answer does not come from Gemini.
 
-**What is simulated:** the Assignment 1 camera inputs (looped videos and held-out test images).
+**What is simulated:** the Lab 1 camera inputs (looped videos and held-out test images).
 
 ## Content
 1. Title card.

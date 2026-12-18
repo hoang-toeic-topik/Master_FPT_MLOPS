@@ -1,6 +1,6 @@
 # Slides
 
-`AgriVision_AI_Individual_Report.pptx` (and `.pdf`) covers both assignments. The last two slides hold the demo videos; they play
+`AgriVision_AI_Individual_Report.pptx` (and `.pdf`) covers both labs. The last two slides hold the demo videos; they play
 in the PPTX, not in the PDF. Speaker notes in Vietnamese: [`../giai_thich.md`](../giai_thich.md).
 
 ## Rebuild the deck

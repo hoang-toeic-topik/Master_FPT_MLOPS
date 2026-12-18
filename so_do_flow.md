@@ -1,4 +1,4 @@
-# Sơ đồ luồng hoạt động — Assignment 1 và Assignment 2
+# Sơ đồ luồng hoạt động — Lab 1 và Lab 2
 
 Dành cho người thuyết trình. GitHub hiển thị trực tiếp các sơ đồ Mermaid bên dưới.
 Số liệu lấy từ `Assignment_1/reports/pipeline/live_view_ws_20261213.json` và `Assignment_2/reports/langfuse/`.
@@ -9,10 +9,10 @@ Số liệu lấy từ `Assignment_1/reports/pipeline/live_view_ws_20261213.json
 
 ```mermaid
 flowchart LR
-  V["5 luồng video RTSP<br/>CAM01–CAM05"] --> A1["Assignment 1<br/>YOLO26n, 5 camera<br/>cổng 8001"]
+  V["5 luồng video RTSP<br/>CAM01–CAM05"] --> A1["Lab 1<br/>YOLO26n, 5 camera<br/>cổng 8001"]
   A1 --> DB[("SQLite<br/>lịch sử detection")]
   A1 --> UI1["Dashboard A1<br/>video + khung nhận diện"]
-  DB -->|"API chỉ đọc (HTTP)"| A2["Assignment 2<br/>agent ReAct + Gemini<br/>cổng 8002"]
+  DB -->|"API chỉ đọc (HTTP)"| A2["Lab 2<br/>agent ReAct + Gemini<br/>cổng 8002"]
   U["Người dùng"] -->|"câu hỏi"| A2
   A2 -->|"câu trả lời + nguồn"| U
   A2 -.->|"trace + điểm đánh giá"| LF["Langfuse tự host<br/>cổng 3003"]
@@ -22,7 +22,7 @@ flowchart LR
 2. Hai bên nối với nhau bằng HTTP API, nên có thể thay hoặc sửa một bên mà không đụng bên kia.
 3. Langfuse hỏng hoặc tắt thì A2 vẫn trả lời bình thường; trace vẫn có bản ghi cục bộ dạng JSONL.
 
-## 2. Assignment 1 — từ video đến khung nhận diện
+## 2. Lab 1 — từ video đến khung nhận diện
 
 ```mermaid
 flowchart TD
@@ -39,7 +39,7 @@ flowchart TD
   P -->|"ghi bất đồng bộ"| DB[("SQLite")]
   DB --> API["FastAPI<br/>/detections, /aggregate, /streams, /metrics"]
   API --> W
-  API --> A2["Assignment 2"]
+  API --> A2["Lab 2"]
 ```
 
 1. **Nhận video:** mỗi camera có một thread riêng. Một camera mất kết nối thì tự nối lại, 4 camera kia vẫn chạy.
@@ -66,7 +66,7 @@ flowchart TD
 
 p50 nghĩa là một nửa số hình nhanh hơn mức này; p95 nghĩa là 95% số hình nhanh hơn.
 
-## 3. Assignment 2 — từ câu hỏi đến câu trả lời
+## 3. Lab 2 — từ câu hỏi đến câu trả lời
 
 ```mermaid
 flowchart TD
@@ -77,7 +77,7 @@ flowchart TD
   MON --> T1["get_stream_status<br/>get_detection_history<br/>aggregate_detections"]
   KR --> T2["search_pest_knowledge<br/>assess_risk<br/>get_weather"]
   REP --> T3["generate_report"]
-  T1 --> A1["API của Assignment 1"]
+  T1 --> A1["API của Lab 1"]
   T2 --> KB["knowledge/*.md<br/>ghi chú có trích dẫn"]
   T1 & T2 & T3 -->|"kết quả tool"| O
   O -->|"đủ dữ liệu hoặc hết 6 lượt gọi tool"| FIN["finalize<br/>kiểm tra từng con số, gom nguồn"]

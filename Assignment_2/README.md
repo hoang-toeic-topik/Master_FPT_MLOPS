@@ -1,6 +1,6 @@
-# Assignment 2 — AI agent for rice field monitoring
+# Lab 2 — AI agent for rice field monitoring
 
-Assignment 1 produces thousands of detection boxes. This agent turns them into answers: which camera saw the most pests,
+Lab 1 produces thousands of detection boxes. This agent turns them into answers: which camera saw the most pests,
 what a detection might mean, what to inspect next. It gets its numbers from tools, cites its sources, and says when the
 evidence is weak.
 
@@ -8,7 +8,7 @@ evidence is weak.
 
 ```
 Question → Orchestrator (Gemini): think → call a tool → read the result → repeat, at most 6 tool calls
-             ├─ Monitoring agent:       camera status, detection history, totals        → Assignment 1 API
+             ├─ Monitoring agent:       camera status, detection history, totals        → Lab 1 API
              ├─ Knowledge & Risk agent: rice pest notes with sources, risk rules, weather
              └─ Report agent:           report built only from the collected results
          → number check → answer with sources        (every step is traced in Langfuse)
@@ -22,7 +22,7 @@ Diagrams: [`../so_do_flow.md`](../so_do_flow.md), [`docs/ARCHITECTURE.md`](docs/
 
 ## Run
 
-The easiest way is [`./start_all.sh`](../README.md#run-everything) in the repository root; it starts Assignment 1, this agent and
+The easiest way is [`./start_all.sh`](../README.md#run-everything) in the repository root; it starts Lab 1, this agent and
 Langfuse. The UI is at http://127.0.0.1:8002 and has a button for each of the three use cases.
 
 To run this assignment alone:
@@ -30,8 +30,8 @@ To run this assignment alone:
 | Command | What it does |
 |---|---|
 | `make setup` | Python env, `.env` from `.env.example` |
-| `make demo-replay` | demo on synthetic example data, Assignment 1 not needed (labelled REPLAY) |
-| `make demo` | demo on live detections; start Assignment 1 first |
+| `make demo-replay` | demo on synthetic example data, Lab 1 not needed (labelled REPLAY) |
+| `make demo` | demo on live detections; start Lab 1 first |
 | `make test` | tests, log saved in `reports/tests/` |
 | `make evaluate` | labelled evaluation cases, results in `reports/evaluation/` |
 | `make check-langfuse` | check the Langfuse connection without printing keys |
@@ -69,7 +69,7 @@ with the time and tokens of every LLM and tool call, plus `eval.*` scores. Witho
 | Service | Port | Variable |
 |---|---|---|
 | Agent UI and API | 8002 | `A2_API_PORT` |
-| Assignment 1 API | 8001 | `A1_BASE_URL` |
+| Lab 1 API | 8001 | `A1_BASE_URL` |
 | Langfuse | 3003 | `LANGFUSE_HOST` |
 
 ## Evidence
@@ -81,7 +81,7 @@ with the time and tokens of every LLM and tool call, plus `eval.*` scores. Witho
 
 ## Limitations
 
-- Answers are only as good as the Assignment 1 detections, which include false ones.
+- Answers are only as good as the Lab 1 detections, which include false ones.
 - Boxes are not insects: the same pest is counted in every frame. An "incident" groups nearby frames and is not a verified count either.
 - The live evaluation has only three cases. Scores on the replay data mainly show that the system works, not how good the LLM is.
 - The number check proves that a number exists in the tool results, not that the sentence around it is right.

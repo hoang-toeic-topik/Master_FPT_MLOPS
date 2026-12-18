@@ -5,14 +5,14 @@ Nguồn: `claude_prompt_for_assignment_1_2.md`, `progress.md`, `Assignment_*/REA
 
 ## 1. Tóm tắt đề bài
 
-- **Assignment 1 (A1.1–A1.8):** hệ thống phát hiện sâu bệnh lúa theo thời gian thực. Fine-tune YOLO26 trên Colab (đóng băng các lớp đầu),
+- **Lab 1 (A1.1–A1.8):** hệ thống phát hiện sâu bệnh lúa theo thời gian thực. Fine-tune YOLO26 trên Colab (đóng băng các lớp đầu),
   nhận nhiều luồng video RTSP, đi qua Queue 1, micro-batch, suy luận qua gRPC tới model server riêng, rồi Queue 2 và UI.
   Có so sánh CPU với GPU, FP16 và batching, kiểm thử hiệu năng lặp lại được.
-- **Assignment 2 (A2.1–A2.10):** agent ReAct biến detection thô thành thông tin hữu ích cho việc giám sát đồng ruộng: vai trò agent rõ ràng,
+- **Lab 2 (A2.1–A2.10):** agent ReAct biến detection thô thành thông tin hữu ích cho việc giám sát đồng ruộng: vai trò agent rõ ràng,
   tool thật có kiểm tra tham số, sequence diagram, giám sát và đánh giá live (đề gốc ghi Langfuse), cùng phần hạn chế.
 - Nguyên tắc chung: không trình bày bằng chứng mock/synthetic/replay như kết quả mô hình thật.
 
-## 2. Assignment 1
+## 2. Lab 1
 
 ### Kiến trúc ngắn
 
@@ -41,7 +41,7 @@ Sơ đồ dễ đọc: `so_do_flow.md`. Chi tiết: `Assignment_1/docs/ARCHITECT
 
 Phân lớp (v1, AP50-95): blight 0.267, rice blast 0.236, rice bug 0.826, rice-leaf roller 0.773. Hai lớp bệnh trên lá là điểm yếu.
 
-## 3. Assignment 2
+## 3. Lab 2
 
 ### Kiến trúc agent (LangGraph, `Assignment_2/src/agents/graph.py`)
 
@@ -112,7 +112,7 @@ Video demo A2: `Assignment_2/reports/demo/agrivision_demo_a2_gemini.mp4` (UC1–
 Chạy cả hai bài và Langfuse: `./start_all.sh`, dừng: `./stop_all.sh` (bỏ Langfuse: `NO_LANGFUSE=1 ./start_all.sh`). Chạy từng phần:
 
 ```bash
-# Assignment 1
+# Lab 1
 cd Assignment_1
 make setup                       # uv sync, gRPC stubs, MediaMTX, media tổng hợp
 make test                        # log -> reports/tests/
@@ -122,7 +122,7 @@ make demo                        # mô hình thật (make demo-mock: detector MO
 make benchmark                   # benchmark mô hình + 1/3/5 luồng + biểu đồ
 make stop && make streams-stop
 
-# Assignment 2 (cần A1 đang chạy cho chế độ live)
+# Lab 2 (cần A1 đang chạy cho chế độ live)
 cd ../Assignment_2
 make setup                       # tạo .env: điền key Gemini nếu muốn dùng LLM thật
 make test
@@ -130,4 +130,4 @@ make demo-replay                 # không cần A1 (nhãn REPLAY)
 make demo                        # live với A1
 make evaluate                    # chạy evaluator -> reports/
 ```
-Slides: `cd slides && nice -n 19 .venv/bin/python build_deck.py --pdf` (32 slide, kèm hai video demo ở cuối).
+Slides: `cd slides && nice -n 19 .venv/bin/python build_deck.py --pdf` (33 slide: sơ đồ toàn hệ thống ở slide 2, hai video demo ở cuối).

@@ -1,4 +1,4 @@
-# AgriVision AI — Assignment 1 demo video (REAL model)
+# AgriVision AI — Lab 1 demo video (REAL model)
 
 File: `agrivision_demo_real.mp4` (H.264, 1600x900, 25 fps, 64.8 s, no audio). Recorded 2026-12-13 with the new dashboard.
 Key frames: `real_keyframes/*.png`. The old mock video `agrivision_demo_mock.mp4` is kept.
